@@ -11,16 +11,50 @@ import type {
 
 export type UploadProgressHandler = (percent: number) => void;
 
+/**
+ * Public website/API origin that serves POST /api/cloudinary/sign.
+ * No trailing slash. Required for Sanity-hosted Studio (cross-origin).
+ */
+function getSignEndpoint(): string {
+  const raw = process.env.NEXT_PUBLIC_CLOUDINARY_API_BASE_URL?.trim();
+
+  if (!raw) {
+    throw new CloudinaryUploadError(
+      "signature",
+      "Missing NEXT_PUBLIC_CLOUDINARY_API_BASE_URL. Set it to your public website/API origin (no trailing slash), then rebuild the Studio.",
+    );
+  }
+
+  let base: string;
+  try {
+    base = new URL(raw).origin;
+  } catch {
+    throw new CloudinaryUploadError(
+      "signature",
+      "NEXT_PUBLIC_CLOUDINARY_API_BASE_URL is not a valid absolute URL.",
+    );
+  }
+
+  return `${base}/api/cloudinary/sign`;
+}
+
+function isJsonContentType(response: Response): boolean {
+  const value = response.headers.get("content-type") ?? "";
+  return value.toLowerCase().includes("application/json");
+}
+
 async function requestSignature(options: {
   resourceType: CloudinaryResourceType;
   folder: string;
 }): Promise<CloudinaryUploadSignResponse> {
+  const endpoint = getSignEndpoint();
   let response: Response;
 
   try {
-    response = await fetch("/api/cloudinary/sign", {
+    response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      credentials: "include",
       body: JSON.stringify({
         resourceType: options.resourceType,
         folder: options.folder,
@@ -29,7 +63,24 @@ async function requestSignature(options: {
   } catch {
     throw new CloudinaryUploadError(
       "signature",
-      "Could not reach the signature endpoint. Is the Next.js server running?",
+      "Could not reach the signature endpoint. Check NEXT_PUBLIC_CLOUDINARY_API_BASE_URL and that the website/API is reachable.",
+    );
+  }
+
+  // Cloudflare Access often returns HTML login / challenge pages instead of JSON.
+  if (response.status === 401 || response.status === 403) {
+    throw new CloudinaryUploadError(
+      "signature",
+      "Authentication required for uploads. Sign in with Cloudflare Access for this API origin in this browser, then retry.",
+      response.status,
+    );
+  }
+
+  if (response.redirected || !isJsonContentType(response)) {
+    throw new CloudinaryUploadError(
+      "signature",
+      "The signature endpoint did not return JSON. If Cloudflare Access is enabled, complete Access login for the API origin, then retry.",
+      response.status,
     );
   }
 

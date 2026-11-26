@@ -29,17 +29,3 @@ export type CloudinaryUploadResult = {
   folder?: string;
   original_filename?: string;
 };
-
-export type CloudinaryAssetListItem = {
-  publicId: string;
-  secureUrl: string;
-  resourceType: CloudinaryResourceType;
-  format?: string;
-  width?: number;
-  height?: number;
-  bytes?: number;
-  duration?: number;
-  version?: number;
-  folder?: string;
-  createdAt?: string;
-};

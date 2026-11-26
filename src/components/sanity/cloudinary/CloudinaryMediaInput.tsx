@@ -15,7 +15,6 @@ import {
   stageLabel,
   type UploadStage,
 } from "@/lib/cloudinary/errors";
-import type { CloudinaryAssetListItem } from "@/lib/cloudinary/types";
 
 import { CloudinaryInputFallback } from "./CloudinaryInputFallback";
 import { uploadToCloudinary } from "./uploadClient";
@@ -100,9 +99,6 @@ function CloudinaryMediaInputInner(props: ObjectInputProps) {
   const [stage, setStage] = useState<UploadStage | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
-  const [isBrowsing, setIsBrowsing] = useState(false);
-  const [assets, setAssets] = useState<CloudinaryAssetListItem[]>([]);
-  const [browseError, setBrowseError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const uploadLockRef = useRef(false);
 
@@ -251,37 +247,6 @@ function CloudinaryMediaInputInner(props: ObjectInputProps) {
     [applyAsset, folder, readOnly, resourceType],
   );
 
-  const loadAssets = useCallback(async () => {
-    setIsBrowsing(true);
-    setBrowseError(null);
-
-    try {
-      const response = await fetch(
-        `/api/cloudinary/assets?resourceType=${resourceType}&folder=${encodeURIComponent(folder)}`,
-      );
-      const payload = (await response.json()) as {
-        assets?: CloudinaryAssetListItem[];
-        error?: string;
-      };
-
-      if (!response.ok) {
-        throw new Error(
-          payload.error ??
-            `Unable to load Cloudinary assets (HTTP ${response.status}).`,
-        );
-      }
-
-      setAssets(payload.assets ?? []);
-    } catch (browseErr) {
-      setBrowseError(
-        browseErr instanceof Error
-          ? browseErr.message
-          : "Unable to load assets.",
-      );
-      setAssets([]);
-    }
-  }, [folder, resourceType]);
-
   const clearValue = useCallback(() => {
     onChange(unset());
     setError(null);
@@ -378,16 +343,6 @@ function CloudinaryMediaInputInner(props: ObjectInputProps) {
         >
           {isUploading ? "Uploading…" : "Upload"}
         </button>
-        <button
-          type="button"
-          style={buttonStyle}
-          disabled={readOnly || isUploading}
-          onClick={() => {
-            void loadAssets();
-          }}
-        >
-          Browse folder
-        </button>
         {current.publicId ? (
           <button
             type="button"
@@ -433,113 +388,6 @@ function CloudinaryMediaInputInner(props: ObjectInputProps) {
           }}
         >
           {error}
-        </div>
-      ) : null}
-
-      {isBrowsing ? (
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <strong style={{ fontSize: 13 }}>
-            Assets in {CLOUDINARY_FOLDER_LABELS[folder]}
-          </strong>
-          {browseError ? (
-            <p
-              role="alert"
-              style={{ margin: 0, color: "#991b1b", fontSize: 13 }}
-            >
-              {browseError}
-            </p>
-          ) : null}
-          {assets.length === 0 && !browseError ? (
-            <p style={{ margin: 0, color: "#64748b", fontSize: 13 }}>
-              No assets found in this folder yet.
-            </p>
-          ) : (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))",
-                gap: 8,
-              }}
-            >
-              {assets.map((asset) => (
-                <button
-                  key={asset.publicId}
-                  type="button"
-                  style={{
-                    ...buttonStyle,
-                    padding: 8,
-                    textAlign: "left",
-                  }}
-                  onClick={() => {
-                    try {
-                      applyAsset({
-                        ...asset,
-                        thumbnailUrl:
-                          resourceType === "video"
-                            ? asset.secureUrl.replace(
-                                "/video/upload/",
-                                "/video/upload/so_0,w_640,c_fill,q_auto,f_auto/",
-                              )
-                            : undefined,
-                      });
-                      setIsBrowsing(false);
-                      setError(null);
-                    } catch (selectError) {
-                      setError(formatUploadError(selectError));
-                    }
-                  }}
-                >
-                  {resourceType === "image" ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={asset.secureUrl}
-                      alt={asset.publicId}
-                      style={{
-                        width: "100%",
-                        height: 88,
-                        objectFit: "cover",
-                        borderRadius: 4,
-                      }}
-                    />
-                  ) : (
-                    <div
-                      style={{
-                        height: 88,
-                        display: "grid",
-                        placeItems: "center",
-                        background: "#172A3D",
-                        color: "#F7F8F5",
-                        borderRadius: 4,
-                        fontSize: 12,
-                      }}
-                    >
-                      Video
-                    </div>
-                  )}
-                  <span
-                    style={{
-                      display: "block",
-                      marginTop: 6,
-                      fontSize: 11,
-                      color: "#64748b",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {asset.publicId.split("/").pop()}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-          <button
-            type="button"
-            style={{ ...buttonStyle, alignSelf: "flex-start" }}
-            onClick={() => setIsBrowsing(false)}
-          >
-            Close browser
-          </button>
         </div>
       ) : null}
 

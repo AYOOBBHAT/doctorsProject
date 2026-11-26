@@ -12,6 +12,12 @@ import type { CloudinaryUploadSignResponse } from "@/lib/cloudinary/types";
 
 export const runtime = "nodejs";
 
+/** Hosted Sanity Studio origin allowed to call this signing API (CORS only — not auth). */
+const ALLOWED_STUDIO_ORIGIN = "https://the-surgeon-house.sanity.studio";
+
+const CORS_ALLOW_HEADERS = "Content-Type";
+const CORS_ALLOW_METHODS = "POST, OPTIONS";
+
 type SignBody = {
   resourceType?: unknown;
   folder?: unknown;
@@ -21,14 +27,84 @@ function isResourceType(value: unknown): value is CloudinaryResourceType {
   return value === "image" || value === "video";
 }
 
+function resolveAllowedOrigin(request: Request): string | null {
+  const origin = request.headers.get("Origin");
+  if (origin === ALLOWED_STUDIO_ORIGIN) {
+    return origin;
+  }
+  return null;
+}
+
+function corsHeaders(allowedOrigin: string): HeadersInit {
+  return {
+    "Access-Control-Allow-Origin": allowedOrigin,
+    "Access-Control-Allow-Credentials": "true",
+    "Access-Control-Allow-Methods": CORS_ALLOW_METHODS,
+    "Access-Control-Allow-Headers": CORS_ALLOW_HEADERS,
+    Vary: "Origin",
+  };
+}
+
+function jsonWithCors(
+  body: unknown,
+  init: { status: number; allowedOrigin: string | null },
+): NextResponse {
+  const headers = init.allowedOrigin ? corsHeaders(init.allowedOrigin) : undefined;
+  return NextResponse.json(body, { status: init.status, headers });
+}
+
+/**
+ * OPTIONS /api/cloudinary/sign — CORS preflight for Sanity-hosted Studio.
+ * CORS is not authentication; Cloudflare Access will gate this route later.
+ */
+export async function OPTIONS(request: Request) {
+  const allowedOrigin = resolveAllowedOrigin(request);
+
+  if (!allowedOrigin) {
+    logCloudinaryDiagnostic({
+      route: "sign",
+      event: "cors_rejected",
+      status: 403,
+      reason: "origin_not_allowed",
+    });
+    return new NextResponse(null, { status: 403 });
+  }
+
+  return new NextResponse(null, {
+    status: 204,
+    headers: {
+      ...corsHeaders(allowedOrigin),
+      "Access-Control-Max-Age": "86400",
+    },
+  });
+}
+
 /**
  * POST /api/cloudinary/sign
  *
  * Returns a short-lived signed upload payload.
  * The API secret never leaves the server.
  * Clients may only request an allowed folder + resource type.
+ *
+ * Browser callers must be https://the-surgeon-house.sanity.studio (CORS).
+ * Auth is deferred to Cloudflare Access (not implemented here).
  */
 export async function POST(request: Request) {
+  const allowedOrigin = resolveAllowedOrigin(request);
+
+  if (!allowedOrigin) {
+    logCloudinaryDiagnostic({
+      route: "sign",
+      event: "cors_rejected",
+      status: 403,
+      reason: "origin_not_allowed",
+    });
+    return jsonWithCors(
+      { error: "Origin is not allowed to request upload signatures." },
+      { status: 403, allowedOrigin: null },
+    );
+  }
+
   let body: SignBody;
 
   try {
@@ -40,7 +116,10 @@ export async function POST(request: Request) {
       status: 400,
       reason: "body_parse_failed",
     });
-    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
+    return jsonWithCors(
+      { error: "Invalid JSON body." },
+      { status: 400, allowedOrigin },
+    );
   }
 
   const { resourceType, folder } = body;
@@ -53,9 +132,9 @@ export async function POST(request: Request) {
       reason: "invalid_resource_type",
       resourceType: String(resourceType),
     });
-    return NextResponse.json(
-      { error: "resourceType must be \"image\" or \"video\"." },
-      { status: 400 },
+    return jsonWithCors(
+      { error: 'resourceType must be "image" or "video".' },
+      { status: 400, allowedOrigin },
     );
   }
 
@@ -67,9 +146,9 @@ export async function POST(request: Request) {
       reason: "missing_folder",
       resourceType,
     });
-    return NextResponse.json(
+    return jsonWithCors(
       { error: "folder is required." },
-      { status: 400 },
+      { status: 400, allowedOrigin },
     );
   }
 
@@ -82,9 +161,9 @@ export async function POST(request: Request) {
       resourceType,
       folder,
     });
-    return NextResponse.json(
+    return jsonWithCors(
       { error: "Folder is not approved for this resource type." },
-      { status: 403 },
+      { status: 403, allowedOrigin },
     );
   }
 
@@ -100,14 +179,14 @@ export async function POST(request: Request) {
       resourceType,
       folder,
     });
-    return NextResponse.json(
+    return jsonWithCors(
       {
         error:
           error instanceof Error
             ? error.message
             : "Cloudinary is not configured.",
       },
-      { status: 500 },
+      { status: 500, allowedOrigin },
     );
   }
 
@@ -147,5 +226,5 @@ export async function POST(request: Request) {
     folder,
   });
 
-  return NextResponse.json(response);
+  return jsonWithCors(response, { status: 200, allowedOrigin });
 }

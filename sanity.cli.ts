@@ -8,6 +8,8 @@ export default defineCliConfig({
     projectId,
     dataset,
   },
-  studioHost: undefined,
-  autoUpdates: false,
+  studioHost: "the-surgeon-house",
+  deployment: {
+    autoUpdates: false,
+  },
 });

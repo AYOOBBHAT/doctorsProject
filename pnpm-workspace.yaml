@@ -1,3 +1,9 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+  # Required by wrangler / @opennextjs/cloudflare (native binaries)
+  esbuild: true
+  workerd: true
+minimumReleaseAgeExclude:
+  - '@opennextjs/aws@4.2.1'
+  - '@opennextjs/cloudflare@1.20.19'

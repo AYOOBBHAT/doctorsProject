@@ -34,7 +34,6 @@ export {
   type CloudinaryTransformOptions,
 } from "./url";
 export type {
-  CloudinaryAssetListItem,
   CloudinaryUploadResult,
   CloudinaryUploadSignRequest,
   CloudinaryUploadSignResponse,

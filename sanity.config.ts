@@ -5,7 +5,7 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 
 import { SuspenseFormInput } from "@/sanity/components/SuspenseFormInput";
-import { apiVersion, dataset, projectId, studioUrl } from "@/sanity/env";
+import { apiVersion, dataset, projectId } from "@/sanity/env";
 import { schemaTypes } from "@/sanity/schemaTypes";
 import { structure } from "@/sanity/structure";
 
@@ -14,7 +14,8 @@ export default defineConfig({
   title: "The Surgeon House",
   projectId,
   dataset,
-  basePath: studioUrl,
+  // Hosted at https://the-surgeon-house.sanity.studio (root of the Studio host).
+  basePath: "/",
   plugins: [
     structureTool({ structure }),
     visionTool({ defaultApiVersion: apiVersion }),

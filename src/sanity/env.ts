@@ -23,4 +23,5 @@ export const projectId = assertValue(
   "Missing environment variable: NEXT_PUBLIC_SANITY_PROJECT_ID",
 );
 
-export const studioUrl = "/studio";
+/** Hosted Sanity Studio (not embedded in the Next.js app). */
+export const studioUrl = "https://the-surgeon-house.sanity.studio";

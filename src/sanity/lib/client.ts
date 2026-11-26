@@ -1,6 +1,6 @@
 import { createClient } from "next-sanity";
 
-import { apiVersion, dataset, projectId } from "@/sanity/env";
+import { apiVersion, dataset, projectId, studioUrl } from "@/sanity/env";
 
 /**
  * Browser-safe Sanity client for published content.
@@ -14,6 +14,6 @@ export const client = createClient({
   perspective: "published",
   stega: {
     enabled: false,
-    studioUrl: "/studio",
+    studioUrl,
   },
 });
