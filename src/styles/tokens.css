@@ -1,0 +1,141 @@
+/*
+  The Surgeon House — design tokens
+  Premium editorial surfaces for a specialist surgical practice.
+*/
+
+:root {
+  /* Brand */
+  --midnight-navy: #101c2c;
+  --deep-navy: #172a3d;
+  --teal: #168f91;
+  --bright-teal: #37b7b0;
+  --ivory: #f7f8f5;
+  --white: #ffffff;
+  --slate: #64748b;
+  --gold: #c5a46d;
+
+  /* Semantic surfaces */
+  --background: var(--ivory);
+  --background-elevated: var(--white);
+  --background-muted: #eef0eb;
+  --background-inverse: var(--midnight-navy);
+  --background-hero: var(--ivory);
+  --background-footer: #0c1520;
+  --background-section-dark: #0f3d3c;
+
+  --foreground: var(--midnight-navy);
+  --foreground-muted: var(--slate);
+  --foreground-inverse: var(--ivory);
+  --foreground-subtle: color-mix(in srgb, var(--slate) 72%, var(--white) 28%);
+
+  --primary: var(--teal);
+  --primary-foreground: var(--white);
+  --primary-hover: var(--bright-teal);
+  --secondary: var(--deep-navy);
+  --secondary-foreground: var(--ivory);
+  --accent: var(--gold);
+  --accent-foreground: var(--midnight-navy);
+
+  --border: color-mix(in srgb, var(--slate) 18%, transparent);
+  --border-strong: color-mix(in srgb, var(--midnight-navy) 16%, transparent);
+  --ring: var(--bright-teal);
+  --ring-offset: var(--white);
+
+  --success: #2f6f5e;
+  --danger: #9b2c2c;
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Layout */
+  --container-max: 72rem;
+  --container-narrow: 40rem;
+  --container-wide: 76rem;
+  --container-gutter: clamp(1.25rem, 4vw, 2.25rem);
+  --section-space-y: clamp(4.5rem, 9vw, 8rem);
+  --header-height: 4.75rem;
+
+  /* Radii / elevation — Option 5 softer medical chrome */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --shadow-soft: 0 14px 40px color-mix(in srgb, var(--midnight-navy) 8%, transparent);
+  --shadow-card: 0 8px 28px color-mix(in srgb, var(--midnight-navy) 6%, transparent);
+
+  /* Motion defaults */
+  --motion-duration-fast: 180ms;
+  --motion-duration-base: 420ms;
+  --motion-duration-slow: 780ms;
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@theme inline {
+  --color-midnight-navy: var(--midnight-navy);
+  --color-deep-navy: var(--deep-navy);
+  --color-teal: var(--teal);
+  --color-bright-teal: var(--bright-teal);
+  --color-ivory: var(--ivory);
+  --color-white: var(--white);
+  --color-slate: var(--slate);
+  --color-gold: var(--gold);
+
+  --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
+  --color-background-muted: var(--background-muted);
+  --color-background-inverse: var(--background-inverse);
+  --color-background-hero: var(--background-hero);
+  --color-background-footer: var(--background-footer);
+  --color-background-section-dark: var(--background-section-dark);
+
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-inverse: var(--foreground-inverse);
+  --color-foreground-subtle: var(--foreground-subtle);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+
+  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-card: var(--shadow-card);
+
+  --spacing-section: var(--section-space-y);
+  --spacing-gutter: var(--container-gutter);
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}

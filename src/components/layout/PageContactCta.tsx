@@ -1,0 +1,116 @@
+import Image from "next/image";
+
+import { FadeIn } from "@/components/animations/FadeIn";
+import { RevealText } from "@/components/animations/RevealText";
+import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { Heading } from "@/components/ui/Heading";
+import { Section } from "@/components/ui/Section";
+import { contactSectionContent } from "@/config/contact";
+import type { PublicContactDetails } from "@/sanity/lib/siteSettings";
+
+export type PageContactCtaContent = {
+  eyebrow: string;
+  heading: string;
+  supportingText: string;
+  phoneLabel: string;
+  ctaLabel: string;
+  ctaHref: string;
+};
+
+export type PageContactCtaProps = {
+  contact: PublicContactDetails;
+  content: PageContactCtaContent;
+  headingId: string;
+  sectionId?: string;
+  tone?: "ivory" | "white";
+};
+
+/**
+ * Option 5 split contact CTA shared by inner pages.
+ */
+export function PageContactCta({
+  contact,
+  content,
+  headingId,
+  sectionId = "contact-cta",
+  tone = "ivory",
+}: PageContactCtaProps) {
+  const phoneHref = `tel:${contact.phoneTel}`;
+  const { panelImage } = contactSectionContent;
+
+  return (
+    <Section
+      id={sectionId}
+      tone={tone}
+      spacing="lg"
+      aria-labelledby={headingId}
+    >
+      <Container width="wide">
+        <div className="overflow-hidden rounded-[var(--radius-xl)] border border-border shadow-[var(--shadow-soft)] lg:grid lg:grid-cols-12">
+          <div className="stack-md bg-[var(--background-section-dark)] px-6 py-10 text-ivory md:px-10 md:py-12 lg:col-span-6">
+            <FadeIn direction="up">
+              <p className="text-caption text-bright-teal">{content.eyebrow}</p>
+            </FadeIn>
+
+            <Heading
+              id={headingId}
+              level={2}
+              variant="display"
+              className="max-w-[14ch] text-ivory"
+            >
+              <RevealText as="span" text={content.heading} />
+            </Heading>
+
+            <FadeIn direction="up" delay={0.1}>
+              <p className="max-w-md text-lead text-ivory/75">
+                {content.supportingText}
+              </p>
+            </FadeIn>
+
+            <FadeIn direction="up" delay={0.14}>
+              <div className="stack-md border-t border-white/15 pt-6">
+                <div className="stack-sm">
+                  <p className="text-caption text-bright-teal">
+                    {content.phoneLabel}
+                  </p>
+                  <a
+                    href={phoneHref}
+                    className="font-display text-[clamp(1.75rem,3vw,2.35rem)] leading-none text-ivory transition-colors hover:text-bright-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal"
+                  >
+                    {contact.phoneDisplay}
+                  </a>
+                </div>
+
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <ButtonLink href={phoneHref} variant="inverse" size="lg">
+                    Call the Clinic
+                  </ButtonLink>
+                  <ButtonLink
+                    href={content.ctaHref}
+                    variant="outline"
+                    size="lg"
+                    className="border-white/30 text-ivory hover:border-bright-teal hover:text-bright-teal"
+                  >
+                    {content.ctaLabel}
+                    <span aria-hidden>→</span>
+                  </ButtonLink>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+
+          <div className="relative min-h-[14rem] bg-background-muted lg:col-span-6 lg:min-h-full">
+            <Image
+              src={panelImage.src}
+              alt={panelImage.alt}
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}

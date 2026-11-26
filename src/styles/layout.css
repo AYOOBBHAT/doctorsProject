@@ -1,0 +1,92 @@
+/*
+  Layout utilities — containers, sections, editorial stacks.
+*/
+
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+@utility container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+@utility container-wide {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+@utility section-space {
+  padding-block: var(--section-space-y);
+}
+
+@utility section-space-sm {
+  padding-block: clamp(2.75rem, 5vw, 4.25rem);
+}
+
+@utility section-space-lg {
+  padding-block: clamp(5.5rem, 11vw, 9.5rem);
+}
+
+@utility stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@utility stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+@utility stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+@utility rule-hairline {
+  height: 1px;
+  width: 100%;
+  background: var(--border);
+}
+
+@utility rule-teal {
+  height: 1px;
+  width: 3rem;
+  background: var(--teal);
+}
+
+@keyframes focus-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+.focus-marquee {
+  animation: focus-marquee-scroll 28s linear infinite;
+}
+
+.focus-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+  }
+}
