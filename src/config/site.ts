@@ -16,12 +16,14 @@ export const siteConfig = {
   ),
   /**
    * Verified public contact details only.
-   * Email, address, WhatsApp and social URLs come from published Sanity
+   * Address, WhatsApp and social URLs come from published Sanity
    * Site Settings when present — never invent them here.
    */
   contact: {
     phoneDisplay: "+91 96503 17811",
     phoneTel: "+919650317811",
+    /** Official clinic email supplied for public contact. */
+    email: "drimran0918@yahoo.in",
     /** Clinic phone used for WhatsApp click-to-chat (wa.me). */
     whatsappEnabled: true,
   },

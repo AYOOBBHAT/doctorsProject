@@ -62,12 +62,22 @@ export function SiteFooter({ contact }: SiteFooterProps) {
 
           <div className="stack-md lg:col-span-3">
             <p className="text-caption text-ivory/45">Contact</p>
-            <a
-              href={phoneHref}
-              className="font-heading text-body text-ivory transition-colors hover:text-bright-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c1520]"
-            >
-              {contact.phoneDisplay}
-            </a>
+            <div className="stack-sm">
+              <a
+                href={phoneHref}
+                className="font-heading text-body text-ivory transition-colors hover:text-bright-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c1520]"
+              >
+                {contact.phoneDisplay}
+              </a>
+              {contact.email ? (
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="break-all font-heading text-body text-ivory/80 transition-colors hover:text-bright-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c1520]"
+                >
+                  {contact.email}
+                </a>
+              ) : null}
+            </div>
 
             {contact.socialLinks.length > 0 ? (
               <ul

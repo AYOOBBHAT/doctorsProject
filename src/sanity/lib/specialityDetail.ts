@@ -1,4 +1,8 @@
 import { approvedSpecialities } from "@/config/specialities";
+import {
+  normalizeSpecialityProcedures,
+  type SpecialityProcedureItem,
+} from "@/lib/specialityProcedures";
 import { client } from "@/sanity/lib/client";
 import {
   doctorsBySpecialityIdQuery,
@@ -30,7 +34,7 @@ export type SpecialityPageData = {
   description: Speciality["description"] | null;
   image: Speciality["image"] | null;
   displayImage: SpecialityDisplayImage;
-  procedures: string[];
+  procedures: SpecialityProcedureItem[];
   seo: Speciality["seo"] | null;
   source: "sanity" | "approved-fallback";
   specialityId: string | null;
@@ -137,7 +141,7 @@ export async function getSpecialityPageData(
       description: null,
       image: null,
       displayImage: resolveDisplayImage(approved.title, approved, null),
-      procedures: [],
+      procedures: [...approved.defaultProcedures],
       seo: null,
       source: "approved-fallback",
       specialityId: null,
@@ -151,10 +155,9 @@ export async function getSpecialityPageData(
     getPublishedFaqsForSpeciality(slug),
   ]);
 
+  const fromSanity = normalizeSpecialityProcedures(document.procedures);
   const procedures =
-    document.procedures
-      ?.map((item) => item.trim())
-      .filter((item): item is string => Boolean(item)) ?? [];
+    fromSanity.length > 0 ? fromSanity : [...approved.defaultProcedures];
 
   const title = document.title?.trim() || approved.title;
 

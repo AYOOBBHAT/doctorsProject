@@ -82,6 +82,20 @@ export function PageContactCta({
                   </a>
                 </div>
 
+                {contact.email ? (
+                  <div className="stack-sm">
+                    <p className="text-caption text-bright-teal">
+                      {contactSectionContent.emailLabel}
+                    </p>
+                    <a
+                      href={`mailto:${contact.email}`}
+                      className="break-all font-heading text-body text-ivory/90 transition-colors hover:text-bright-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal"
+                    >
+                      {contact.email}
+                    </a>
+                  </div>
+                ) : null}
+
                 <div className="flex flex-wrap gap-3 pt-2">
                   <ButtonLink href={phoneHref} variant="inverse" size="lg">
                     Call the Clinic

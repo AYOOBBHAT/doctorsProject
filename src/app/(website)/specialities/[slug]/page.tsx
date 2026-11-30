@@ -22,7 +22,7 @@ type SpecialityPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-/** Only the four approved speciality slugs are valid routes. */
+/** Only approved speciality slugs are valid routes. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {

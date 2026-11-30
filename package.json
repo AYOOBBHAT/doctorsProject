@@ -9,6 +9,7 @@
     "lint": "eslint",
     "sanity": "sanity",
     "seed:doctor-credentials": "node --env-file=.env.local scripts/seed-doctor-credentials.mjs",
+    "seed:specialities-contact": "node --env-file=.env.local scripts/seed-specialities-and-contact.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",

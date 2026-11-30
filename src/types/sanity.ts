@@ -79,6 +79,19 @@ export type Doctor = {
   seo?: SanitySeo;
 };
 
+export type SanitySpecialityProcedureChild = {
+  _key?: string;
+  _type?: "specialityProcedureChild";
+  title?: string;
+};
+
+export type SanitySpecialityProcedure = {
+  _key?: string;
+  _type?: "specialityProcedure";
+  title?: string;
+  subprocedures?: SanitySpecialityProcedureChild[];
+};
+
 export type Speciality = {
   _id: string;
   title?: string;
@@ -86,7 +99,8 @@ export type Speciality = {
   summary?: string;
   description?: SanityBlockContent;
   image?: CloudinaryImageAsset;
-  procedures?: string[];
+  /** Structured procedures, or legacy string values during migration. */
+  procedures?: Array<string | SanitySpecialityProcedure>;
   order?: number;
   seo?: SanitySeo;
 };

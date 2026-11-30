@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Dedicated specialities listing — shows only the four approved specialities.
+ * Dedicated specialities listing — shows only the approved specialities.
  */
 export default async function SpecialitiesPage() {
   const [specialities, contact] = await Promise.all([

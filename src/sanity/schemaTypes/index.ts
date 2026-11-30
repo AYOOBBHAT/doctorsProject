@@ -13,6 +13,10 @@ import { cloudinaryImage } from "./objects/cloudinaryImage";
 import { cloudinaryVideo } from "./objects/cloudinaryVideo";
 import { seo } from "./objects/seo";
 import { socialLink } from "./objects/socialLink";
+import {
+  specialityProcedure,
+  specialityProcedureChild,
+} from "./objects/specialityProcedure";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   // Documents
@@ -30,4 +34,6 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   cloudinaryVideo,
   seo,
   socialLink,
+  specialityProcedure,
+  specialityProcedureChild,
 ];

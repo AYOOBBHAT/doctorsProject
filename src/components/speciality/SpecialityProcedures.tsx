@@ -8,9 +8,10 @@ import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { specialityDetailContent } from "@/config/specialityDetail";
+import type { SpecialityProcedureItem } from "@/lib/specialityProcedures";
 
 export type SpecialityProceduresProps = {
-  procedures: string[];
+  procedures: SpecialityProcedureItem[];
 };
 
 export function SpecialityProcedures({
@@ -50,7 +51,7 @@ export function SpecialityProcedures({
         >
           {procedures.map((procedure, index) => (
             <StaggerItem
-              key={`${procedure}-${index}`}
+              key={`${procedure.title}-${index}`}
               role="listitem"
               className="rounded-[var(--radius-lg)] border border-border bg-white p-5 shadow-[var(--shadow-card)]"
             >
@@ -58,9 +59,26 @@ export function SpecialityProcedures({
                 <p className="font-display text-2xl leading-none text-teal/75">
                   {String(index + 1).padStart(2, "0")}
                 </p>
-                <p className="font-heading text-lg text-foreground">
-                  {procedure}
-                </p>
+                <div className="min-w-0 flex-1 stack-sm">
+                  <p className="font-heading text-lg text-foreground">
+                    {procedure.title}
+                  </p>
+                  {procedure.subprocedures.length > 0 ? (
+                    <ul
+                      className="stack-xs border-l border-border pl-4"
+                      aria-label={`Procedures under ${procedure.title}`}
+                    >
+                      {procedure.subprocedures.map((child) => (
+                        <li
+                          key={`${procedure.title}-${child}`}
+                          className="text-body text-foreground/80"
+                        >
+                          {child}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
               </div>
             </StaggerItem>
           ))}

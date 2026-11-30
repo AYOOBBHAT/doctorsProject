@@ -85,7 +85,12 @@ export function resolvePublicContact(
     siteConfig.contact.phoneTel;
 
   const emailRaw = settings?.contactEmail?.trim();
-  const email = emailRaw && isEmail(emailRaw) ? emailRaw : undefined;
+  const emailFromSanity = emailRaw && isEmail(emailRaw) ? emailRaw : undefined;
+  const emailFallback =
+    siteConfig.contact.email && isEmail(siteConfig.contact.email)
+      ? siteConfig.contact.email
+      : undefined;
+  const email = emailFromSanity || emailFallback;
 
   const addressRaw = settings?.address?.trim();
   const address = addressRaw || undefined;

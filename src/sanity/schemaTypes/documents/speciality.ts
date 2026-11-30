@@ -43,9 +43,12 @@ export const speciality = defineType({
       name: "procedures",
       title: "Relevant procedures or treatment areas",
       type: "array",
-      of: [{ type: "string" }],
+      of: [{ type: "specialityProcedure" }],
       description:
-        "Verified procedure or treatment-area labels only. Leave empty until approved — do not invent clinical lists.",
+        "Verified procedure names only, with optional nested procedures. Do not invent clinical claims or technique descriptions.",
+      options: {
+        sortable: true,
+      },
     }),
     defineField({
       name: "order",
