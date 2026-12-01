@@ -67,10 +67,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  const [postSlugs, videoSlugs] = await Promise.all([
-    getPublishedPostSlugs(),
-    getPublishedVideoSlugs(),
-  ]);
+  let postSlugs: string[] = [];
+  let videoSlugs: string[] = [];
+  try {
+    [postSlugs, videoSlugs] = await Promise.all([
+      getPublishedPostSlugs(),
+      getPublishedVideoSlugs(),
+    ]);
+  } catch {
+    // Build/runtime without Sanity access still ships static URLs.
+  }
 
   const articleEntries: MetadataRoute.Sitemap = postSlugs.map((slug) => ({
     url: `${base}/insights/${slug}`,
