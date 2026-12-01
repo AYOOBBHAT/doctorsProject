@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { colorectalPageContent } from "@/config/colorectalSurgery";
 import { approvedServices } from "@/config/services";
 import { approvedSpecialities } from "@/config/specialities";
 import { siteConfig } from "@/config/site";
@@ -30,7 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     },
     {
-      url: `${base}/services`,
+      url: `${base}${colorectalPageContent.listingHref}`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.85,

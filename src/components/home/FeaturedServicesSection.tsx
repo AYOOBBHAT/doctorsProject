@@ -10,9 +10,9 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
+import { colorectalPageContent } from "@/config/colorectalSurgery";
 import { approvedServices } from "@/config/services";
 import { approvedSpecialities } from "@/config/specialities";
-import { servicesPageContent } from "@/config/servicesPage";
 
 /**
  * Homepage discovery for dedicated treatment/service guides.
@@ -87,8 +87,11 @@ export function FeaturedServicesSection() {
         </StaggerChildren>
 
         <FadeIn direction="up" delay={0.1} className="text-center">
-          <ButtonLink href={servicesPageContent.listingHref} variant="outline">
-            View all services
+          <ButtonLink
+            href={colorectalPageContent.listingHref}
+            variant="outline"
+          >
+            View colorectal surgery
             <span aria-hidden>→</span>
           </ButtonLink>
         </FadeIn>

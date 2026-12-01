@@ -1,15 +1,30 @@
-export const navigationLinks = [
+import { getColorectalNavChildren } from "@/config/colorectalSurgery";
+
+export type NavigationChildLink = {
+  label: string;
+  href: string;
+};
+
+export type NavigationLink = {
+  label: string;
+  href: string;
+  children?: NavigationChildLink[];
+};
+
+export const navigationLinks: NavigationLink[] = [
   { label: "About", href: "/about" },
   { label: "Specialities", href: "/specialities" },
-  { label: "Services", href: "/services" },
+  {
+    label: "Colorectal Surgery",
+    href: "/colorectal-surgery",
+    children: getColorectalNavChildren(),
+  },
   { label: "Insights", href: "/insights" },
   { label: "Videos", href: "/videos" },
   { label: "Contact", href: "/#contact" },
-] as const;
+];
 
 export const primaryCta = {
   label: "Book a Consultation",
   href: "/#contact",
 } as const;
-
-export type NavigationLink = (typeof navigationLinks)[number];

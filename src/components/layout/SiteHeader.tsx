@@ -6,8 +6,159 @@ import { useEffect, useId, useState } from "react";
 import { SiteLogo } from "@/components/layout/SiteLogo";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { navigationLinks, primaryCta } from "@/config/navigation";
+import {
+  navigationLinks,
+  primaryCta,
+  type NavigationLink,
+} from "@/config/navigation";
 import { cn } from "@/lib/cn";
+
+function DesktopNavItem({ item }: { item: NavigationLink }) {
+  const hasChildren = Boolean(item.children?.length);
+  const menuId = useId();
+
+  if (!hasChildren) {
+    return (
+      <Link
+        href={item.href}
+        className="font-heading text-[0.8125rem] font-medium tracking-[0.06em] text-foreground/80 uppercase transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
+      >
+        {item.label}
+      </Link>
+    );
+  }
+
+  return (
+    <div className="group relative">
+      <Link
+        href={item.href}
+        className="inline-flex items-center gap-1.5 font-heading text-[0.8125rem] font-medium tracking-[0.06em] text-foreground/80 uppercase transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
+        aria-haspopup="true"
+        aria-controls={menuId}
+      >
+        {item.label}
+        <span
+          aria-hidden
+          className="text-[0.65rem] transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+        >
+          ▾
+        </span>
+      </Link>
+
+      <div
+        id={menuId}
+        role="menu"
+        aria-label={item.label}
+        className="invisible absolute top-full left-1/2 z-50 pt-3 opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+      >
+        <div className="-translate-x-1/2 rounded-[var(--radius-lg)] border border-border bg-white p-2 shadow-[var(--shadow-soft)]">
+          <ul className="max-h-[min(70vh,28rem)] w-[18.5rem] overflow-y-auto py-1">
+            <li>
+              <Link
+                role="menuitem"
+                href={item.href}
+                className="block rounded-md px-3 py-2.5 font-heading text-sm text-teal transition-colors hover:bg-background-muted focus-visible:bg-background-muted focus-visible:outline-none"
+              >
+                View all {item.label}
+              </Link>
+            </li>
+            {item.children?.map((child) => (
+              <li key={child.href + child.label}>
+                <Link
+                  role="menuitem"
+                  href={child.href}
+                  className="block rounded-md px-3 py-2.5 font-heading text-sm text-foreground/85 transition-colors hover:bg-background-muted hover:text-teal focus-visible:bg-background-muted focus-visible:outline-none"
+                >
+                  {child.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MobileNavItem({
+  item,
+  onNavigate,
+}: {
+  item: NavigationLink;
+  onNavigate: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const hasChildren = Boolean(item.children?.length);
+
+  if (!hasChildren) {
+    return (
+      <Link
+        href={item.href}
+        className="rounded-md px-2 py-3.5 font-heading text-base tracking-wide text-foreground transition-colors hover:bg-background-muted hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+        onClick={onNavigate}
+      >
+        {item.label}
+      </Link>
+    );
+  }
+
+  return (
+    <div className="border-b border-border/70 last:border-b-0">
+      <div className="flex items-stretch gap-1">
+        <Link
+          href={item.href}
+          className="min-w-0 flex-1 rounded-md px-2 py-3.5 font-heading text-base tracking-wide text-foreground transition-colors hover:bg-background-muted hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+          onClick={onNavigate}
+        >
+          {item.label}
+        </Link>
+        <button
+          type="button"
+          className="rounded-md px-3 text-foreground/70 transition-colors hover:bg-background-muted hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label={`${open ? "Hide" : "Show"} ${item.label} links`}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span
+            aria-hidden
+            className={cn(
+              "inline-block text-sm transition-transform duration-200",
+              open && "rotate-180",
+            )}
+          >
+            ▾
+          </span>
+        </button>
+      </div>
+      <div id={panelId} hidden={!open} className={cn(!open && "hidden")}>
+        <ul className="pb-2 pl-2">
+          <li>
+            <Link
+              href={item.href}
+              className="block rounded-md px-2 py-2.5 font-heading text-sm text-teal transition-colors hover:bg-background-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              onClick={onNavigate}
+            >
+              View all {item.label}
+            </Link>
+          </li>
+          {item.children?.map((child) => (
+            <li key={child.href + child.label}>
+              <Link
+                href={child.href}
+                className="block rounded-md px-2 py-2.5 font-heading text-sm text-foreground/85 transition-colors hover:bg-background-muted hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                onClick={onNavigate}
+              >
+                {child.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -65,13 +216,7 @@ export function SiteHeader() {
           className="hidden items-center gap-7 xl:flex"
         >
           {navigationLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="font-heading text-[0.8125rem] font-medium tracking-[0.06em] text-foreground/80 uppercase transition-colors hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
-            >
-              {item.label}
-            </Link>
+            <DesktopNavItem key={item.href + item.label} item={item} />
           ))}
         </nav>
 
@@ -120,21 +265,18 @@ export function SiteHeader() {
         hidden={!menuOpen}
         inert={!menuOpen ? true : undefined}
         className={cn(
-          "border-t border-border bg-white lg:hidden",
+          "max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t border-border bg-white lg:hidden",
           menuOpen ? "block" : "hidden",
         )}
       >
         <Container width="wide" className="flex flex-col gap-1 py-5">
           <nav aria-label="Mobile primary" className="flex flex-col">
             {navigationLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-md px-2 py-3.5 font-heading text-base tracking-wide text-foreground transition-colors hover:bg-background-muted hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-                onClick={closeMenu}
-              >
-                {item.label}
-              </Link>
+              <MobileNavItem
+                key={item.href + item.label}
+                item={item}
+                onNavigate={closeMenu}
+              />
             ))}
           </nav>
           <div className="mt-3 px-2 pb-2">
