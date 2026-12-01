@@ -6,6 +6,10 @@
 export type SpecialityProcedureItem = {
   title: string;
   subprocedures: string[];
+  /** Optional link to a dedicated service page. */
+  href?: string;
+  /** Optional short description shown on linked treatment cards. */
+  description?: string;
 };
 
 type LegacyOrStructuredProcedure =

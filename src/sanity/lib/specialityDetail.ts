@@ -1,4 +1,5 @@
 import { approvedSpecialities } from "@/config/specialities";
+import { enrichProceduresWithServices } from "@/lib/enrichProceduresWithServices";
 import {
   normalizeSpecialityProcedures,
   type SpecialityProcedureItem,
@@ -141,7 +142,9 @@ export async function getSpecialityPageData(
       description: null,
       image: null,
       displayImage: resolveDisplayImage(approved.title, approved, null),
-      procedures: [...approved.defaultProcedures],
+      procedures: enrichProceduresWithServices(slug, [
+        ...approved.defaultProcedures,
+      ]),
       seo: null,
       source: "approved-fallback",
       specialityId: null,
@@ -156,8 +159,10 @@ export async function getSpecialityPageData(
   ]);
 
   const fromSanity = normalizeSpecialityProcedures(document.procedures);
-  const procedures =
-    fromSanity.length > 0 ? fromSanity : [...approved.defaultProcedures];
+  const procedures = enrichProceduresWithServices(
+    slug,
+    fromSanity.length > 0 ? fromSanity : [...approved.defaultProcedures],
+  );
 
   const title = document.title?.trim() || approved.title;
 

@@ -7,6 +7,8 @@ export type ApprovedService = {
   title: string;
   slug: string;
   href: string;
+  /** Short patient-facing blurb for cards and listings. */
+  shortDescription: string;
   /** Related speciality slug for internal linking. */
   relatedSpecialitySlug: string;
   order: number;
@@ -18,6 +20,8 @@ export const approvedServices = [
     title: "Rectal Prolapse Treatment",
     slug: "rectal-prolapse-treatment",
     href: "/services/rectal-prolapse-treatment",
+    shortDescription:
+      "Assessment and care for rectal prolapse, including laparoscopic rectopexy when surgery is appropriate.",
     relatedSpecialitySlug: "minimally-invasive-proctology-surgeries",
     order: 1,
   },

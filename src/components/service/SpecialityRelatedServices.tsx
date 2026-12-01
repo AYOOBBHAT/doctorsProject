@@ -42,7 +42,7 @@ export function SpecialityRelatedServices({
           </Heading>
           <FadeIn direction="up" delay={0.06}>
             <p className="text-lead text-foreground-muted">
-              Patient-focused information on conditions assessed within this
+              Patient-focused guides for conditions assessed within this
               speciality.
             </p>
           </FadeIn>
@@ -57,13 +57,16 @@ export function SpecialityRelatedServices({
               >
                 <Link
                   href={service.href}
-                  className="group flex h-full flex-col justify-between rounded-[var(--radius-lg)] border border-border bg-background-muted/40 px-6 py-6 transition-colors hover:border-teal/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                  className="group flex h-full flex-col rounded-[var(--radius-lg)] border border-border bg-white px-6 py-6 shadow-[var(--shadow-card)] transition-colors hover:border-teal/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
                 >
                   <span className="font-heading text-title text-foreground transition-colors group-hover:text-teal">
                     {service.title}
                   </span>
-                  <span className="mt-4 text-small text-teal">
-                    Read more
+                  <p className="mt-3 flex-1 text-body text-foreground/75">
+                    {service.shortDescription}
+                  </p>
+                  <span className="mt-5 text-small text-teal">
+                    View treatment guide
                     <span aria-hidden> →</span>
                   </span>
                 </Link>

@@ -1,5 +1,6 @@
 import { ApproachVideoSection } from "@/components/home/ApproachVideoSection";
 import { ContactSection } from "@/components/home/ContactSection";
+import { FeaturedServicesSection } from "@/components/home/FeaturedServicesSection";
 import { HomeHero } from "@/components/home/HomeHero";
 import { InsightsSection } from "@/components/home/InsightsSection";
 import { PatientJourneySection } from "@/components/home/PatientJourneySection";
@@ -32,6 +33,7 @@ export default async function HomePage() {
       <main id="main-content" tabIndex={-1} className="outline-none">
         <HomeHero />
         <SpecialitiesSection specialities={specialities} />
+        <FeaturedServicesSection />
         <PhilosophySection />
         <ApproachVideoSection videos={videos} />
         <PatientJourneySection />
