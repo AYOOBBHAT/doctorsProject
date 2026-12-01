@@ -34,6 +34,7 @@ const proctologyProcedures: SpecialityProcedureItem[] = [
   { title: "Laser Fistula Surgery", subprocedures: [] },
   { title: "Laser Pilonidal Sinus Surgery", subprocedures: [] },
   { title: "Laser Fissure Surgery", subprocedures: [] },
+  { title: "Rectal Prolapse Treatment", subprocedures: [] },
 ];
 
 export const approvedSpecialities = [

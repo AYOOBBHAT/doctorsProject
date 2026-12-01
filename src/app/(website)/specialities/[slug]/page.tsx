@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { SpecialityRelatedServices } from "@/components/service/SpecialityRelatedServices";
 import { SpecialityContactCta } from "@/components/speciality/SpecialityContactCta";
 import { SpecialityDoctor } from "@/components/speciality/SpecialityDoctor";
 import { SpecialityFaqs } from "@/components/speciality/SpecialityFaqs";
@@ -156,6 +157,7 @@ export default async function SpecialityDetailPage({
         <SpecialityHero speciality={speciality} contact={contact} />
         <SpecialityOverview speciality={speciality} />
         <SpecialityProcedures procedures={speciality.procedures} />
+        <SpecialityRelatedServices specialitySlug={speciality.slug} />
         <SpecialityDoctor
           doctors={speciality.doctors}
           showEmptyState={showDoctorEmpty}

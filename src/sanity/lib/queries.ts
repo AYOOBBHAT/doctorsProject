@@ -500,3 +500,31 @@ export const faqsQuery = groq`
     order
   }
 `;
+
+/** Published service page by slug (approved routes still gated in config). */
+export const serviceBySlugQuery = groq`
+  *[_type == "service" && slug.current == $slug && published == true][0]{
+    _id,
+    title,
+    "slug": slug.current,
+    summary,
+    overview,
+    image{
+      publicId,
+      secureUrl,
+      alt,
+      width,
+      height,
+      format,
+      version,
+      folder
+    },
+    faqs[]{ question, answer },
+    seo,
+    relatedSpeciality->{
+      title,
+      "slug": slug.current
+    },
+    published
+  }
+`;

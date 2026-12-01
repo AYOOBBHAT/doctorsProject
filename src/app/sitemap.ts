@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { approvedServices } from "@/config/services";
 import { approvedSpecialities } from "@/config/specialities";
 import { siteConfig } from "@/config/site";
 import { getPublishedPostSlugs } from "@/sanity/lib/posts";
@@ -53,6 +54,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.3,
     },
     ...approvedSpecialities.map((item) => ({
+      url: `${base}${item.href}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...approvedServices.map((item) => ({
       url: `${base}${item.href}`,
       lastModified: now,
       changeFrequency: "monthly" as const,

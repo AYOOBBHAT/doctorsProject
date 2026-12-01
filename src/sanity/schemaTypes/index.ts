@@ -5,6 +5,7 @@ import { doctor } from "./documents/doctor";
 import { faq } from "./documents/faq";
 import { portfolio } from "./documents/portfolio";
 import { post } from "./documents/post";
+import { service } from "./documents/service";
 import { siteSettings } from "./documents/siteSettings";
 import { speciality } from "./documents/speciality";
 import { video } from "./documents/video";
@@ -22,6 +23,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   // Documents
   doctor,
   speciality,
+  service,
   post,
   category,
   video,

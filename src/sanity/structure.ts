@@ -20,6 +20,7 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       S.documentTypeListItem("doctor").title("Doctors"),
       S.documentTypeListItem("speciality").title("Specialities"),
+      S.documentTypeListItem("service").title("Service pages"),
       S.divider(),
       S.documentTypeListItem("post").title("Blog Posts"),
       S.documentTypeListItem("category").title("Categories"),
