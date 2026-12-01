@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Sora, Source_Sans_3 } from "next/font/google";
 
+import { HashScroll } from "@/components/layout/HashScroll";
 import { siteConfig } from "@/config/site";
 
 import "../globals.css";
@@ -59,7 +60,10 @@ export default function RootLayout({
       lang={siteConfig.locale}
       className={`${instrumentSerif.variable} ${sora.variable} ${sourceSans.variable}`}
     >
-      <body className="font-body antialiased">{children}</body>
+      <body className="font-body antialiased">
+        <HashScroll />
+        {children}
+      </body>
     </html>
   );
 }
