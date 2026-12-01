@@ -528,3 +528,28 @@ export const serviceBySlugQuery = groq`
     published
   }
 `;
+
+/** Published service docs for approved directory slugs only. */
+export const publishedServicesBySlugsQuery = groq`
+  *[_type == "service" && published == true && slug.current in $slugs]{
+    _id,
+    title,
+    "slug": slug.current,
+    summary,
+    image{
+      publicId,
+      secureUrl,
+      alt,
+      width,
+      height,
+      format,
+      version,
+      folder
+    },
+    relatedSpeciality->{
+      title,
+      "slug": slug.current
+    },
+    published
+  }
+`;

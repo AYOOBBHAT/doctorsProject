@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { servicesPageContent } from "@/config/servicesPage";
 import { cn } from "@/lib/cn";
 
 export type ServiceBreadcrumbProps = {
@@ -23,7 +24,12 @@ export function ServiceBreadcrumb({ title, className }: ServiceBreadcrumbProps) 
           /
         </li>
         <li>
-          <span className="text-foreground-muted">Services</span>
+          <Link
+            href={servicesPageContent.listingHref}
+            className="transition-colors hover:text-teal focus-visible:text-teal"
+          >
+            {servicesPageContent.listingLabel}
+          </Link>
         </li>
         <li aria-hidden className="text-border">
           /

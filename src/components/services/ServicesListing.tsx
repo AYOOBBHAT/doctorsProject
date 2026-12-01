@@ -1,0 +1,104 @@
+import Link from "next/link";
+
+import { FadeIn } from "@/components/animations/FadeIn";
+import { RevealText } from "@/components/animations/RevealText";
+import { StaggerChildren } from "@/components/animations/StaggerChildren";
+import { ServiceListingCard } from "@/components/services/ServiceListingCard";
+import { Container } from "@/components/ui/Container";
+import { Heading } from "@/components/ui/Heading";
+import { Section } from "@/components/ui/Section";
+import { servicesPageContent } from "@/config/servicesPage";
+import type { ServiceDirectoryCard } from "@/sanity/lib/serviceDetail";
+
+export type ServicesListingProps = {
+  services: ServiceDirectoryCard[];
+};
+
+export function ServicesListing({ services }: ServicesListingProps) {
+  const { hero, empty } = servicesPageContent;
+
+  return (
+    <Section
+      id="services"
+      tone="ivory"
+      spacing="none"
+      aria-labelledby="services-listing-heading"
+      className="relative isolate overflow-hidden pt-[calc(var(--header-height)+2rem)] pb-16 md:pt-[calc(var(--header-height)+2.75rem)] md:pb-24"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,color-mix(in_srgb,var(--teal)_12%,transparent),transparent_55%),radial-gradient(ellipse_at_bottom_right,color-mix(in_srgb,var(--bright-teal)_8%,transparent),transparent_50%)]"
+      />
+
+      <Container width="wide" className="relative stack-lg">
+        <nav aria-label="Breadcrumb" className="text-small">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-foreground-muted">
+            <li>
+              <Link
+                href="/"
+                className="transition-colors hover:text-teal focus-visible:text-teal"
+              >
+                Home
+              </Link>
+            </li>
+            <li aria-hidden className="text-border">
+              /
+            </li>
+            <li>
+              <span className="text-foreground" aria-current="page">
+                Services
+              </span>
+            </li>
+          </ol>
+        </nav>
+
+        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="stack-md lg:col-span-7">
+            <FadeIn direction="up">
+              <p className="text-caption text-teal">{hero.eyebrow}</p>
+            </FadeIn>
+            <Heading
+              id="services-listing-heading"
+              level={1}
+              variant="display"
+              className="max-w-[16ch] text-foreground"
+            >
+              <RevealText as="span" text={hero.heading} />
+            </Heading>
+          </div>
+          <FadeIn direction="up" delay={0.08} className="stack-sm lg:col-span-5">
+            <p className="max-w-md text-lead text-foreground-muted lg:ml-auto">
+              {hero.supportingText}
+            </p>
+          </FadeIn>
+        </div>
+
+        {services.length > 0 ? (
+          <StaggerChildren
+            className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+            stagger={0.08}
+          >
+            {services.map((service, index) => (
+              <ServiceListingCard
+                key={service.slug}
+                service={service}
+                index={index}
+              />
+            ))}
+          </StaggerChildren>
+        ) : (
+          <FadeIn direction="up">
+            <div className="rounded-[var(--radius-lg)] border border-dashed border-border bg-white/70 px-6 py-12 text-center">
+              <h2 className="font-heading text-title text-foreground">
+                {empty.heading}
+              </h2>
+              <p className="mx-auto mt-3 max-w-md text-body text-foreground-muted">
+                {empty.body}
+              </p>
+            </div>
+          </FadeIn>
+        )}
+      </Container>
+    </Section>
+  );
+}

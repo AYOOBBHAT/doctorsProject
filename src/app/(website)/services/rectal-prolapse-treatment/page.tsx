@@ -94,7 +94,7 @@ export default async function RectalProlapseTreatmentPage() {
         "@type": "ListItem",
         position: 2,
         name: "Services",
-        item: `${siteConfig.url}/specialities`,
+        item: `${siteConfig.url}/services`,
       },
       {
         "@type": "ListItem",
