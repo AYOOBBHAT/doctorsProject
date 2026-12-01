@@ -40,7 +40,9 @@ export function FadeIn({
   duration = "base",
   delay = 0,
   once = true,
-  amount = 0.25,
+  // Any visible pixel should reveal content. A high threshold left tall
+  // blocks (e.g. contact panels) stuck at opacity 0 on hash / soft nav.
+  amount = 0,
   ...props
 }: FadeInProps) {
   const reducedMotion = usePrefersReducedMotion();
@@ -66,7 +68,7 @@ export function FadeIn({
         x: 0,
         y: 0,
       }}
-      viewport={{ once, amount }}
+      viewport={{ once, amount, margin: "0px 0px -8% 0px" }}
       transition={{
         duration: motionDurations[duration],
         delay,

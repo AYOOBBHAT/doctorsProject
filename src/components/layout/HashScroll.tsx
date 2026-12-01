@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 function scrollToHash(hash: string, behavior: ScrollBehavior = "auto") {
@@ -29,18 +29,23 @@ function scrollToHash(hash: string, behavior: ScrollBehavior = "auto") {
  */
 export function HashScroll() {
   const pathname = usePathname();
+  const pendingHashRef = useRef("");
 
   useEffect(() => {
     let cancelled = false;
     const timeouts: number[] = [];
 
-    if (window.location.hash) {
+    if (window.location.hash || pendingHashRef.current) {
       history.scrollRestoration = "manual";
     }
 
     const run = (behavior: ScrollBehavior = "auto") => {
       if (cancelled) return;
-      scrollToHash(window.location.hash, behavior);
+      const hash = window.location.hash || pendingHashRef.current;
+      if (!hash) return;
+      if (scrollToHash(hash, behavior)) {
+        pendingHashRef.current = "";
+      }
     };
 
     const schedule = () => {
@@ -73,7 +78,11 @@ export function HashScroll() {
       if (anchor.origin !== window.location.origin) return;
 
       const nextPath = anchor.pathname || "/";
-      if (nextPath !== window.location.pathname) return;
+      if (nextPath !== window.location.pathname) {
+        // Cross-page hash link (e.g. Services → /#contact).
+        pendingHashRef.current = anchor.hash;
+        return;
+      }
 
       // Same-page hash links: Next soft-nav may skip native scroll.
       timeouts.push(

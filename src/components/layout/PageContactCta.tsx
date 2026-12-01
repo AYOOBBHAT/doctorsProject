@@ -67,60 +67,57 @@ export function PageContactCta({
               <RevealText as="span" text={content.heading} />
             </Heading>
 
-            <FadeIn direction="up" delay={0.1}>
-              <p className="max-w-md text-lead text-ivory/75">
-                {content.supportingText}
-              </p>
-            </FadeIn>
+            {/* Verified contact details stay visible without whileInView FadeIn. */}
+            <div className="stack-md border-t border-white/15 pt-6">
+              <div className="stack-sm">
+                <p className="text-caption text-bright-teal">
+                  {content.phoneLabel}
+                </p>
+                <a
+                  href={phoneHref}
+                  className="font-display text-[clamp(1.75rem,3vw,2.35rem)] leading-none text-ivory transition-colors hover:text-bright-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal"
+                >
+                  {contact.phoneDisplay}
+                </a>
+              </div>
 
-            <FadeIn direction="up" delay={0.14}>
-              <div className="stack-md border-t border-white/15 pt-6">
+              {contact.email ? (
                 <div className="stack-sm">
                   <p className="text-caption text-bright-teal">
-                    {content.phoneLabel}
+                    {contactSectionContent.emailLabel}
                   </p>
                   <a
-                    href={phoneHref}
-                    className="font-display text-[clamp(1.75rem,3vw,2.35rem)] leading-none text-ivory transition-colors hover:text-bright-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal"
+                    href={`mailto:${contact.email}`}
+                    className="break-all font-heading text-body text-ivory/90 transition-colors hover:text-bright-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal"
                   >
-                    {contact.phoneDisplay}
+                    {contact.email}
                   </a>
                 </div>
+              ) : null}
 
-                {contact.email ? (
-                  <div className="stack-sm">
-                    <p className="text-caption text-bright-teal">
-                      {contactSectionContent.emailLabel}
-                    </p>
-                    <a
-                      href={`mailto:${contact.email}`}
-                      className="break-all font-heading text-body text-ivory/90 transition-colors hover:text-bright-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal"
-                    >
-                      {contact.email}
-                    </a>
-                  </div>
-                ) : null}
+              {contact.address ? (
+                <ClinicLocation contact={contact} tone="dark" />
+              ) : null}
 
-                {contact.address ? (
-                  <ClinicLocation contact={contact} tone="dark" />
-                ) : null}
-
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <ButtonLink href={phoneHref} variant="inverse" size="lg">
-                    Call the Clinic
-                  </ButtonLink>
-                  <ButtonLink
-                    href={content.ctaHref}
-                    variant="outline"
-                    size="lg"
-                    className="border-white/30 text-ivory hover:border-bright-teal hover:text-bright-teal"
-                  >
-                    {content.ctaLabel}
-                    <span aria-hidden>→</span>
-                  </ButtonLink>
-                </div>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <ButtonLink href={phoneHref} variant="inverse" size="lg">
+                  Call the Clinic
+                </ButtonLink>
+                <ButtonLink
+                  href={content.ctaHref}
+                  variant="outline"
+                  size="lg"
+                  className="border-white/30 text-ivory hover:border-bright-teal hover:text-bright-teal"
+                >
+                  {content.ctaLabel}
+                  <span aria-hidden>→</span>
+                </ButtonLink>
               </div>
-            </FadeIn>
+            </div>
+
+            <p className="max-w-md text-lead text-ivory/75">
+              {content.supportingText}
+            </p>
           </div>
 
           <div className="relative min-h-[14rem] bg-background-muted lg:col-span-6 lg:min-h-full">

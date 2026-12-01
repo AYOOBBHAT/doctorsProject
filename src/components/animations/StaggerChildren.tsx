@@ -35,7 +35,7 @@ export function StaggerChildren({
       className={cn(className)}
       initial="hidden"
       whileInView="show"
-      viewport={{ once, amount: 0.15 }}
+      viewport={{ once, amount: 0, margin: "0px 0px -8% 0px" }}
       variants={{
         hidden: {},
         show: {
