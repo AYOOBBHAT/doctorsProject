@@ -8,12 +8,14 @@ export const siteConfig = {
   locale: "en",
   /**
    * Public site origin for canonical / Open Graph URLs.
-   * Set NEXT_PUBLIC_SITE_URL in production (no trailing slash).
+   * Prefer NEXT_PUBLIC_SITE_URL; production builds fall back to the live Worker.
    */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(
-    /\/$/,
-    "",
-  ),
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.NODE_ENV === "production"
+      ? "https://the-surgeon-house.drimran0918.workers.dev"
+      : "http://localhost:3000")
+  ).replace(/\/$/, ""),
   /**
    * Verified public contact details only.
    * Social URLs come from published Sanity Site Settings when present.
