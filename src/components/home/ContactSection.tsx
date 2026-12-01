@@ -64,58 +64,55 @@ export function ContactSection({ contact }: ContactSectionProps) {
               </p>
             </FadeIn>
 
-            <FadeIn direction="up" delay={0.12}>
-              <p className="text-small text-ivory/50">{formNote}</p>
-            </FadeIn>
+            {/* Always visible: FadeIn whileInView can leave details opacity-0 on /#contact. */}
+            <div className="stack-md border-t border-white/15 pt-6">
+              <div className="stack-sm">
+                <p className="text-caption text-bright-teal">{phoneLabel}</p>
+                <a
+                  href={phoneHref}
+                  className="font-display text-[clamp(1.75rem,3vw,2.35rem)] leading-none text-ivory transition-colors hover:text-bright-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal"
+                >
+                  {contact.phoneDisplay}
+                </a>
+              </div>
 
-            <FadeIn direction="up" delay={0.16}>
-              <div className="stack-md border-t border-white/15 pt-6">
+              {showEmail && contact.email ? (
                 <div className="stack-sm">
-                  <p className="text-caption text-bright-teal">{phoneLabel}</p>
+                  <p className="text-caption text-bright-teal">{emailLabel}</p>
                   <a
-                    href={phoneHref}
-                    className="font-display text-[clamp(1.75rem,3vw,2.35rem)] leading-none text-ivory transition-colors hover:text-bright-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal"
+                    href={`mailto:${contact.email}`}
+                    className="break-all font-heading text-body text-ivory/90 transition-colors hover:text-bright-teal"
                   >
-                    {contact.phoneDisplay}
+                    {contact.email}
                   </a>
                 </div>
+              ) : null}
 
-                {showEmail && contact.email ? (
-                  <div className="stack-sm">
-                    <p className="text-caption text-bright-teal">{emailLabel}</p>
-                    <a
-                      href={`mailto:${contact.email}`}
-                      className="break-all font-heading text-body text-ivory/90 transition-colors hover:text-bright-teal"
-                    >
-                      {contact.email}
-                    </a>
-                  </div>
-                ) : null}
+              {showAddress ? (
+                <ClinicLocation contact={contact} tone="dark" />
+              ) : null}
 
-                {showAddress ? (
-                  <ClinicLocation contact={contact} tone="dark" />
-                ) : null}
-
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <ButtonLink href={phoneHref} variant="inverse" size="lg">
-                    Call the Clinic
-                  </ButtonLink>
-                  <ButtonLink
-                    href={phoneHref}
-                    variant="outline"
-                    size="lg"
-                    className="border-white/30 text-ivory hover:border-bright-teal hover:text-bright-teal"
-                  >
-                    Book a Consultation
-                    <span aria-hidden>→</span>
-                  </ButtonLink>
-                </div>
-
-                {!showEmail && !showAddress ? (
-                  <p className="text-small text-ivory/45">{studioHint}</p>
-                ) : null}
+              <div className="flex flex-wrap gap-3 pt-2">
+                <ButtonLink href={phoneHref} variant="inverse" size="lg">
+                  Call the Clinic
+                </ButtonLink>
+                <ButtonLink
+                  href={phoneHref}
+                  variant="outline"
+                  size="lg"
+                  className="border-white/30 text-ivory hover:border-bright-teal hover:text-bright-teal"
+                >
+                  Book a Consultation
+                  <span aria-hidden>→</span>
+                </ButtonLink>
               </div>
-            </FadeIn>
+
+              <p className="text-small text-ivory/50">{formNote}</p>
+
+              {!showEmail && !showAddress ? (
+                <p className="text-small text-ivory/45">{studioHint}</p>
+              ) : null}
+            </div>
           </div>
 
           <div className="relative min-h-[16rem] bg-background-muted lg:col-span-6 lg:min-h-full">
