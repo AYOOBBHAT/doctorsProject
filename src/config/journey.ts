@@ -8,8 +8,6 @@ export const journeySectionContent = {
   heading: "Understanding Your Surgical Care Journey",
   supportingText:
     "Knowing what to expect can make the process easier to navigate. Here is a general overview of the stages involved in seeking surgical care.",
-  draftNote:
-    "Draft website copy pending clinical review. This is a general informational overview, not a guaranteed pathway for every patient.",
   cta: {
     label: "Contact the Clinic",
     href: "/#contact",

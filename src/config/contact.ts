@@ -11,6 +11,7 @@ export const contactSectionContent = {
   phoneLabel: "Call the clinic",
   emailLabel: "Email the clinic",
   addressLabel: "Clinic address",
+  mapsLinkLabel: "Open in Google Maps",
   formNote:
     "An online enquiry form will be added in a future update. For now, please call the clinic for appointment enquiries.",
   studioHint:

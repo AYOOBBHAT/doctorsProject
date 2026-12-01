@@ -40,6 +40,15 @@ export const siteSettings = defineType({
       title: "Address",
       type: "text",
       rows: 3,
+      description:
+        "Use the exact physical address from the verified Google Business Profile.",
+    }),
+    defineField({
+      name: "mapsUrl",
+      title: "Google Maps URL",
+      type: "url",
+      description:
+        "Verified Google Maps place link for the same business listing.",
     }),
     defineField({
       name: "socialLinks",

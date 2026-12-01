@@ -10,6 +10,7 @@ export const siteSettingsQuery = groq`
     contactEmail,
     contactPhone,
     address,
+    mapsUrl,
     socialLinks[]{ platform, url },
     seo
   }

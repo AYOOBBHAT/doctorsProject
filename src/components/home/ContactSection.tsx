@@ -1,5 +1,7 @@
-import Image from "next/image";
-
+import {
+  ClinicLocation,
+  ClinicMapEmbed,
+} from "@/components/contact/ClinicLocation";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { RevealText } from "@/components/animations/RevealText";
 import { ButtonLink } from "@/components/ui/Button";
@@ -14,7 +16,7 @@ export type ContactSectionProps = {
 };
 
 /**
- * Option 5 split contact CTA — dark panel + atmosphere image.
+ * Option 5 split contact CTA — dark panel + verified location map.
  */
 export function ContactSection({ contact }: ContactSectionProps) {
   const {
@@ -24,15 +26,14 @@ export function ContactSection({ contact }: ContactSectionProps) {
     supportingText,
     phoneLabel,
     emailLabel,
-    addressLabel,
     formNote,
     studioHint,
-    panelImage,
   } = contactSectionContent;
 
   const phoneHref = `tel:${contact.phoneTel}`;
   const showEmail = Boolean(contact.email);
   const showAddress = Boolean(contact.address);
+  const showMap = Boolean(contact.mapsEmbedUrl);
 
   return (
     <Section
@@ -91,22 +92,20 @@ export function ContactSection({ contact }: ContactSectionProps) {
                   </div>
                 ) : null}
 
-                {showAddress && contact.address ? (
-                  <div className="stack-sm">
-                    <p className="text-caption text-bright-teal">
-                      {addressLabel}
-                    </p>
-                    <p className="whitespace-pre-line text-body text-ivory/70">
-                      {contact.address}
-                    </p>
-                  </div>
+                {showAddress ? (
+                  <ClinicLocation contact={contact} tone="dark" />
                 ) : null}
 
                 <div className="flex flex-wrap gap-3 pt-2">
                   <ButtonLink href={phoneHref} variant="inverse" size="lg">
                     Call the Clinic
                   </ButtonLink>
-                  <ButtonLink href={phoneHref} variant="outline" size="lg" className="border-white/30 text-ivory hover:border-bright-teal hover:text-bright-teal">
+                  <ButtonLink
+                    href={phoneHref}
+                    variant="outline"
+                    size="lg"
+                    className="border-white/30 text-ivory hover:border-bright-teal hover:text-bright-teal"
+                  >
                     Book a Consultation
                     <span aria-hidden>→</span>
                   </ButtonLink>
@@ -120,13 +119,12 @@ export function ContactSection({ contact }: ContactSectionProps) {
           </div>
 
           <div className="relative min-h-[16rem] bg-background-muted lg:col-span-6 lg:min-h-full">
-            <Image
-              src={panelImage.src}
-              alt={panelImage.alt}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
+            {showMap ? (
+              <ClinicMapEmbed
+                contact={contact}
+                className="absolute inset-0 h-full w-full border-0"
+              />
+            ) : null}
           </div>
         </div>
       </Container>

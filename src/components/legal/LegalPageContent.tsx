@@ -131,9 +131,26 @@ export function LegalPageContent({
                 </p>
               ) : null}
               {contact.address ? (
-                <p className="whitespace-pre-line text-body text-foreground/90">
-                  Address: {contact.address}
-                </p>
+                <div className="stack-sm text-body text-foreground/90">
+                  <p>
+                    Address
+                    {contact.locationName ? ` (${contact.locationName})` : ""}:
+                  </p>
+                  <p className="text-pretty break-words leading-relaxed">
+                    {contact.address}
+                  </p>
+                  {contact.mapsUrl ? (
+                    <a
+                      href={contact.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-teal underline-offset-4 hover:text-bright-teal hover:underline"
+                    >
+                      Open in Google Maps
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : null}
+                </div>
               ) : null}
               <p className="pt-2">
                 <Link

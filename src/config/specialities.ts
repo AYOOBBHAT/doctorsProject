@@ -22,13 +22,11 @@ const laparoscopicProcedures: SpecialityProcedureItem[] = [
       "Laparoscopic Ventral Hernia Surgery",
     ],
   },
-  {
-    title: "Laparoscopic Hiatus Hernia Surgery",
-    subprocedures: [
-      "Laparoscopic Nissen Fundoplication",
-      "Laparoscopic Toupet Fundoplication",
-    ],
-  },
+];
+
+const hiatusHerniaProcedures: SpecialityProcedureItem[] = [
+  { title: "Laparoscopic Nissen Fundoplication", subprocedures: [] },
+  { title: "Laparoscopic Toupet Fundoplication", subprocedures: [] },
 ];
 
 const proctologyProcedures: SpecialityProcedureItem[] = [
@@ -43,7 +41,8 @@ export const approvedSpecialities = [
     key: "laparoscopic",
     title: "Laparoscopic Surgery",
     slug: "laparoscopic-surgery",
-    match: ["laparoscopic"],
+    // Exact slug match preferred — avoid matching hiatus/other laparoscopic titles.
+    match: [] as string[],
     order: 1,
     draftSummary:
       "Minimally invasive approaches discussed with care — helping you understand options before decisions are made.",
@@ -58,11 +57,28 @@ export const approvedSpecialities = [
     },
   },
   {
+    key: "hiatus-hernia",
+    title: "Laparoscopic Hiatus Hernia Surgery",
+    slug: "laparoscopic-hiatus-hernia-surgery",
+    match: ["hiatus hernia", "hiatus"],
+    order: 2,
+    draftSummary:
+      "Laparoscopic hiatus hernia care introduced clearly — with space to discuss options before decisions are made.",
+    href: "/specialities/laparoscopic-hiatus-hernia-surgery",
+    defaultProcedures: hiatusHerniaProcedures,
+    fallbackImage: {
+      src: "/images/specialities/laparoscopic-surgery.jpg",
+      alt: "Calm clinical setting for laparoscopic hiatus hernia care",
+      width: 1200,
+      height: 900,
+    },
+  },
+  {
     key: "bariatric",
     title: "Bariatric Surgery",
     slug: "bariatric-surgery",
     match: ["bariatric"],
-    order: 2,
+    order: 3,
     draftSummary:
       "Conversations about metabolic and bariatric care that start with listening, clarity, and personalised planning.",
     href: "/specialities/bariatric-surgery",
@@ -79,7 +95,7 @@ export const approvedSpecialities = [
     title: "Gastrointestinal Surgery",
     slug: "gastrointestinal-surgery",
     match: ["gastrointestinal", "gi "],
-    order: 3,
+    order: 4,
     draftSummary:
       "Guided discussions around gastrointestinal surgical care, with attention to comfort, understanding, and next steps.",
     href: "/specialities/gastrointestinal-surgery",
@@ -96,7 +112,7 @@ export const approvedSpecialities = [
     title: "Abdominal Wall Reconstruction",
     slug: "abdominal-wall-reconstruction",
     match: ["abdominal wall", "awr"],
-    order: 4,
+    order: 5,
     draftSummary:
       "Careful evaluation and clear explanation for complex abdominal wall concerns, at a pace that feels human.",
     href: "/specialities/abdominal-wall-reconstruction",
@@ -113,7 +129,7 @@ export const approvedSpecialities = [
     title: "Minimally Invasive Proctology Surgeries",
     slug: "minimally-invasive-proctology-surgeries",
     match: ["proctology", "minimally invasive proctology"],
-    order: 5,
+    order: 6,
     draftSummary:
       "Minimally invasive proctology procedures discussed clearly — with room for questions before any decision.",
     href: "/specialities/minimally-invasive-proctology-surgeries",

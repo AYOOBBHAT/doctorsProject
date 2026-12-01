@@ -172,6 +172,8 @@ export type SiteSettings = {
   contactEmail?: string;
   contactPhone?: string;
   address?: string;
+  /** Optional override for the verified Google Maps place URL. */
+  mapsUrl?: string;
   socialLinks?: SanitySocialLink[];
   seo?: SanitySeo;
 };

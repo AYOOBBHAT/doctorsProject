@@ -7,7 +7,11 @@ export type PublicContactDetails = {
   phoneDisplay: string;
   phoneTel: string;
   email?: string;
+  /** Official Google Business Profile listing name for the location. */
+  locationName?: string;
   address?: string;
+  mapsUrl?: string;
+  mapsEmbedUrl?: string;
   socialLinks: Array<{ platform: string; url: string; label: string }>;
   whatsappEnabled: boolean;
   siteName: string;
@@ -73,7 +77,8 @@ function sanitizeSocialLinks(
 
 /**
  * Merge published Site Settings with verified project contact defaults.
- * Never invents email, address, WhatsApp or social profiles.
+ * Never invents email, WhatsApp or social profiles.
+ * Location falls back to verified Google Business Profile values in siteConfig.
  */
 export function resolvePublicContact(
   settings: SiteSettings | null,
@@ -93,13 +98,27 @@ export function resolvePublicContact(
   const email = emailFromSanity || emailFallback;
 
   const addressRaw = settings?.address?.trim();
-  const address = addressRaw || undefined;
+  const address = addressRaw || siteConfig.contact.address || undefined;
+
+  const mapsUrlRaw = settings?.mapsUrl?.trim();
+  const mapsUrl =
+    (mapsUrlRaw && isHttpUrl(mapsUrlRaw) ? mapsUrlRaw : undefined) ||
+    siteConfig.contact.mapsUrl ||
+    undefined;
+
+  const locationName =
+    siteConfig.contact.locationName || siteConfig.doctorName || undefined;
+
+  const mapsEmbedUrl = siteConfig.contact.mapsEmbedUrl || undefined;
 
   return {
     phoneDisplay,
     phoneTel: phoneTel.startsWith("+") ? phoneTel : `+${phoneTel}`,
     email,
+    locationName,
     address,
+    mapsUrl,
+    mapsEmbedUrl,
     socialLinks: sanitizeSocialLinks(settings?.socialLinks),
     whatsappEnabled: siteConfig.contact.whatsappEnabled,
     siteName: settings?.siteName?.trim() || siteConfig.name,

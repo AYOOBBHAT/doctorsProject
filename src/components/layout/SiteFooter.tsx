@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ClinicLocation } from "@/components/contact/ClinicLocation";
 import { SiteLogo } from "@/components/layout/SiteLogo";
 import { WhatsAppFloatingButton } from "@/components/layout/WhatsAppFloatingButton";
 import { Container } from "@/components/ui/Container";
@@ -76,6 +77,13 @@ export function SiteFooter({ contact }: SiteFooterProps) {
                 >
                   {contact.email}
                 </a>
+              ) : null}
+              {contact.address ? (
+                <ClinicLocation
+                  contact={contact}
+                  tone="footer"
+                  showLabel={false}
+                />
               ) : null}
             </div>
 

@@ -38,12 +38,15 @@ function matchesApproved(
   const slug = document.slug?.current ? normalise(document.slug.current) : "";
   const title = document.title ? normalise(document.title) : "";
 
-  if (slug === approvedSlug || slug.includes(approvedSlug)) {
+  // Exact slug only — avoids "laparoscopic-surgery" claiming
+  // "laparoscopic-hiatus-hernia-surgery" via substring/token overlap.
+  if (slug === approvedSlug) {
     return true;
   }
 
   return matchTokens.some((token) => {
     const needle = normalise(token);
+    if (!needle) return false;
     return slug.includes(needle) || title.includes(needle);
   });
 }

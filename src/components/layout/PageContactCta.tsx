@@ -2,6 +2,10 @@ import Image from "next/image";
 
 import { FadeIn } from "@/components/animations/FadeIn";
 import { RevealText } from "@/components/animations/RevealText";
+import {
+  ClinicLocation,
+  ClinicMapEmbed,
+} from "@/components/contact/ClinicLocation";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
@@ -38,6 +42,7 @@ export function PageContactCta({
 }: PageContactCtaProps) {
   const phoneHref = `tel:${contact.phoneTel}`;
   const { panelImage } = contactSectionContent;
+  const showMap = Boolean(contact.mapsEmbedUrl);
 
   return (
     <Section
@@ -96,6 +101,10 @@ export function PageContactCta({
                   </div>
                 ) : null}
 
+                {contact.address ? (
+                  <ClinicLocation contact={contact} tone="dark" />
+                ) : null}
+
                 <div className="flex flex-wrap gap-3 pt-2">
                   <ButtonLink href={phoneHref} variant="inverse" size="lg">
                     Call the Clinic
@@ -115,13 +124,20 @@ export function PageContactCta({
           </div>
 
           <div className="relative min-h-[14rem] bg-background-muted lg:col-span-6 lg:min-h-full">
-            <Image
-              src={panelImage.src}
-              alt={panelImage.alt}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
+            {showMap ? (
+              <ClinicMapEmbed
+                contact={contact}
+                className="absolute inset-0 h-full w-full border-0"
+              />
+            ) : (
+              <Image
+                src={panelImage.src}
+                alt={panelImage.alt}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            )}
           </div>
         </div>
       </Container>

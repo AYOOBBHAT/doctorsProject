@@ -47,9 +47,6 @@ export function SpecialitiesListing({ specialities }: SpecialitiesListingProps) 
             <p className="max-w-md text-lead text-foreground-muted lg:ml-auto">
               {hero.supportingText}
             </p>
-            <p className="max-w-md text-small text-foreground-muted lg:ml-auto">
-              {hero.bridge}
-            </p>
           </FadeIn>
         </div>
 

@@ -9,8 +9,6 @@ export const specialitiesPageContent = {
     eyebrow: "Surgical Specialities",
     heading: specialitiesSectionContent.heading,
     supportingText: specialitiesSectionContent.supportingText,
-    bridge:
-      "Each pathway is introduced simply — so you can explore calmly before speaking with the clinic.",
   },
   contactHref: "/#contact",
   contactCta: {

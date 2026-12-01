@@ -18,6 +18,11 @@ const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
 const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2025-11-24";
 const CONTACT_EMAIL = "drimran0918@yahoo.in";
+/** Exact address + Maps URL from verified Google Business Profile. */
+const CONTACT_ADDRESS =
+  "Noora Hospital, HMT, Umerabad, Zainakote, Srinagar, Jammu and Kashmir 190012";
+const CONTACT_MAPS_URL =
+  "https://www.google.com/maps/place/Dr.+Imran+Abdullah+Khan/@34.1121909,74.7255274,17z/data=!3m1!4b1!4m6!3m5!1s0x38e18fef0549fd4f:0x57a8e9de4ef06904!8m2!3d34.1121909!4d74.7255274!16s%2Fg%2F11kpkbvg96?hl=en-GB";
 
 const LAPAROSCOPIC_PROCEDURES = [
   { title: "Laparoscopic Gallbladder Surgery", subprocedures: [] },
@@ -29,13 +34,11 @@ const LAPAROSCOPIC_PROCEDURES = [
       "Laparoscopic Ventral Hernia Surgery",
     ],
   },
-  {
-    title: "Laparoscopic Hiatus Hernia Surgery",
-    subprocedures: [
-      "Laparoscopic Nissen Fundoplication",
-      "Laparoscopic Toupet Fundoplication",
-    ],
-  },
+];
+
+const HIATUS_HERNIA_PROCEDURES = [
+  { title: "Laparoscopic Nissen Fundoplication", subprocedures: [] },
+  { title: "Laparoscopic Toupet Fundoplication", subprocedures: [] },
 ];
 
 const PROCTOLOGY_PROCEDURES = [
@@ -44,6 +47,8 @@ const PROCTOLOGY_PROCEDURES = [
   { title: "Laser Pilonidal Sinus Surgery", subprocedures: [] },
   { title: "Laser Fissure Surgery", subprocedures: [] },
 ];
+
+const HIATUS_SLUG = "laparoscopic-hiatus-hernia-surgery";
 
 function key() {
   return randomUUID().replace(/-/g, "").slice(0, 12);
@@ -175,6 +180,7 @@ async function main() {
       .patch(laparoscopic._id)
       .set({
         procedures: toProcedureObjects(LAPAROSCOPIC_PROCEDURES),
+        order: 1,
         seo: {
           ...(laparoscopic.seo || {}),
           _type: "seo",
@@ -182,8 +188,7 @@ async function main() {
             laparoscopic.seo?.metaTitle ||
             "Laparoscopic Surgery | The Surgeon House",
           metaDescription:
-            laparoscopic.seo?.metaDescription ||
-            "Laparoscopic Surgery with Dr. Imran Abdullah Khan at The Surgeon House, including gallbladder, appendicectomy, hernia and hiatus hernia procedures.",
+            "Laparoscopic Surgery with Dr. Imran Abdullah Khan at The Surgeon House, including gallbladder, appendicectomy and hernia procedures.",
         },
       })
       .commit();
@@ -201,14 +206,61 @@ async function main() {
         _type: "seo",
         metaTitle: "Laparoscopic Surgery | The Surgeon House",
         metaDescription:
-          "Laparoscopic Surgery with Dr. Imran Abdullah Khan at The Surgeon House, including gallbladder, appendicectomy, hernia and hiatus hernia procedures.",
+          "Laparoscopic Surgery with Dr. Imran Abdullah Khan at The Surgeon House, including gallbladder, appendicectomy and hernia procedures.",
       },
     });
     console.log("Created Laparoscopic Surgery with procedures.");
   }
 
+  // Refresh list after possible create
+  const latestSpecialities = await client.fetch(
+    `*[_type == "speciality"]{ _id, title, "slug": slug.current, procedures, order, summary, seo }`,
+  );
+
+  const existingHiatus = latestSpecialities.find(
+    (doc) => doc.slug === HIATUS_SLUG,
+  );
+  if (existingHiatus?._id) {
+    await client
+      .patch(existingHiatus._id)
+      .set({
+        title: "Laparoscopic Hiatus Hernia Surgery",
+        procedures: toProcedureObjects(HIATUS_HERNIA_PROCEDURES),
+        order: 2,
+        seo: {
+          ...(existingHiatus.seo || {}),
+          _type: "seo",
+          metaTitle:
+            existingHiatus.seo?.metaTitle ||
+            "Laparoscopic Hiatus Hernia Surgery | The Surgeon House",
+          metaDescription:
+            "Laparoscopic Hiatus Hernia Surgery with Dr. Imran Abdullah Khan at The Surgeon House, including Nissen and Toupet fundoplication procedures.",
+        },
+      })
+      .commit();
+    console.log("Updated Laparoscopic Hiatus Hernia Surgery.");
+  } else {
+    await client.create({
+      _type: "speciality",
+      title: "Laparoscopic Hiatus Hernia Surgery",
+      slug: { _type: "slug", current: HIATUS_SLUG },
+      summary:
+        "Laparoscopic hiatus hernia care introduced clearly — with space to discuss options before decisions are made.",
+      procedures: toProcedureObjects(HIATUS_HERNIA_PROCEDURES),
+      order: 2,
+      seo: {
+        _type: "seo",
+        metaTitle:
+          "Laparoscopic Hiatus Hernia Surgery | The Surgeon House",
+        metaDescription:
+          "Laparoscopic Hiatus Hernia Surgery with Dr. Imran Abdullah Khan at The Surgeon House, including Nissen and Toupet fundoplication procedures.",
+      },
+    });
+    console.log("Created Laparoscopic Hiatus Hernia Surgery.");
+  }
+
   const proctologySlug = "minimally-invasive-proctology-surgeries";
-  const existingProctology = specialities.find(
+  const existingProctology = latestSpecialities.find(
     (doc) => doc.slug === proctologySlug,
   );
 
@@ -218,10 +270,7 @@ async function main() {
       .set({
         title: "Minimally Invasive Proctology Surgeries",
         procedures: toProcedureObjects(PROCTOLOGY_PROCEDURES),
-        order:
-          typeof existingProctology.order === "number"
-            ? existingProctology.order
-            : 5,
+        order: 6,
         seo: {
           ...(existingProctology.seo || {}),
           _type: "seo",
@@ -243,7 +292,7 @@ async function main() {
       summary:
         "Minimally invasive proctology procedures discussed clearly — with room for questions before any decision.",
       procedures: toProcedureObjects(PROCTOLOGY_PROCEDURES),
-      order: 5,
+      order: 6,
       seo: {
         _type: "seo",
         metaTitle:
@@ -256,18 +305,23 @@ async function main() {
   }
 
   const settings = await client.fetch(
-    `*[_type == "siteSettings"][0]{ _id, contactEmail }`,
+    `*[_type == "siteSettings"][0]{ _id, contactEmail, address, mapsUrl }`,
   );
+  const contactFields = {
+    contactEmail: CONTACT_EMAIL,
+    address: CONTACT_ADDRESS,
+    mapsUrl: CONTACT_MAPS_URL,
+  };
   if (settings?._id) {
-    await client.patch(settings._id).set({ contactEmail: CONTACT_EMAIL }).commit();
-    console.log("Updated Site Settings contact email.");
+    await client.patch(settings._id).set(contactFields).commit();
+    console.log("Updated Site Settings contact email, address, and Maps URL.");
   } else {
     await client.create({
       _type: "siteSettings",
       siteName: "The Surgeon House",
-      contactEmail: CONTACT_EMAIL,
+      ...contactFields,
     });
-    console.log("Created Site Settings with contact email.");
+    console.log("Created Site Settings with contact email, address, and Maps URL.");
   }
 
   console.log(
