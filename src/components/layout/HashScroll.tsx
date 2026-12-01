@@ -3,21 +3,29 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-function scrollToHash(hash: string, behavior: ScrollBehavior = "smooth") {
+function scrollToHash(hash: string, behavior: ScrollBehavior = "auto") {
   const id = hash.replace(/^#/, "").trim();
   if (!id) return false;
 
   const el = document.getElementById(id);
   if (!el) return false;
 
-  el.scrollIntoView({ behavior, block: "start" });
+  // Prefer explicit window scroll so App Router top-resets are easier to re-apply.
+  const top =
+    el.getBoundingClientRect().top +
+    window.scrollY -
+    (Number.parseFloat(
+      getComputedStyle(el).scrollMarginTop || "0",
+    ) || 0);
+
+  window.scrollTo({ top: Math.max(0, top), behavior });
   return true;
 }
 
 /**
  * Ensures in-page hash targets (e.g. `/#contact`) scroll into view after
  * hydration and soft navigations. Native hash scrolling can miss when the
- * target streams in after the initial paint.
+ * target streams in after the initial paint, or when the router resets scroll.
  */
 export function HashScroll() {
   const pathname = usePathname();
@@ -26,19 +34,29 @@ export function HashScroll() {
     let cancelled = false;
     const timeouts: number[] = [];
 
-    const run = (behavior: ScrollBehavior = "smooth") => {
+    if (window.location.hash) {
+      history.scrollRestoration = "manual";
+    }
+
+    const run = (behavior: ScrollBehavior = "auto") => {
       if (cancelled) return;
       scrollToHash(window.location.hash, behavior);
     };
 
-    // Instant first attempt avoids a visible jump from the hero after load.
-    run("auto");
-    timeouts.push(window.setTimeout(() => run("auto"), 100));
-    timeouts.push(window.setTimeout(() => run("smooth"), 450));
-    timeouts.push(window.setTimeout(() => run("smooth"), 1000));
+    const schedule = () => {
+      run("auto");
+      requestAnimationFrame(() => run("auto"));
+      for (const ms of [50, 150, 400, 800, 1600]) {
+        timeouts.push(window.setTimeout(() => run("auto"), ms));
+      }
+    };
 
-    const onHashChange = () => run("smooth");
+    schedule();
+
+    const onHashChange = () => schedule();
+    const onPageShow = () => schedule();
     window.addEventListener("hashchange", onHashChange);
+    window.addEventListener("pageshow", onPageShow);
 
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0) return;
@@ -70,6 +88,7 @@ export function HashScroll() {
       cancelled = true;
       timeouts.forEach((id) => window.clearTimeout(id));
       window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("pageshow", onPageShow);
       document.removeEventListener("click", onClick);
     };
   }, [pathname]);

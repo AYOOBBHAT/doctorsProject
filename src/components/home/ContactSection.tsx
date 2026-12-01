@@ -58,13 +58,10 @@ export function ContactSection({ contact }: ContactSectionProps) {
               <RevealText as="span" text={heading} />
             </Heading>
 
-            <FadeIn direction="up" delay={0.1}>
-              <p className="max-w-md text-lead text-ivory/75">
-                {supportingText}
-              </p>
-            </FadeIn>
-
-            {/* Always visible: FadeIn whileInView can leave details opacity-0 on /#contact. */}
+            {/*
+              Verified details stay above supporting copy and outside FadeIn
+              so `/#contact` shows phone/email immediately (not opacity-0 / below fold).
+            */}
             <div className="stack-md border-t border-white/15 pt-6">
               <div className="stack-sm">
                 <p className="text-caption text-bright-teal">{phoneLabel}</p>
@@ -106,13 +103,13 @@ export function ContactSection({ contact }: ContactSectionProps) {
                   <span aria-hidden>→</span>
                 </ButtonLink>
               </div>
-
-              <p className="text-small text-ivory/50">{formNote}</p>
-
-              {!showEmail && !showAddress ? (
-                <p className="text-small text-ivory/45">{studioHint}</p>
-              ) : null}
             </div>
+
+            <p className="max-w-md text-lead text-ivory/75">{supportingText}</p>
+            <p className="text-small text-ivory/50">{formNote}</p>
+            {!showEmail && !showAddress ? (
+              <p className="text-small text-ivory/45">{studioHint}</p>
+            ) : null}
           </div>
 
           <div className="relative min-h-[16rem] bg-background-muted lg:col-span-6 lg:min-h-full">
