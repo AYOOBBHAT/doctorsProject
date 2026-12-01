@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { getAllColorectalTreatmentSlugs } from "@/config/colorectal";
 import { colorectalPageContent } from "@/config/colorectalSurgery";
 import { approvedServices } from "@/config/services";
 import { approvedSpecialities } from "@/config/specialities";
@@ -68,6 +69,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...approvedServices.map((item) => ({
       url: `${base}${item.href}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...getAllColorectalTreatmentSlugs().map((slug) => ({
+      url: `${base}/colorectal-surgery/${slug}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7,

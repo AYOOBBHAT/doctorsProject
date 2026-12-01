@@ -6,11 +6,27 @@ import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { PortraitFrame } from "@/components/ui/PortraitFrame";
 import { Section } from "@/components/ui/Section";
-import type { ServicePageContent } from "@/sanity/lib/serviceDetail";
 import type { PublicContactDetails } from "@/sanity/lib/siteSettings";
 
+export type ServiceHeroModel = {
+  title: string;
+  eyebrow: string;
+  summary: string;
+  heroImage: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  contactCta: {
+    phoneLabel: string;
+    ctaLabel: string;
+    ctaHref: string;
+  };
+};
+
 export type ServiceHeroProps = {
-  service: ServicePageContent;
+  service: ServiceHeroModel;
   contact: PublicContactDetails;
 };
 

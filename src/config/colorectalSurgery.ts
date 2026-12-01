@@ -1,10 +1,9 @@
 /**
  * Colorectal Surgery directory (`/colorectal-surgery`).
- * Static config only — no Sanity for this group in Phase 1.
- *
- * Individual treatment pages (except existing Rectal Prolapse) land in Phase 2.
- * Unpublished entries still appear in the directory and nav, linking to the hub.
+ * Static config only — no Sanity for this group.
  */
+
+import { getColorectalTreatmentBySlug } from "@/config/colorectal";
 
 export type ColorectalDirectoryEntry = {
   key: string;
@@ -12,11 +11,7 @@ export type ColorectalDirectoryEntry = {
   slug: string;
   /** Short patient-facing blurb for cards and menus. */
   shortDescription: string;
-  /**
-   * Destination for View details / nav.
-   * Published guides use their live URL; others point at the directory hub
-   * until Phase 2 pages are written.
-   */
+  /** Destination for View details / nav. */
   href: string;
   /** Whether a dedicated treatment page is live. */
   pageAvailable: boolean;
@@ -38,7 +33,7 @@ const giImage = {
 
 const lapImage = {
   src: "/images/specialities/laparoscopic-surgery.jpg",
-  alt: "Surgical care setting suggesting minimally invasive treatment discussion",
+  alt: "Surgical care setting suggesting thoughtful treatment discussion",
   width: 1200,
   height: 900,
 } as const;
@@ -69,8 +64,16 @@ export const colorectalPageContent = {
   },
 } as const;
 
+function pageHref(treatmentSlug: string): string {
+  return `/colorectal-surgery/${treatmentSlug}`;
+}
+
+function pageImage(treatmentSlug: string) {
+  return getColorectalTreatmentBySlug(treatmentSlug)?.heroImage ?? giImage;
+}
+
 /**
- * Exact nav / directory order requested for Colorectal Surgery.
+ * Exact nav / directory order for Colorectal Surgery (12 entries).
  */
 export const colorectalDirectoryEntries = [
   {
@@ -79,10 +82,10 @@ export const colorectalDirectoryEntries = [
     slug: "piles",
     shortDescription:
       "Understanding haemorrhoids — common symptoms, assessment and care options discussed in clear language.",
-    href: "/colorectal-surgery#piles",
-    pageAvailable: false,
+    href: pageHref("piles-treatment"),
+    pageAvailable: true,
     order: 1,
-    image: giImage,
+    image: pageImage("piles-treatment"),
   },
   {
     key: "anal-fissure",
@@ -90,10 +93,10 @@ export const colorectalDirectoryEntries = [
     slug: "anal-fissure",
     shortDescription:
       "Painful tears of the anal lining — how they present and when specialist review may help.",
-    href: "/colorectal-surgery#anal-fissure",
-    pageAvailable: false,
+    href: pageHref("anal-fissure-treatment"),
+    pageAvailable: true,
     order: 2,
-    image: giImage,
+    image: pageImage("anal-fissure-treatment"),
   },
   {
     key: "anal-fistula",
@@ -101,10 +104,10 @@ export const colorectalDirectoryEntries = [
     slug: "anal-fistula",
     shortDescription:
       "Abnormal tracts near the anus — assessment and planning for care after clinical evaluation.",
-    href: "/colorectal-surgery#anal-fistula",
-    pageAvailable: false,
+    href: pageHref("anal-fistula-treatment"),
+    pageAvailable: true,
     order: 3,
-    image: giImage,
+    image: pageImage("anal-fistula-treatment"),
   },
   {
     key: "pilonidal-sinus",
@@ -112,10 +115,10 @@ export const colorectalDirectoryEntries = [
     slug: "pilonidal-sinus",
     shortDescription:
       "Infection or sinus near the natal cleft — recognising symptoms and discussing next steps.",
-    href: "/colorectal-surgery#pilonidal-sinus",
-    pageAvailable: false,
+    href: pageHref("pilonidal-sinus-treatment"),
+    pageAvailable: true,
     order: 4,
-    image: lapImage,
+    image: pageImage("pilonidal-sinus-treatment") ?? lapImage,
   },
   {
     key: "rectal-prolapse",
@@ -134,10 +137,10 @@ export const colorectalDirectoryEntries = [
     slug: "constipation",
     shortDescription:
       "Ongoing difficulty with bowel habits — when evaluation and specialist advice may be useful.",
-    href: "/colorectal-surgery#constipation",
-    pageAvailable: false,
+    href: pageHref("constipation-treatment"),
+    pageAvailable: true,
     order: 6,
-    image: giImage,
+    image: pageImage("constipation-treatment"),
   },
   {
     key: "fecal-incontinence",
@@ -145,10 +148,10 @@ export const colorectalDirectoryEntries = [
     slug: "fecal-incontinence",
     shortDescription:
       "Reduced bowel control — a careful, discreet discussion of causes and assessment pathways.",
-    href: "/colorectal-surgery#fecal-incontinence",
-    pageAvailable: false,
+    href: pageHref("fecal-incontinence-treatment"),
+    pageAvailable: true,
     order: 7,
-    image: giImage,
+    image: pageImage("fecal-incontinence-treatment"),
   },
   {
     key: "dyssynergic-defecation",
@@ -156,10 +159,10 @@ export const colorectalDirectoryEntries = [
     slug: "dyssynergic-defecation",
     shortDescription:
       "Difficulty coordinating muscles for bowel emptying — understanding the problem and evaluation.",
-    href: "/colorectal-surgery#dyssynergic-defecation",
-    pageAvailable: false,
+    href: pageHref("dyssynergic-defecation"),
+    pageAvailable: true,
     order: 8,
-    image: giImage,
+    image: pageImage("dyssynergic-defecation"),
   },
   {
     key: "anorectal-polyps",
@@ -167,10 +170,10 @@ export const colorectalDirectoryEntries = [
     slug: "anorectal-polyps",
     shortDescription:
       "Growths in the rectum or anal canal — why review matters and how assessment may proceed.",
-    href: "/colorectal-surgery#anorectal-polyps",
-    pageAvailable: false,
+    href: pageHref("anorectal-polyps"),
+    pageAvailable: true,
     order: 9,
-    image: giImage,
+    image: pageImage("anorectal-polyps"),
   },
   {
     key: "anal-warts",
@@ -178,10 +181,10 @@ export const colorectalDirectoryEntries = [
     slug: "anal-warts",
     shortDescription:
       "Warts around the anus — symptoms, evaluation and care options discussed thoughtfully.",
-    href: "/colorectal-surgery#anal-warts",
-    pageAvailable: false,
+    href: pageHref("anal-warts-treatment"),
+    pageAvailable: true,
     order: 10,
-    image: giImage,
+    image: pageImage("anal-warts-treatment"),
   },
   {
     key: "colorectal-surgery-overview",
@@ -189,10 +192,10 @@ export const colorectalDirectoryEntries = [
     slug: "colorectal-surgery-overview",
     shortDescription:
       "An overview of colorectal surgical care conversations at The Surgeon House.",
-    href: "/colorectal-surgery#colorectal-surgery-overview",
-    pageAvailable: false,
+    href: pageHref("colorectal-conditions"),
+    pageAvailable: true,
     order: 11,
-    image: lapImage,
+    image: pageImage("colorectal-conditions") ?? lapImage,
   },
   {
     key: "faap-ibd",
@@ -200,10 +203,10 @@ export const colorectalDirectoryEntries = [
     slug: "faap-ibd",
     shortDescription:
       "Surgical perspectives related to inflammatory bowel disease — distinct from long-term medical IBD management.",
-    href: "/colorectal-surgery#faap-ibd",
-    pageAvailable: false,
+    href: pageHref("inflammatory-bowel-disease"),
+    pageAvailable: true,
     order: 12,
-    image: giImage,
+    image: pageImage("inflammatory-bowel-disease"),
   },
 ] as const satisfies readonly ColorectalDirectoryEntry[];
 
