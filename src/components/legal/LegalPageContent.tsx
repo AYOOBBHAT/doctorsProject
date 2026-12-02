@@ -130,28 +130,33 @@ export function LegalPageContent({
                   </a>
                 </p>
               ) : null}
-              {contact.address ? (
-                <div className="stack-sm text-body text-foreground/90">
-                  <p>
-                    Address
-                    {contact.locationName ? ` (${contact.locationName})` : ""}:
-                  </p>
-                  <p className="text-pretty break-words leading-relaxed">
-                    {contact.address}
-                  </p>
-                  {contact.mapsUrl ? (
-                    <a
-                      href={contact.mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-teal underline-offset-4 hover:text-bright-teal hover:underline"
-                    >
-                      Open in Google Maps
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : null}
-                </div>
-              ) : null}
+              {contact.locations
+                .filter((place) => place.address)
+                .map((place) => (
+                  <div
+                    key={place.id}
+                    className="stack-sm text-body text-foreground/90"
+                  >
+                    <p>
+                      {place.label}
+                      {place.locationName ? ` (${place.locationName})` : ""}:
+                    </p>
+                    <p className="text-pretty break-words leading-relaxed">
+                      {place.address}
+                    </p>
+                    {place.mapsUrl ? (
+                      <a
+                        href={place.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-teal underline-offset-4 hover:text-bright-teal hover:underline"
+                      >
+                        Open in Google Maps
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : null}
+                  </div>
+                ))}
               <p className="pt-2">
                 <Link
                   href="/"

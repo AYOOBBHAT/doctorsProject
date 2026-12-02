@@ -1,13 +1,28 @@
-import { siteConfig } from "@/config/site";
+import {
+  primaryClinicPlace,
+  siteConfig,
+  type ClinicPlace,
+} from "@/config/site";
 import { client } from "@/sanity/lib/client";
 import { siteSettingsQuery } from "@/sanity/lib/queries";
 import type { SanitySocialLink, SiteSettings } from "@/types/sanity";
+
+export type PublicClinicPlace = {
+  id: string;
+  label: string;
+  locationName?: string;
+  address: string;
+  mapsUrl: string;
+  mapsEmbedUrl?: string;
+};
 
 export type PublicContactDetails = {
   phoneDisplay: string;
   phoneTel: string;
   email?: string;
-  /** Official Google Business Profile listing name for the location. */
+  /** Consultation places (primary + additional). */
+  locations: PublicClinicPlace[];
+  /** Primary place helpers for older callers. */
   locationName?: string;
   address?: string;
   mapsUrl?: string;
@@ -75,10 +90,21 @@ function sanitizeSocialLinks(
   return result;
 }
 
+function toPublicPlace(place: ClinicPlace): PublicClinicPlace {
+  return {
+    id: place.id,
+    label: place.label,
+    locationName: place.locationName,
+    address: place.address,
+    mapsUrl: place.mapsUrl,
+    mapsEmbedUrl: place.mapsEmbedUrl,
+  };
+}
+
 /**
  * Merge published Site Settings with verified project contact defaults.
  * Never invents email, WhatsApp or social profiles.
- * Location falls back to verified Google Business Profile values in siteConfig.
+ * Location falls back to verified place values in siteConfig.
  */
 export function resolvePublicContact(
   settings: SiteSettings | null,
@@ -97,28 +123,34 @@ export function resolvePublicContact(
       : undefined;
   const email = emailFromSanity || emailFallback;
 
+  const configured = siteConfig.contact.locations.map(toPublicPlace);
+  const [primary, ...rest] = configured;
+
   const addressRaw = settings?.address?.trim();
-  const address = addressRaw || siteConfig.contact.address || undefined;
-
   const mapsUrlRaw = settings?.mapsUrl?.trim();
-  const mapsUrl =
-    (mapsUrlRaw && isHttpUrl(mapsUrlRaw) ? mapsUrlRaw : undefined) ||
-    siteConfig.contact.mapsUrl ||
-    undefined;
+  const mapsUrlFromSanity =
+    mapsUrlRaw && isHttpUrl(mapsUrlRaw) ? mapsUrlRaw : undefined;
 
-  const locationName =
-    siteConfig.contact.locationName || siteConfig.doctorName || undefined;
+  const primaryPlace: PublicClinicPlace = {
+    ...(primary ?? toPublicPlace(primaryClinicPlace)),
+    address: addressRaw || primary?.address || primaryClinicPlace.address,
+    mapsUrl:
+      mapsUrlFromSanity ||
+      primary?.mapsUrl ||
+      primaryClinicPlace.mapsUrl,
+  };
 
-  const mapsEmbedUrl = siteConfig.contact.mapsEmbedUrl || undefined;
+  const locations = [primaryPlace, ...rest];
 
   return {
     phoneDisplay,
     phoneTel: phoneTel.startsWith("+") ? phoneTel : `+${phoneTel}`,
     email,
-    locationName,
-    address,
-    mapsUrl,
-    mapsEmbedUrl,
+    locations,
+    locationName: primaryPlace.locationName || siteConfig.doctorName,
+    address: primaryPlace.address,
+    mapsUrl: primaryPlace.mapsUrl,
+    mapsEmbedUrl: primaryPlace.mapsEmbedUrl,
     socialLinks: sanitizeSocialLinks(settings?.socialLinks),
     whatsappEnabled: siteConfig.contact.whatsappEnabled,
     siteName: settings?.siteName?.trim() || siteConfig.name,

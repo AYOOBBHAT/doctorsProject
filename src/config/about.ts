@@ -9,7 +9,7 @@ export const aboutPageContent = {
       "General and minimal access surgeon focused on clear communication, careful evaluation, and personalised surgical care planning.",
     primaryCta: {
       label: "Book a Consultation",
-      href: "/#contact",
+      href: "/contact",
     },
     secondaryCta: {
       label: "View Specialities",
@@ -57,6 +57,6 @@ export const aboutPageContent = {
       "For appointment enquiries and general information, contact the clinic using the verified number below.",
     phoneLabel: "Call the clinic",
     ctaLabel: "Contact the Clinic",
-    href: "/#contact",
+    href: "/contact",
   },
 } as const;

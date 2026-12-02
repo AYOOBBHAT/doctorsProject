@@ -32,10 +32,10 @@ export const navigationLinks: NavigationLink[] = [
     children: getHerniaNavChildren(),
   },
   { label: "Videos", href: "/videos" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const primaryCta = {
   label: "Book a Consultation",
-  href: "/#contact",
+  href: "/contact",
 } as const;

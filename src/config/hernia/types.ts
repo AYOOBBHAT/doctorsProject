@@ -157,5 +157,5 @@ export const herniaSharedImages = {
 export const defaultHerniaContactCta = {
   phoneLabel: "Call the clinic",
   ctaLabel: "Contact the Clinic",
-  ctaHref: "/#contact",
+  ctaHref: "/contact",
 } as const;

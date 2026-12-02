@@ -219,6 +219,6 @@ export const rectalProlapseServiceContent = {
       "For assessment of rectal prolapse symptoms or to discuss treatment options with Dr. Imran Abdullah Khan, contact the clinic using the verified details below.",
     phoneLabel: "Call the clinic",
     ctaLabel: "Contact the Clinic",
-    ctaHref: "/#contact",
+    ctaHref: "/contact",
   },
 } as const;

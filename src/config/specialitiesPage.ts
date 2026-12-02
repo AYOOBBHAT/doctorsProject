@@ -10,7 +10,7 @@ export const specialitiesPageContent = {
     heading: specialitiesSectionContent.heading,
     supportingText: specialitiesSectionContent.supportingText,
   },
-  contactHref: "/#contact",
+  contactHref: "/contact",
   contactCta: {
     eyebrow: "Get in Touch",
     heading: "Discuss a speciality with the clinic",

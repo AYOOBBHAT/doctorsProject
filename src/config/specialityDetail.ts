@@ -5,7 +5,7 @@ export const specialityDetailContent = {
   listingHref: "/specialities",
   listingLabel: "All specialities",
   aboutHref: "/about",
-  contactHref: "/#contact",
+  contactHref: "/contact",
   overview: {
     eyebrow: "Overview",
     heading: "About this speciality",

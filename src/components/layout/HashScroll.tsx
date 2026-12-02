@@ -23,7 +23,7 @@ function scrollToHash(hash: string, behavior: ScrollBehavior = "auto") {
 }
 
 /**
- * Ensures in-page hash targets (e.g. `/#contact`) scroll into view after
+ * Ensures in-page hash targets (e.g. `/#journey`) scroll into view after
  * hydration and soft navigations. Native hash scrolling can miss when the
  * target streams in after the initial paint, or when the router resets scroll.
  */
@@ -79,7 +79,7 @@ export function HashScroll() {
 
       const nextPath = anchor.pathname || "/";
       if (nextPath !== window.location.pathname) {
-        // Cross-page hash link (e.g. Services → /#contact).
+        // Cross-page hash link (e.g. About → /#journey).
         pendingHashRef.current = anchor.hash;
         return;
       }

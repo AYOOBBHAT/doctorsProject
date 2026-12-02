@@ -1,8 +1,11 @@
-import type { PublicContactDetails } from "@/sanity/lib/siteSettings";
+import type { ClinicPlace } from "@/config/site";
 import { contactSectionContent } from "@/config/contact";
 
-export type ClinicLocationProps = {
-  contact: PublicContactDetails;
+export type ClinicPlaceViewProps = {
+  place: Pick<ClinicPlace, "address" | "mapsUrl"> & {
+    locationName?: string;
+    label?: string;
+  };
   /** Visual tone for text/links on dark or light panels. */
   tone?: "dark" | "light" | "footer";
   /** Show section label above the address. */
@@ -13,8 +16,8 @@ export type ClinicLocationProps = {
 const toneClasses = {
   dark: {
     label: "text-caption text-bright-teal",
-    name: "font-heading text-body text-ivory",
-    address: "text-pretty break-words text-body leading-relaxed text-ivory/75",
+    name: "font-heading text-small text-ivory",
+    address: "text-pretty break-words text-small leading-snug text-ivory/75",
     link: "inline-flex text-small text-bright-teal underline-offset-4 transition-colors hover:text-ivory hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal",
   },
   light: {
@@ -25,38 +28,39 @@ const toneClasses = {
     link: "inline-flex text-small text-teal underline-offset-4 transition-colors hover:text-bright-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal",
   },
   footer: {
-    label: "sr-only",
-    name: "font-heading text-body text-ivory/90",
+    label: "text-caption text-ivory/45",
+    name: "font-heading text-small text-ivory/90",
     address:
-      "text-pretty break-words text-small leading-relaxed text-ivory/65",
+      "text-pretty break-words text-small leading-snug text-ivory/65",
     link: "inline-flex text-small text-bright-teal/90 underline-offset-4 transition-colors hover:text-bright-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c1520]",
   },
 } as const;
 
 /**
- * Verified clinic location from Google Business Profile — name, address, Maps link.
+ * Verified clinic place — label, optional name, street address, Maps link.
  */
 export function ClinicLocation({
-  contact,
+  place,
   tone = "dark",
   showLabel = true,
   className,
-}: ClinicLocationProps) {
-  if (!contact.address) return null;
+}: ClinicPlaceViewProps) {
+  if (!place?.address) return null;
 
   const styles = toneClasses[tone];
-  const { addressLabel, mapsLinkLabel } = contactSectionContent;
+  const label = place.label || contactSectionContent.addressLabel;
+  const { mapsLinkLabel } = contactSectionContent;
 
   return (
     <div className={className ? `stack-sm ${className}` : "stack-sm"}>
-      {showLabel ? <p className={styles.label}>{addressLabel}</p> : null}
-      {contact.locationName ? (
-        <p className={styles.name}>{contact.locationName}</p>
+      {showLabel ? <p className={styles.label}>{label}</p> : null}
+      {place.locationName ? (
+        <p className={styles.name}>{place.locationName}</p>
       ) : null}
-      <p className={styles.address}>{contact.address}</p>
-      {contact.mapsUrl ? (
+      <p className={styles.address}>{place.address}</p>
+      {place.mapsUrl ? (
         <a
-          href={contact.mapsUrl}
+          href={place.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
           className={styles.link}
@@ -70,27 +74,28 @@ export function ClinicLocation({
 }
 
 export type ClinicMapEmbedProps = {
-  contact: PublicContactDetails;
+  mapsEmbedUrl: string;
+  locationName?: string;
   className?: string;
   title?: string;
 };
 
-/** Embedded Google Map for the verified business place. */
+/** Embedded Google Map for a verified place. */
 export function ClinicMapEmbed({
-  contact,
+  mapsEmbedUrl,
+  locationName,
   className,
   title,
 }: ClinicMapEmbedProps) {
-  if (!contact.mapsEmbedUrl) return null;
+  if (!mapsEmbedUrl) return null;
 
   const mapTitle =
-    title ||
-    `Map showing ${contact.locationName || "clinic"} location`;
+    title || `Map showing ${locationName || "clinic"} location`;
 
   return (
     <iframe
       title={mapTitle}
-      src={contact.mapsEmbedUrl}
+      src={mapsEmbedUrl}
       className={className}
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"

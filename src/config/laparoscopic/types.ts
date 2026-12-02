@@ -161,5 +161,5 @@ export const laparoscopicSharedImages = {
 export const defaultLaparoscopicContactCta = {
   phoneLabel: "Call the clinic",
   ctaLabel: "Contact the Clinic",
-  ctaHref: "/#contact",
+  ctaHref: "/contact",
 } as const;

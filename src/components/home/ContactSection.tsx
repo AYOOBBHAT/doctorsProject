@@ -16,7 +16,8 @@ export type ContactSectionProps = {
 };
 
 /**
- * Option 5 split contact CTA — dark panel + verified location map.
+ * Option 5 split contact CTA — contact details + map, with each clinic place
+ * in its own box below (keeps multi-location clear and compact).
  */
 export function ContactSection({ contact }: ContactSectionProps) {
   const {
@@ -26,25 +27,27 @@ export function ContactSection({ contact }: ContactSectionProps) {
     supportingText,
     phoneLabel,
     emailLabel,
-    formNote,
     studioHint,
   } = contactSectionContent;
 
   const phoneHref = `tel:${contact.phoneTel}`;
   const showEmail = Boolean(contact.email);
-  const showAddress = Boolean(contact.address);
-  const showMap = Boolean(contact.mapsEmbedUrl);
+  const locations = contact.locations.filter((place) => place.address);
+  const showAddress = locations.length > 0;
+  const mapPlace =
+    locations.find((place) => place.mapsEmbedUrl) ?? locations[0];
+  const showMap = Boolean(mapPlace?.mapsEmbedUrl);
 
   return (
     <Section
       id={id}
       tone="ivory"
-      spacing="lg"
+      spacing="sm"
       aria-labelledby="contact-heading"
     >
-      <Container width="wide">
+      <Container width="wide" className="stack-md">
         <div className="overflow-hidden rounded-[var(--radius-xl)] border border-border shadow-[var(--shadow-soft)] lg:grid lg:grid-cols-12">
-          <div className="stack-md bg-[var(--background-section-dark)] px-6 py-10 text-ivory md:px-10 md:py-12 lg:col-span-6">
+          <div className="flex flex-col gap-3 bg-[var(--background-section-dark)] px-5 py-5 text-ivory md:px-6 md:py-6 lg:col-span-6">
             <FadeIn direction="up">
               <p className="text-caption text-bright-teal">{eyebrow}</p>
             </FadeIn>
@@ -52,51 +55,43 @@ export function ContactSection({ contact }: ContactSectionProps) {
             <Heading
               id="contact-heading"
               level={2}
-              variant="display"
-              className="max-w-[12ch] text-ivory"
+              variant="title"
+              className="max-w-[14ch] text-ivory"
             >
               <RevealText as="span" text={heading} />
             </Heading>
 
-            {/*
-              Verified details stay above supporting copy and outside FadeIn
-              so `/#contact` shows phone/email immediately (not opacity-0 / below fold).
-            */}
-            <div className="stack-md border-t border-white/15 pt-6">
-              <div className="stack-sm">
+            <div className="flex flex-col gap-2.5 border-t border-white/15 pt-3">
+              <div className="flex flex-col gap-1">
                 <p className="text-caption text-bright-teal">{phoneLabel}</p>
                 <a
                   href={phoneHref}
-                  className="font-display text-[clamp(1.75rem,3vw,2.35rem)] leading-none text-ivory transition-colors hover:text-bright-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal"
+                  className="font-display text-[clamp(1.25rem,2.2vw,1.6rem)] leading-none text-ivory transition-colors hover:text-bright-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-teal"
                 >
                   {contact.phoneDisplay}
                 </a>
               </div>
 
               {showEmail && contact.email ? (
-                <div className="stack-sm">
+                <div className="flex flex-col gap-1">
                   <p className="text-caption text-bright-teal">{emailLabel}</p>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="break-all font-heading text-body text-ivory/90 transition-colors hover:text-bright-teal"
+                    className="break-all font-heading text-small text-ivory/90 transition-colors hover:text-bright-teal"
                   >
                     {contact.email}
                   </a>
                 </div>
               ) : null}
 
-              {showAddress ? (
-                <ClinicLocation contact={contact} tone="dark" />
-              ) : null}
-
-              <div className="flex flex-wrap gap-3 pt-2">
-                <ButtonLink href={phoneHref} variant="inverse" size="lg">
+              <div className="flex flex-wrap gap-2 pt-1">
+                <ButtonLink href={phoneHref} variant="inverse" size="md">
                   Call the Clinic
                 </ButtonLink>
                 <ButtonLink
                   href={phoneHref}
                   variant="outline"
-                  size="lg"
+                  size="md"
                   className="border-white/30 text-ivory hover:border-bright-teal hover:text-bright-teal"
                 >
                   Book a Consultation
@@ -105,22 +100,40 @@ export function ContactSection({ contact }: ContactSectionProps) {
               </div>
             </div>
 
-            <p className="max-w-md text-lead text-ivory/75">{supportingText}</p>
-            <p className="text-small text-ivory/50">{formNote}</p>
+            <p className="max-w-md text-small leading-snug text-ivory/65">
+              {supportingText}
+            </p>
             {!showEmail && !showAddress ? (
               <p className="text-small text-ivory/45">{studioHint}</p>
             ) : null}
           </div>
 
-          <div className="relative min-h-[16rem] bg-background-muted lg:col-span-6 lg:min-h-full">
-            {showMap ? (
+          <div className="relative min-h-[12rem] bg-background-muted lg:col-span-6 lg:min-h-full">
+            {showMap && mapPlace?.mapsEmbedUrl ? (
               <ClinicMapEmbed
-                contact={contact}
+                mapsEmbedUrl={mapPlace.mapsEmbedUrl}
+                locationName={mapPlace.locationName}
                 className="absolute inset-0 h-full w-full border-0"
               />
             ) : null}
           </div>
         </div>
+
+        {showAddress ? (
+          <div
+            className="grid gap-4 md:grid-cols-2"
+            aria-label="Consultation locations"
+          >
+            {locations.map((place) => (
+              <div
+                key={place.id}
+                className="rounded-[var(--radius-xl)] border border-border bg-background-elevated px-5 py-5 shadow-[var(--shadow-soft)] md:px-6"
+              >
+                <ClinicLocation place={place} tone="light" />
+              </div>
+            ))}
+          </div>
+        ) : null}
       </Container>
     </Section>
   );

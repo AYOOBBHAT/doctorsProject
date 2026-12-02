@@ -1,4 +1,14 @@
 /**
+ * Dedicated `/contact` route metadata.
+ */
+export const contactPageContent = {
+  href: "/contact",
+  title: "Contact",
+  description:
+    "Contact The Surgeon House for appointment enquiries using verified clinic phone, email, and location details.",
+} as const;
+
+/**
  * Homepage Contact section copy — Design Option 5 split CTA.
  * Enquiry form backend is not implemented — phone CTAs are the primary action.
  */

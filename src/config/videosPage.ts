@@ -5,7 +5,7 @@
 export const videosPageContent = {
   listingHref: "/videos",
   listingLabel: "Videos",
-  contactHref: "/#contact",
+  contactHref: "/contact",
   pageSize: 9,
   hero: {
     eyebrow: "Education",

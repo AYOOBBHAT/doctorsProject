@@ -11,7 +11,7 @@ export const homeHeroContent = {
     "Advanced laparoscopic, bariatric, gastrointestinal and abdominal wall reconstruction surgery.",
   primaryCta: {
     label: "Book a Consultation",
-    href: "/#contact",
+    href: "/contact",
   },
   secondaryCta: {
     label: "Watch Video",

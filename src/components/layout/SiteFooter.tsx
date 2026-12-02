@@ -78,13 +78,16 @@ export function SiteFooter({ contact }: SiteFooterProps) {
                   {contact.email}
                 </a>
               ) : null}
-              {contact.address ? (
-                <ClinicLocation
-                  contact={contact}
-                  tone="footer"
-                  showLabel={false}
-                />
-              ) : null}
+              {contact.locations
+                .filter((place) => place.address)
+                .map((place) => (
+                  <ClinicLocation
+                    key={place.id}
+                    place={place}
+                    tone="footer"
+                    showLabel
+                  />
+                ))}
             </div>
 
             {contact.socialLinks.length > 0 ? (

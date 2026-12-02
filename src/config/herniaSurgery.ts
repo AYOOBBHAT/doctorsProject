@@ -145,7 +145,7 @@ export const herniaPageContent = {
       "For appointment enquiries and general information, contact the clinic using the verified details below.",
     phoneLabel: "Call the clinic",
     ctaLabel: "Contact the Clinic",
-    ctaHref: "/#contact",
+    ctaHref: "/contact",
   },
 } as const;
 

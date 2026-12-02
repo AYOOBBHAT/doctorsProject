@@ -10,7 +10,7 @@ export const journeySectionContent = {
     "Knowing what to expect can make the process easier to navigate. Here is a general overview of the stages involved in seeking surgical care.",
   cta: {
     label: "Contact the Clinic",
-    href: "/#contact",
+    href: "/contact",
   },
   stages: [
     {
