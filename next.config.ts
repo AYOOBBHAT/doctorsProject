@@ -17,6 +17,16 @@ const nextConfig: NextConfig = {
         destination: "/colorectal-surgery",
         permanent: true,
       },
+      {
+        source: "/insights",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/insights/:path*",
+        destination: "/",
+        permanent: true,
+      },
     ];
   },
   turbopack: {

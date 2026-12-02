@@ -105,30 +105,6 @@ export type Speciality = {
   seo?: SanitySeo;
 };
 
-export type Category = {
-  _id: string;
-  title?: string;
-  slug?: SanitySlug;
-  description?: string;
-};
-
-export type Post = {
-  _id: string;
-  title?: string;
-  slug?: SanitySlug;
-  excerpt?: string;
-  mainImage?: CloudinaryImageAsset;
-  body?: SanityBlockContent;
-  categories?: Array<Pick<Category, "_id" | "title" | "slug">>;
-  author?: Pick<
-    Doctor,
-    "_id" | "name" | "slug" | "professionalTitle" | "portrait"
-  >;
-  publishedAt?: string;
-  featured?: boolean;
-  seo?: SanitySeo;
-};
-
 export type Video = {
   _id: string;
   title?: string;

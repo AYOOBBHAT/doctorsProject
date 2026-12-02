@@ -4,7 +4,7 @@ import { VideosBreadcrumb } from "@/components/videos/VideosBreadcrumb";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
-import { formatPublishedDate, formatVideoDuration } from "@/config/insights";
+import { formatPublishedDate, formatVideoDuration } from "@/lib/formatMedia";
 import type { Video } from "@/types/sanity";
 
 export type VideoDetailHeroProps = {

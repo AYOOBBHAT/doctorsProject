@@ -1,11 +1,9 @@
 export type {
-  Category,
   CloudinaryImageAsset,
   CloudinaryVideoAsset,
   Doctor,
   Faq,
   Portfolio,
-  Post,
   SanityBlockContent,
   SanityImage,
   SanitySeo,

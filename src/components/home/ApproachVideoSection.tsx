@@ -8,7 +8,7 @@ import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { approachVideoContent } from "@/config/approachVideo";
-import { formatVideoDuration } from "@/config/insights";
+import { formatVideoDuration } from "@/lib/formatMedia";
 import { getVideoHref } from "@/sanity/lib/videos";
 import type { Video } from "@/types/sanity";
 

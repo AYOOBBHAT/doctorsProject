@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { StaggerItem } from "@/components/animations/StaggerChildren";
-import { formatPublishedDate, formatVideoDuration } from "@/config/insights";
+import { formatPublishedDate, formatVideoDuration } from "@/lib/formatMedia";
 import { videosPageContent } from "@/config/videosPage";
 import { getVideoHref } from "@/sanity/lib/videos";
 import type { Video } from "@/types/sanity";

@@ -9,7 +9,6 @@ import { laparoscopicPageContent } from "@/config/laparoscopicSurgery";
 import { approvedServices } from "@/config/services";
 import { approvedSpecialities } from "@/config/specialities";
 import { siteConfig } from "@/config/site";
-import { getPublishedPostSlugs } from "@/sanity/lib/posts";
 import { getPublishedVideoSlugs } from "@/sanity/lib/videos";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -52,12 +51,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.85,
-    },
-    {
-      url: `${base}/insights`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
     },
     {
       url: `${base}/videos`,
@@ -109,23 +102,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  let postSlugs: string[] = [];
   let videoSlugs: string[] = [];
   try {
-    [postSlugs, videoSlugs] = await Promise.all([
-      getPublishedPostSlugs(),
-      getPublishedVideoSlugs(),
-    ]);
+    videoSlugs = await getPublishedVideoSlugs();
   } catch {
     // Build/runtime without Sanity access still ships static URLs.
   }
-
-  const articleEntries: MetadataRoute.Sitemap = postSlugs.map((slug) => ({
-    url: `${base}/insights/${slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
 
   const videoEntries: MetadataRoute.Sitemap = videoSlugs.map((slug) => ({
     url: `${base}/videos/${slug}`,
@@ -134,5 +116,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...articleEntries, ...videoEntries];
+  return [...staticEntries, ...videoEntries];
 }

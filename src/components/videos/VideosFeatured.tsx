@@ -5,7 +5,7 @@ import { FadeIn } from "@/components/animations/FadeIn";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { formatPublishedDate, formatVideoDuration } from "@/config/insights";
+import { formatPublishedDate, formatVideoDuration } from "@/lib/formatMedia";
 import { videosPageContent } from "@/config/videosPage";
 import { getVideoHref } from "@/sanity/lib/videos";
 import type { Video } from "@/types/sanity";

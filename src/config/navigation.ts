@@ -31,7 +31,6 @@ export const navigationLinks: NavigationLink[] = [
     href: "/hernia-surgery",
     children: getHerniaNavChildren(),
   },
-  { label: "Insights", href: "/insights" },
   { label: "Videos", href: "/videos" },
   { label: "Contact", href: "/#contact" },
 ];

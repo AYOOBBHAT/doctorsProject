@@ -2,6 +2,7 @@ import { videosPageContent } from "@/config/videosPage";
 import { client } from "@/sanity/lib/client";
 import {
   featuredVideoQuery,
+  latestVideosQuery,
   publishedVideoSlugsQuery,
   publishedVideosCountQuery,
   publishedVideosPageQuery,
@@ -167,4 +168,14 @@ export function getVideoHref(video: Pick<Video, "slug">): string | null {
 export function hasPlayableVideo(video: Pick<Video, "media">): boolean {
   const url = video.media?.secureUrl?.trim();
   return Boolean(url?.startsWith("https://"));
+}
+
+/** Latest published videos for homepage approach / education previews. */
+export async function getLatestVideos(): Promise<Video[]> {
+  try {
+    const videos = await client.fetch<Video[]>(latestVideosQuery);
+    return Array.isArray(videos) ? videos : [];
+  } catch {
+    return [];
+  }
 }
