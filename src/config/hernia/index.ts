@@ -1,0 +1,85 @@
+import type { HerniaTreatmentPageContent } from "./types";
+
+import { abdominalWallReconstructionContent } from "./abdominalWallReconstruction";
+import { complexRecurrentHerniaContent } from "./complexRecurrentHernia";
+import { femoralHerniaContent } from "./femoralHernia";
+import { hiatusHiatalHerniaContent } from "./hiatusHiatalHernia";
+import { incisionalHerniaContent } from "./incisionalHernia";
+import { inguinalHerniaContent } from "./inguinalHernia";
+import { laparoscopicHerniaSurgeryContent } from "./laparoscopicHerniaSurgery";
+import { umbilicalHerniaContent } from "./umbilicalHernia";
+import { ventralHerniaContent } from "./ventralHernia";
+
+export const herniaTreatmentPages = [
+  laparoscopicHerniaSurgeryContent,
+  umbilicalHerniaContent,
+  inguinalHerniaContent,
+  complexRecurrentHerniaContent,
+  hiatusHiatalHerniaContent,
+  incisionalHerniaContent,
+  femoralHerniaContent,
+  ventralHerniaContent,
+  abdominalWallReconstructionContent,
+] as const satisfies readonly HerniaTreatmentPageContent[];
+
+export function getHerniaTreatmentBySlug(
+  slug: string,
+): HerniaTreatmentPageContent | undefined {
+  return herniaTreatmentPages.find((page) => page.slug === slug);
+}
+
+export function getAllHerniaTreatmentSlugs(): readonly string[] {
+  return herniaTreatmentPages.map((page) => page.slug);
+}
+
+export type HerniaRelatedLink = {
+  title: string;
+  href: string;
+};
+
+/**
+ * Resolves related links, including existing speciality pages for
+ * hiatus hernia surgery and abdominal wall reconstruction.
+ */
+export function resolveHerniaRelatedLinks(
+  slugs: readonly string[],
+): HerniaRelatedLink[] {
+  const links: HerniaRelatedLink[] = [];
+
+  for (const slug of slugs) {
+    if (
+      slug === "laparoscopic-hiatus-hernia-surgery" ||
+      slug === "hiatus-hernia-speciality"
+    ) {
+      links.push({
+        title: "Laparoscopic Hiatus Hernia Surgery",
+        href: "/specialities/laparoscopic-hiatus-hernia-surgery",
+      });
+      continue;
+    }
+
+    if (
+      slug === "abdominal-wall-reconstruction-speciality" ||
+      slug === "awr-speciality"
+    ) {
+      links.push({
+        title: "Abdominal Wall Reconstruction (Speciality)",
+        href: "/specialities/abdominal-wall-reconstruction",
+      });
+      continue;
+    }
+
+    const page = getHerniaTreatmentBySlug(slug);
+    if (page) {
+      links.push({
+        title: page.directoryTitle,
+        href: `/hernia-surgery/${page.slug}`,
+      });
+    }
+  }
+
+  return links.slice(0, 3);
+}
+
+export type { HerniaTreatmentPageContent } from "./types";
+export { defaultHerniaContactCta, herniaSharedImages } from "./types";

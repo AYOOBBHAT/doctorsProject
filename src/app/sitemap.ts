@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next";
 
 import { getAllColorectalTreatmentSlugs } from "@/config/colorectal";
 import { colorectalPageContent } from "@/config/colorectalSurgery";
+import { getAllHerniaTreatmentSlugs } from "@/config/hernia";
+import { herniaPageContent } from "@/config/herniaSurgery";
+import { getAllLaparoscopicTreatmentSlugs } from "@/config/laparoscopic";
+import { laparoscopicPageContent } from "@/config/laparoscopicSurgery";
 import { approvedServices } from "@/config/services";
 import { approvedSpecialities } from "@/config/specialities";
 import { siteConfig } from "@/config/site";
@@ -33,6 +37,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${base}${colorectalPageContent.listingHref}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${base}${laparoscopicPageContent.listingHref}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${base}${herniaPageContent.listingHref}`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.85,
@@ -75,6 +91,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...getAllColorectalTreatmentSlugs().map((slug) => ({
       url: `${base}/colorectal-surgery/${slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...getAllLaparoscopicTreatmentSlugs().map((slug) => ({
+      url: `${base}/laparoscopic-surgery/${slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...getAllHerniaTreatmentSlugs().map((slug) => ({
+      url: `${base}/hernia-surgery/${slug}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7,

@@ -6,9 +6,17 @@ import { cn } from "@/lib/cn";
 export type ServiceBreadcrumbProps = {
   title: string;
   className?: string;
+  /** Parent directory crumb; defaults to Colorectal Surgery hub. */
+  parentHref?: string;
+  parentLabel?: string;
 };
 
-export function ServiceBreadcrumb({ title, className }: ServiceBreadcrumbProps) {
+export function ServiceBreadcrumb({
+  title,
+  className,
+  parentHref = servicesPageContent.listingHref,
+  parentLabel = servicesPageContent.listingLabel,
+}: ServiceBreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" className={cn("text-small", className)}>
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-foreground-muted">
@@ -25,10 +33,10 @@ export function ServiceBreadcrumb({ title, className }: ServiceBreadcrumbProps) 
         </li>
         <li>
           <Link
-            href={servicesPageContent.listingHref}
+            href={parentHref}
             className="transition-colors hover:text-teal focus-visible:text-teal"
           >
-            {servicesPageContent.listingLabel}
+            {parentLabel}
           </Link>
         </li>
         <li aria-hidden className="text-border">

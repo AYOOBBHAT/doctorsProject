@@ -28,9 +28,18 @@ export type ServiceHeroModel = {
 export type ServiceHeroProps = {
   service: ServiceHeroModel;
   contact: PublicContactDetails;
+  /** Optional parent crumb for section hubs other than Colorectal Surgery. */
+  breadcrumbParent?: {
+    href: string;
+    label: string;
+  };
 };
 
-export function ServiceHero({ service, contact }: ServiceHeroProps) {
+export function ServiceHero({
+  service,
+  contact,
+  breadcrumbParent,
+}: ServiceHeroProps) {
   const phoneHref = `tel:${contact.phoneTel}`;
 
   return (
@@ -47,7 +56,11 @@ export function ServiceHero({ service, contact }: ServiceHeroProps) {
       >
         <div className="stack-md lg:col-span-6 lg:pb-2">
           <FadeIn direction="up">
-            <ServiceBreadcrumb title={service.title} />
+            <ServiceBreadcrumb
+              title={service.title}
+              parentHref={breadcrumbParent?.href}
+              parentLabel={breadcrumbParent?.label}
+            />
           </FadeIn>
 
           <FadeIn direction="up" delay={0.04}>

@@ -11,6 +11,8 @@ import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { colorectalPageContent } from "@/config/colorectalSurgery";
+import { herniaPageContent } from "@/config/herniaSurgery";
+import { laparoscopicPageContent } from "@/config/laparoscopicSurgery";
 import { approvedServices } from "@/config/services";
 import { approvedSpecialities } from "@/config/specialities";
 
@@ -86,12 +88,27 @@ export function FeaturedServicesSection() {
           })}
         </StaggerChildren>
 
-        <FadeIn direction="up" delay={0.1} className="text-center">
+        <FadeIn
+          direction="up"
+          delay={0.1}
+          className="flex flex-wrap items-center justify-center gap-3"
+        >
           <ButtonLink
             href={colorectalPageContent.listingHref}
             variant="outline"
           >
             View colorectal surgery
+            <span aria-hidden>→</span>
+          </ButtonLink>
+          <ButtonLink
+            href={laparoscopicPageContent.listingHref}
+            variant="outline"
+          >
+            View laparoscopic surgery
+            <span aria-hidden>→</span>
+          </ButtonLink>
+          <ButtonLink href={herniaPageContent.listingHref} variant="outline">
+            View hernia surgery
             <span aria-hidden>→</span>
           </ButtonLink>
         </FadeIn>
