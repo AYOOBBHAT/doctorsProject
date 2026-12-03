@@ -9,13 +9,42 @@ import { AboutSpecialities } from "@/components/about/AboutSpecialities";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { doctorIntroContent } from "@/config/doctorIntro";
 import { siteConfig } from "@/config/site";
 import { getDoctorProfile } from "@/sanity/lib/doctor";
 import { getPublicContactDetails } from "@/sanity/lib/siteSettings";
 
+const aboutTitle = `About ${siteConfig.doctorName}`;
+const aboutDescription = `Professional profile of ${siteConfig.doctorName} — ${siteConfig.descriptor}.`;
+const aboutPath = "/about";
+const aboutOgImage = {
+  url: doctorIntroContent.fallbackPortrait.src,
+  width: doctorIntroContent.fallbackPortrait.width,
+  height: doctorIntroContent.fallbackPortrait.height,
+  alt: doctorIntroContent.fallbackPortrait.alt,
+} as const;
+
 export const metadata: Metadata = {
-  title: `About ${siteConfig.doctorName}`,
-  description: `Professional profile of ${siteConfig.doctorName} — ${siteConfig.descriptor}.`,
+  title: aboutTitle,
+  description: aboutDescription,
+  alternates: {
+    canonical: aboutPath,
+  },
+  openGraph: {
+    title: `${aboutTitle} | ${siteConfig.name}`,
+    description: aboutDescription,
+    url: `${siteConfig.url}${aboutPath}`,
+    siteName: siteConfig.name,
+    type: "website",
+    locale: "en_IN",
+    images: [aboutOgImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${aboutTitle} | ${siteConfig.name}`,
+    description: aboutDescription,
+    images: [aboutOgImage.url],
+  },
 };
 
 /**
