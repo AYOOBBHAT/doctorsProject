@@ -27,6 +27,25 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      /**
+       * SEO Step 3 — consolidate duplicate speciality URLs onto treatment hubs.
+       * Query strings are preserved by Next.js redirect handling.
+       */
+      {
+        source: "/specialities/laparoscopic-surgery",
+        destination: "/laparoscopic-surgery",
+        permanent: true,
+      },
+      {
+        source: "/specialities/bariatric-surgery",
+        destination: "/laparoscopic-surgery/bariatric-surgery",
+        permanent: true,
+      },
+      {
+        source: "/specialities/abdominal-wall-reconstruction",
+        destination: "/hernia-surgery/abdominal-wall-reconstruction",
+        permanent: true,
+      },
     ];
   },
   turbopack: {

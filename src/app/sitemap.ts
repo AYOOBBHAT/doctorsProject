@@ -76,12 +76,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.3,
     },
-    ...approvedSpecialities.map((item) => ({
-      url: `${base}${item.href}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
+    // Skip specialities consolidated onto treatment hubs (see next.config redirects).
+    ...approvedSpecialities
+      .filter(
+        (item) =>
+          item.slug !== "laparoscopic-surgery" &&
+          item.slug !== "bariatric-surgery" &&
+          item.slug !== "abdominal-wall-reconstruction",
+      )
+      .map((item) => ({
+        url: `${base}${item.href}`,
+        lastModified: now,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
     ...approvedServices.map((item) => ({
       url: `${base}${item.href}`,
       lastModified: now,

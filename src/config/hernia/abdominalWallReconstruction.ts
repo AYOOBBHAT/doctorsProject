@@ -219,7 +219,7 @@ export const abdominalWallReconstructionContent = {
     slugs: [
       "complex-recurrent-hernia",
       "incisional-hernia",
-      "abdominal-wall-reconstruction-speciality",
+      "ventral-hernia",
     ],
   },
   contactCta: {

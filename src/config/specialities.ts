@@ -47,7 +47,7 @@ export const approvedSpecialities = [
     order: 1,
     draftSummary:
       "Minimally invasive approaches discussed with care — helping you understand options before decisions are made.",
-    href: "/specialities/laparoscopic-surgery",
+    href: "/laparoscopic-surgery",
     defaultProcedures: laparoscopicProcedures,
     /** Local editorial fallback until a Cloudinary image is published in Sanity. */
     fallbackImage: {
@@ -82,7 +82,7 @@ export const approvedSpecialities = [
     order: 3,
     draftSummary:
       "Conversations about metabolic and bariatric care that start with listening, clarity, and personalised planning.",
-    href: "/specialities/bariatric-surgery",
+    href: "/laparoscopic-surgery/bariatric-surgery",
     defaultProcedures: [] as SpecialityProcedureItem[],
     fallbackImage: {
       src: "/images/specialities/bariatric-surgery.jpg",
@@ -116,7 +116,7 @@ export const approvedSpecialities = [
     order: 5,
     draftSummary:
       "Careful evaluation and clear explanation for complex abdominal wall concerns, at a pace that feels human.",
-    href: "/specialities/abdominal-wall-reconstruction",
+    href: "/hernia-surgery/abdominal-wall-reconstruction",
     defaultProcedures: [] as SpecialityProcedureItem[],
     fallbackImage: {
       src: "/images/specialities/abdominal-wall-reconstruction.jpg",

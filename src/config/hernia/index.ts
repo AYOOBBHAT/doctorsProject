@@ -63,8 +63,8 @@ export function resolveHerniaRelatedLinks(
       slug === "awr-speciality"
     ) {
       links.push({
-        title: "Abdominal Wall Reconstruction (Speciality)",
-        href: "/specialities/abdominal-wall-reconstruction",
+        title: "Abdominal Wall Reconstruction",
+        href: "/hernia-surgery/abdominal-wall-reconstruction",
       });
       continue;
     }

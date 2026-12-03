@@ -122,7 +122,7 @@ export const herniaPageContent = {
       },
       {
         title: "Abdominal Wall Reconstruction",
-        href: "/specialities/abdominal-wall-reconstruction",
+        href: "/hernia-surgery/abdominal-wall-reconstruction",
         body: "Speciality overview for selected complex abdominal wall defects.",
       },
       {
