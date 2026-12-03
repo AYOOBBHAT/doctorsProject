@@ -4,8 +4,10 @@ import { ContactSection } from "@/components/home/ContactSection";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { contactPageContent } from "@/config/contact";
 import { siteConfig } from "@/config/site";
+import { buildContactPageSchema } from "@/lib/schema/contact";
 import { getPublicContactDetails } from "@/sanity/lib/siteSettings";
 
 export const metadata: Metadata = {
@@ -54,16 +56,14 @@ export default async function ContactPage() {
     ],
   };
 
+  const contactPageSchema = buildContactPageSchema();
+
   return (
     <SiteShell>
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="outline-none">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbJsonLd),
-          }}
-        />
+        <JsonLd data={breadcrumbJsonLd} />
+        <JsonLd data={contactPageSchema} />
         <ContactSection contact={contact} />
       </main>
       <SiteFooter contact={contact} />
