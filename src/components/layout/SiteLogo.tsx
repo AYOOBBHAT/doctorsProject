@@ -13,8 +13,8 @@ export type SiteLogoProps = {
 };
 
 /**
- * Brand lockup — monogram mark + wordmark (not plain nav text).
- * Replace with an official logo asset later via Sanity → Site Settings → Logo.
+ * Brand lockup — official Surgeon House mark + wordmark.
+ * Uses a plain img (not next/image) so the local PNG always paints.
  */
 export function SiteLogo({
   className,
@@ -22,6 +22,9 @@ export function SiteLogo({
   onClick,
   inverse = false,
 }: SiteLogoProps) {
+  const markClass =
+    size === "sm" ? "h-11 w-11 md:h-12 md:w-12" : "h-14 w-14";
+
   return (
     <Link
       href="/"
@@ -33,16 +36,18 @@ export function SiteLogo({
       )}
       aria-label={`${siteConfig.name} home`}
     >
-      <span
-        aria-hidden
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/brand/logo-mark.png"
+        alt=""
+        width={96}
+        height={96}
+        decoding="async"
         className={cn(
-          "inline-flex shrink-0 items-center justify-center rounded-[0.7rem] font-display font-semibold tracking-wide text-white shadow-[var(--shadow-card)]",
-          inverse ? "bg-bright-teal" : "bg-teal",
-          size === "sm" ? "h-9 w-9 text-[0.95rem]" : "h-11 w-11 text-[1.1rem]",
+          "block shrink-0 rounded-[0.75rem] bg-[var(--teal)] object-contain",
+          markClass,
         )}
-      >
-        SH
-      </span>
+      />
       <span className="flex min-w-0 flex-col leading-none">
         <span
           className={cn(
