@@ -9,8 +9,10 @@ import { AboutSpecialities } from "@/components/about/AboutSpecialities";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { doctorIntroContent } from "@/config/doctorIntro";
 import { siteConfig } from "@/config/site";
+import { buildFoundationSchemaGraph } from "@/lib/schema/foundation";
 import { getDoctorProfile } from "@/sanity/lib/doctor";
 import { getPublicContactDetails } from "@/sanity/lib/siteSettings";
 
@@ -56,10 +58,15 @@ export default async function AboutPage() {
     getPublicContactDetails(),
   ]);
 
+  const foundationSchema = buildFoundationSchemaGraph({
+    physicianImageUrl: doctor?.portrait?.secureUrl,
+  });
+
   return (
     <SiteShell>
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="outline-none">
+        <JsonLd data={foundationSchema} />
         <AboutProfileHero doctor={doctor} />
         <AboutIntroduction doctor={doctor} />
         <AboutSpecialities doctor={doctor} />

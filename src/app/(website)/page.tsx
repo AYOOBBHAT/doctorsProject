@@ -10,7 +10,10 @@ import { SpecialitiesSection } from "@/components/home/SpecialitiesSection";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
+import { buildFoundationSchemaGraph } from "@/lib/schema/foundation";
+import { getDoctorProfile } from "@/sanity/lib/doctor";
 import { getPublicContactDetails } from "@/sanity/lib/siteSettings";
 import { getHomepageSpecialities } from "@/sanity/lib/specialities";
 import { getLatestVideos } from "@/sanity/lib/videos";
@@ -51,16 +54,22 @@ export const metadata: Metadata = {
  * Homepage — Design Option 5 visual system.
  */
 export default async function HomePage() {
-  const [specialities, videos, contact] = await Promise.all([
+  const [specialities, videos, contact, doctor] = await Promise.all([
     getHomepageSpecialities(),
     getLatestVideos(),
     getPublicContactDetails(),
+    getDoctorProfile(),
   ]);
+
+  const foundationSchema = buildFoundationSchemaGraph({
+    physicianImageUrl: doctor?.portrait?.secureUrl,
+  });
 
   return (
     <SiteShell>
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="outline-none">
+        <JsonLd data={foundationSchema} />
         <HomeHero />
         <SpecialitiesSection specialities={specialities} />
         <FeaturedServicesSection />
