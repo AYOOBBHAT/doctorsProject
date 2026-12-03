@@ -34,8 +34,3 @@ export const navigationLinks: NavigationLink[] = [
   { label: "Videos", href: "/videos" },
   { label: "Contact", href: "/contact" },
 ];
-
-export const primaryCta = {
-  label: "Book a Consultation",
-  href: "/contact",
-} as const;

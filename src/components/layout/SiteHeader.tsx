@@ -4,13 +4,9 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 
 import { SiteLogo } from "@/components/layout/SiteLogo";
-import { Button, ButtonLink } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import {
-  navigationLinks,
-  primaryCta,
-  type NavigationLink,
-} from "@/config/navigation";
+import { navigationLinks, type NavigationLink } from "@/config/navigation";
 import { cn } from "@/lib/cn";
 
 function DesktopNavItem({ item }: { item: NavigationLink }) {
@@ -220,18 +216,11 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
-          <ButtonLink href={primaryCta.href} variant="primary" size="sm">
-            {primaryCta.label}
-            <span aria-hidden>→</span>
-          </ButtonLink>
-        </div>
-
         <Button
           type="button"
           variant="ghost"
           size="sm"
-          className="text-foreground hover:bg-background-muted lg:hidden"
+          className="text-foreground hover:bg-background-muted xl:hidden"
           aria-expanded={menuOpen}
           aria-controls={menuId}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -265,7 +254,7 @@ export function SiteHeader() {
         hidden={!menuOpen}
         inert={!menuOpen ? true : undefined}
         className={cn(
-          "max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t border-border bg-white lg:hidden",
+          "max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t border-border bg-white xl:hidden",
           menuOpen ? "block" : "hidden",
         )}
       >
@@ -279,18 +268,6 @@ export function SiteHeader() {
               />
             ))}
           </nav>
-          <div className="mt-3 px-2 pb-2">
-            <ButtonLink
-              href={primaryCta.href}
-              variant="primary"
-              size="md"
-              className="w-full"
-              onClick={closeMenu}
-            >
-              {primaryCta.label}
-              <span aria-hidden>→</span>
-            </ButtonLink>
-          </div>
         </Container>
       </div>
     </header>

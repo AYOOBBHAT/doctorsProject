@@ -20,6 +20,9 @@ function cleanList(values?: string[]): string[] {
   return values.map((item) => item.trim()).filter(Boolean);
 }
 
+const YEAR_RANGE =
+  /(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+)?(\d{4})(?:\s*[–—-]\s*(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+)?(\d{4}))?/i;
+
 /** Split trailing year range like "(2018 – 2020)" when present. */
 function splitYearSuffix(value: string): { title: string; years?: string } {
   const match = value.match(/^(.*?)\s*[\(（]\s*([^()（）]+)\s*[\)）]\s*$/);
@@ -27,6 +30,28 @@ function splitYearSuffix(value: string): { title: string; years?: string } {
   const years = match[2].trim();
   if (!/\d{4}/.test(years)) return { title: value };
   return { title: match[1].trim(), years };
+}
+
+/** Prefer end year, then start year, for chronological sorting. */
+function yearSortKey(value: string): number {
+  const { years, title } = splitYearSuffix(value);
+  const source = years || title || value;
+  const match = source.match(YEAR_RANGE);
+  if (!match) return Number.NEGATIVE_INFINITY;
+  const start = Number.parseInt(match[1], 10);
+  const end = match[2] ? Number.parseInt(match[2], 10) : start;
+  return end * 10000 + start;
+}
+
+/** Most recent training first (CV order). Entries without years keep relative order at the end. */
+function sortByYearDescending(values: string[]): string[] {
+  return [...values]
+    .map((value, index) => ({ value, index, key: yearSortKey(value) }))
+    .sort((a, b) => {
+      if (a.key !== b.key) return b.key - a.key;
+      return a.index - b.index;
+    })
+    .map((entry) => entry.value);
 }
 
 function CredentialIcon({
@@ -59,7 +84,7 @@ export function AboutCredentials({ doctor }: AboutCredentialsProps) {
 
   const qualifications = cleanList(doctor?.qualifications);
   const experience = cleanList(doctor?.experience);
-  const training = cleanList(doctor?.training);
+  const training = sortByYearDescending(cleanList(doctor?.training));
   const memberships = cleanList(doctor?.memberships);
   const affiliations = cleanList(doctor?.affiliations);
 
