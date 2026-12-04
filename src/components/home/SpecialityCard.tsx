@@ -10,7 +10,7 @@ export type SpecialityCardProps = {
 };
 
 /**
- * Option 5 numbered speciality card with image and arrow affordance.
+ * Homepage speciality card — padded frame keeps diagrams fully visible.
  */
 export function SpecialityCard({ speciality, index }: SpecialityCardProps) {
   const { displayImage } = speciality;
@@ -21,17 +21,20 @@ export function SpecialityCard({ speciality, index }: SpecialityCardProps) {
       <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border bg-white shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-[var(--shadow-soft)]">
         <Link
           href={speciality.href}
-          className="relative block aspect-[5/4] overflow-hidden bg-background-muted outline-none"
+          className="relative block aspect-[4/3] bg-[#f7f8f7] outline-none"
           aria-label={`View ${speciality.title}`}
         >
-          <Image
-            src={displayImage.src}
-            alt={displayImage.alt}
-            width={displayImage.width}
-            height={displayImage.height}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-          />
+          <span className="absolute inset-0 block p-6">
+            <span className="relative block h-full w-full overflow-hidden rounded-xl">
+              <Image
+                src={displayImage.src}
+                alt={displayImage.alt}
+                fill
+                className="object-contain transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+              />
+            </span>
+          </span>
         </Link>
 
         <div className="flex flex-1 flex-col gap-3 p-5 md:p-6">

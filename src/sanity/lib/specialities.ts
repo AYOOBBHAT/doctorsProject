@@ -100,7 +100,9 @@ export async function getHomepageSpecialities(): Promise<
 
     return {
       key: approved.key,
-      title: match?.title?.trim() || approved.title,
+      // Prefer the approved website label so renames (e.g. Laser Proctology)
+      // stay consistent even when Sanity still has an older title.
+      title: approved.title,
       summary: summary || approved.draftSummary,
       summaryIsDraft: !summary,
       slug: match?.slug ?? { current: approved.slug },

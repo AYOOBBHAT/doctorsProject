@@ -39,14 +39,40 @@ function resolvePortrait(doctor: Doctor | null) {
 }
 
 function resolveFocusLabels(doctor: Doctor | null): string[] {
+  const approvedTitles = approvedSpecialities.map((item) => item.title);
+
   const fromSanity =
     doctor?.specialities
-      ?.map((item) => item.title?.trim())
+      ?.map((item) => {
+        const title = item.title?.trim();
+        const slug = item.slug?.current?.trim();
+        if (!title) return null;
+
+        const approved = approvedSpecialities.find(
+          (entry) =>
+            entry.slug === slug ||
+            entry.title.toLowerCase() === title.toLowerCase() ||
+            entry.match.some((token) =>
+              title.toLowerCase().includes(token.toLowerCase()),
+            ),
+        );
+
+        return approved?.title ?? title;
+      })
       .filter((title): title is string => Boolean(title)) ?? [];
 
-  if (fromSanity.length > 0) return fromSanity.slice(0, 4);
+  if (fromSanity.length === 0) return approvedTitles;
 
-  return approvedSpecialities.map((item) => item.title).slice(0, 4);
+  // Fill any approved focus areas Sanity omitted so the marquee stays complete.
+  const merged = [...fromSanity];
+  for (const title of approvedTitles) {
+    const alreadyListed = merged.some(
+      (entry) => entry.toLowerCase() === title.toLowerCase(),
+    );
+    if (!alreadyListed) merged.push(title);
+  }
+
+  return merged;
 }
 
 export function AboutProfileHero({ doctor }: AboutProfileHeroProps) {

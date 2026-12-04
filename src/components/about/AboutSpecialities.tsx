@@ -33,19 +33,34 @@ function resolveLinks(doctor: Doctor | null): SpecialityLink[] {
     const approved = approvedSpecialities.find(
       (entry) =>
         entry.slug === slug ||
-        entry.title.toLowerCase() === title.toLowerCase(),
+        entry.title.toLowerCase() === title.toLowerCase() ||
+        entry.match.some((token) =>
+          title.toLowerCase().includes(token.toLowerCase()),
+        ),
     );
 
     // Only link approved speciality detail routes — never invent URLs.
     if (!approved) continue;
 
     fromSanity.push({
-      title,
+      title: approved.title,
       href: approved.href,
     });
   }
 
-  if (fromSanity.length > 0) return fromSanity;
+  if (fromSanity.length > 0) {
+    // Ensure every approved focus area is listed, even if CMS omitted it.
+    const missing = approvedSpecialities
+      .filter(
+        (item) =>
+          !fromSanity.some(
+            (entry) => entry.href === item.href || entry.title === item.title,
+          ),
+      )
+      .map((item) => ({ title: item.title, href: item.href }));
+
+    return [...fromSanity, ...missing];
+  }
 
   return approvedSpecialities.map((item) => ({
     title: item.title,
