@@ -5,6 +5,7 @@ import { ColorectalListing } from "@/components/colorectal/ColorectalListing";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { MedicalReviewAttribution } from "@/components/medical/MedicalReviewAttribution";
 import {
   colorectalPageContent,
   getColorectalDirectoryEntries,
@@ -68,6 +69,7 @@ export default async function ColorectalSurgeryPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
         />
         <ColorectalListing entries={entries} />
+        <MedicalReviewAttribution />
         <ColorectalContactCta contact={contact} />
       </main>
       <SiteFooter contact={contact} />

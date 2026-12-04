@@ -3,6 +3,7 @@ import { ColorectalTreatmentOptions } from "@/components/colorectal/ColorectalTr
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { MedicalReviewAttribution } from "@/components/medical/MedicalReviewAttribution";
 import { ServiceCauseList } from "@/components/service/ServiceCauseList";
 import { ServiceContactCta } from "@/components/service/ServiceContactCta";
 import { ServiceDiagnosis } from "@/components/service/ServiceDiagnosis";
@@ -120,6 +121,7 @@ export function ColorectalTreatmentView({
           }}
         />
         <ColorectalRelatedTreatments content={page.related} />
+        <MedicalReviewAttribution />
         <ServiceContactCta contact={contact} content={page.contactCta} />
       </main>
       <SiteFooter contact={contact} />

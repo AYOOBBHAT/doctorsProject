@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { MedicalReviewAttribution } from "@/components/medical/MedicalReviewAttribution";
 import { ServiceCauseList } from "@/components/service/ServiceCauseList";
 import { ServiceContactCta } from "@/components/service/ServiceContactCta";
 import { ServiceDiagnosis } from "@/components/service/ServiceDiagnosis";
@@ -158,6 +159,7 @@ export default async function RectalProlapseTreatmentPage() {
           content={service.related}
           relatedSpecialitySlug={service.relatedSpecialitySlug}
         />
+        <MedicalReviewAttribution />
         <ServiceContactCta contact={contact} content={service.contactCta} />
       </main>
       <SiteFooter contact={contact} />

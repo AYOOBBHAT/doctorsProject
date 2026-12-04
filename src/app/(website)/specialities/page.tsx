@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { MedicalReviewAttribution } from "@/components/medical/MedicalReviewAttribution";
 import { SpecialitiesContactCta } from "@/components/specialities/SpecialitiesContactCta";
 import { SpecialitiesListing } from "@/components/specialities/SpecialitiesListing";
 import { siteConfig } from "@/config/site";
@@ -68,6 +69,7 @@ export default async function SpecialitiesPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
         />
         <SpecialitiesListing specialities={specialities} />
+        <MedicalReviewAttribution />
         <SpecialitiesContactCta contact={contact} />
       </main>
       <SiteFooter contact={contact} />

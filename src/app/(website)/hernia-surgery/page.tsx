@@ -5,6 +5,7 @@ import { HerniaListing } from "@/components/hernia/HerniaListing";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { MedicalReviewAttribution } from "@/components/medical/MedicalReviewAttribution";
 import {
   getHerniaDirectoryEntries,
   herniaPageContent,
@@ -68,6 +69,7 @@ export default async function HerniaSurgeryPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
         />
         <HerniaListing entries={entries} />
+        <MedicalReviewAttribution />
         <HerniaContactCta contact={contact} />
       </main>
       <SiteFooter contact={contact} />

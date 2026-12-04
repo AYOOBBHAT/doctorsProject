@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { MedicalReviewAttribution } from "@/components/medical/MedicalReviewAttribution";
 import { SpecialityRelatedServices } from "@/components/service/SpecialityRelatedServices";
 import { SpecialityContactCta } from "@/components/speciality/SpecialityContactCta";
 import { SpecialityDoctor } from "@/components/speciality/SpecialityDoctor";
@@ -163,6 +164,7 @@ export default async function SpecialityDetailPage({
           showEmptyState={showDoctorEmpty}
         />
         <SpecialityFaqs faqs={speciality.faqs} />
+        <MedicalReviewAttribution />
         <SpecialityContactCta contact={contact} />
       </main>
       <SiteFooter contact={contact} />

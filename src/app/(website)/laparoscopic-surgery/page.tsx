@@ -5,6 +5,7 @@ import { LaparoscopicListing } from "@/components/laparoscopic/LaparoscopicListi
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { MedicalReviewAttribution } from "@/components/medical/MedicalReviewAttribution";
 import {
   getLaparoscopicDirectoryEntries,
   laparoscopicPageContent,
@@ -68,6 +69,7 @@ export default async function LaparoscopicSurgeryPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
         />
         <LaparoscopicListing entries={entries} />
+        <MedicalReviewAttribution />
         <LaparoscopicContactCta contact={contact} />
       </main>
       <SiteFooter contact={contact} />
