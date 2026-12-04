@@ -1,8 +1,5 @@
 import type { LaparoscopicTreatmentPageContent } from "./types";
-import {
-  defaultLaparoscopicContactCta,
-  laparoscopicSharedImages,
-} from "./types";
+import { defaultLaparoscopicContactCta } from "./types";
 
 export const gallbladderStoneSurgeryContent = {
   slug: "gallbladder-stone-surgery",
@@ -16,7 +13,12 @@ export const gallbladderStoneSurgeryContent = {
     metaDescription:
       "Understand gallstones, warning symptoms and how laparoscopic gallbladder removal may be discussed with Dr. Imran Abdullah Khan at The Surgeon House.",
   },
-  heroImage: laparoscopicSharedImages.lap,
+  heroImage: {
+    src: "/images/specialities/gallbladder-stone.jpg",
+    alt: "Illustration supporting gallbladder stone surgery information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",
@@ -236,7 +238,7 @@ export const gallbladderStoneSurgeryContent = {
       id: "gallbladder-robotic",
       topic: "Robotic cholecystectomy",
       reason:
-        "Not claimed on this page. Requires explicit doctor confirmation before any public mention.",
+        "Pending separate confirmation. Remains excluded from public copy — not approved in Step 5C.",
       status: "needs-doctor-confirmation",
     },
   ],

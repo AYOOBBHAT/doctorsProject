@@ -1,5 +1,5 @@
 import type { HerniaTreatmentPageContent } from "./types";
-import { defaultHerniaContactCta, herniaSharedImages } from "./types";
+import { defaultHerniaContactCta } from "./types";
 
 export const inguinalHerniaContent = {
   slug: "inguinal-hernia",
@@ -13,7 +13,12 @@ export const inguinalHerniaContent = {
     metaDescription:
       "Learn about inguinal hernia symptoms, risks of incarceration, and how open or laparoscopic repair may be discussed with Dr. Imran Abdullah Khan.",
   },
-  heroImage: herniaSharedImages.lap,
+  heroImage: {
+    src: "/images/specialities/inguinal-hernia.jpg",
+    alt: "Illustration supporting inguinal hernia care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",
@@ -245,14 +250,14 @@ export const inguinalHerniaContent = {
       id: "inguinal-open-mesh",
       topic: "Open mesh inguinal repair",
       reason:
-        "Common pathway; confirm if doctor wants specific technique names published.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "inguinal-tep-tapp",
       topic: "TEP / TAPP specifically",
-      reason: "Named laparoscopic pathways need explicit confirmation.",
-      status: "needs-doctor-confirmation",
+      reason: "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
   ],
 } as const satisfies HerniaTreatmentPageContent;

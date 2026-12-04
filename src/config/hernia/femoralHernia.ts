@@ -1,5 +1,5 @@
 import type { HerniaTreatmentPageContent } from "./types";
-import { defaultHerniaContactCta, herniaSharedImages } from "./types";
+import { defaultHerniaContactCta } from "./types";
 
 export const femoralHerniaContent = {
   slug: "femoral-hernia",
@@ -13,7 +13,12 @@ export const femoralHerniaContent = {
     metaDescription:
       "Understand femoral hernia location, warning signs of incarceration, and why timely surgical assessment matters with Dr. Imran Abdullah Khan.",
   },
-  heroImage: herniaSharedImages.lap,
+  heroImage: {
+    src: "/images/specialities/femoral-hernia.jpg",
+    alt: "Illustration supporting femoral hernia care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",
@@ -223,15 +228,15 @@ export const femoralHerniaContent = {
     {
       id: "femoral-open-repair",
       topic: "Open femoral hernia repair",
-      reason: "Confirm preferred techniques before naming specifics publicly.",
-      status: "needs-doctor-confirmation",
+      reason: "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "femoral-lap-repair",
       topic: "Laparoscopic femoral hernia repair",
       reason:
-        "May be part of lap groin hernia practice; confirm before stating as routinely offered.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
   ],
 } as const satisfies HerniaTreatmentPageContent;

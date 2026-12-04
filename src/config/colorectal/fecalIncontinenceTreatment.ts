@@ -1,5 +1,5 @@
 import type { ColorectalTreatmentPageContent } from "./types";
-import { colorectalSharedImages, defaultColorectalContactCta } from "./types";
+import { defaultColorectalContactCta } from "./types";
 
 export const fecalIncontinenceTreatmentContent = {
   slug: "fecal-incontinence-treatment",
@@ -13,7 +13,12 @@ export const fecalIncontinenceTreatmentContent = {
     metaDescription:
       "Understand fecal incontinence causes, symptoms and when specialist colorectal assessment may help at The Surgeon House.",
   },
-  heroImage: colorectalSharedImages.gi,
+  heroImage: {
+    src: "/images/specialities/fecal-incontinence.jpg",
+    alt: "Illustration supporting fecal incontinence care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",

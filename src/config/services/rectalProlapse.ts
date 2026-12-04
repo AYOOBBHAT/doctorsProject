@@ -14,8 +14,8 @@ export const rectalProlapseServiceContent = {
       "Learn about rectal prolapse types, symptoms, assessment and treatment options with Dr. Imran Abdullah Khan at The Surgeon House, including laparoscopic rectopexy when surgery is indicated.",
   },
   heroImage: {
-    src: "/images/specialities/gastrointestinal-surgery.jpg",
-    alt: "Calm clinical setting suggesting colorectal surgical care",
+    src: "/images/specialities/rectal-prolapse.jpg",
+    alt: "Illustration supporting rectal prolapse care information",
     width: 1200,
     height: 900,
   },
@@ -221,4 +221,31 @@ export const rectalProlapseServiceContent = {
     ctaLabel: "Contact the Clinic",
     ctaHref: "/contact",
   },
+  /**
+   * Internal approval register only — not rendered on the page.
+   * Specific mesh brands / outcome guarantees remain excluded from public copy.
+   */
+  approvalFlags: [
+    {
+      id: "rectal-prolapse-conservative",
+      topic: "Conservative / non-surgical rectal prolapse care",
+      reason:
+        "Confirmed as part of pathways Dr. Imran Abdullah Khan discusses and uses when appropriate.",
+      status: "approved" as const,
+    },
+    {
+      id: "rectal-prolapse-lap-rectopexy",
+      topic: "Laparoscopic rectopexy",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this when clinically indicated. Educational caveats retained.",
+      status: "approved" as const,
+    },
+    {
+      id: "rectal-prolapse-other-surgical",
+      topic: "Other abdominal or perineal prolapse operations",
+      reason:
+        "Educational only: page notes that other abdominal or perineal operations may be discussed as alternatives. Does not claim Dr. Imran personally performs every alternative. Exact approach remains individual. No mesh-brand or outcome claims added.",
+      status: "approved" as const,
+    },
+  ],
 } as const;

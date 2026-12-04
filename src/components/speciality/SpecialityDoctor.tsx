@@ -82,7 +82,7 @@ export function SpecialityDoctor({
 
         <ul className="stack-lg" aria-label="Associated doctors">
           {doctors.map((doctor) => {
-            const name = doctor.name?.trim() || siteConfig.doctorName;
+            const name = siteConfig.doctorName;
             const title = doctor.professionalTitle?.trim();
             const shortBio = doctor.shortBio?.trim();
             const portrait = doctor.portrait;

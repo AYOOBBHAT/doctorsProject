@@ -30,9 +30,8 @@ export function ServiceListingCard({
           <Image
             src={service.image.src}
             alt={service.image.alt}
-            width={service.image.width}
-            height={service.image.height}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            fill
+            className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </Link>

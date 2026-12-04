@@ -1,5 +1,5 @@
 import type { ColorectalTreatmentPageContent } from "./types";
-import { colorectalSharedImages, defaultColorectalContactCta } from "./types";
+import { defaultColorectalContactCta } from "./types";
 
 export const pilonidalSinusTreatmentContent = {
   slug: "pilonidal-sinus-treatment",
@@ -13,7 +13,12 @@ export const pilonidalSinusTreatmentContent = {
     metaDescription:
       "Understand pilonidal sinus symptoms, infection and when conservative or surgical care may be discussed at The Surgeon House.",
   },
-  heroImage: colorectalSharedImages.lap,
+  heroImage: {
+    src: "/images/specialities/pilonidal-sinus.jpg",
+    alt: "Illustration supporting pilonidal sinus care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",
@@ -124,7 +129,7 @@ export const pilonidalSinusTreatmentContent = {
       },
       {
         title: "Laser and minimally invasive techniques",
-        body: "Minimally invasive approaches — including laser ablation of sinus tracts in suitable patients — aim to treat the tract with less extensive tissue removal. Suitability depends on disease pattern and current infection; options are reviewed individually after assessment.",
+        body: "Minimally invasive approaches — including laser ablation of sinus tracts in suitable patients — aim to treat the tract with less extensive tissue removal. Dr. Imran Abdullah Khan performs laser and related minimally invasive pilonidal procedures when disease pattern and infection status make them appropriate; options are reviewed individually after assessment.",
       },
     ],
   },
@@ -200,19 +205,22 @@ export const pilonidalSinusTreatmentContent = {
     {
       id: "pilonidal-excision",
       topic: "Pilonidal excision techniques",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
       status: "approved",
     },
     {
       id: "pilonidal-flap",
       topic: "Flap-based pilonidal repair",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
       status: "approved",
     },
     {
       id: "pilonidal-laser",
       topic: "Laser or minimally invasive pilonidal techniques",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Aligned with proctology speciality listing; suitability remains individual.",
       status: "approved",
     },
   ],

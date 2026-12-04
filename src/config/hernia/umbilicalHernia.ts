@@ -1,5 +1,5 @@
 import type { HerniaTreatmentPageContent } from "./types";
-import { defaultHerniaContactCta, herniaSharedImages } from "./types";
+import { defaultHerniaContactCta } from "./types";
 
 export const umbilicalHerniaContent = {
   slug: "umbilical-hernia",
@@ -13,7 +13,12 @@ export const umbilicalHerniaContent = {
     metaDescription:
       "Understand umbilical hernia symptoms, adult vs paediatric considerations, and when repair may be discussed with Dr. Imran Abdullah Khan.",
   },
-  heroImage: herniaSharedImages.lap,
+  heroImage: {
+    src: "/images/specialities/umbilical-hernia.jpg",
+    alt: "Illustration supporting umbilical hernia care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",
@@ -219,15 +224,15 @@ export const umbilicalHerniaContent = {
       id: "umbilical-open-repair",
       topic: "Open umbilical hernia repair",
       reason:
-        "Standard hernia care pathway; confirm mesh thresholds / technique preferences if doctor wants specific public claims.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "umbilical-lap-repair",
       topic: "Laparoscopic umbilical hernia repair",
       reason:
-        "May overlap approved ventral lap repair; confirm before stating as routinely offered for umbilical defects.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
   ],
 } as const satisfies HerniaTreatmentPageContent;

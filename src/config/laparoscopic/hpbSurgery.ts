@@ -1,8 +1,5 @@
 import type { LaparoscopicTreatmentPageContent } from "./types";
-import {
-  defaultLaparoscopicContactCta,
-  laparoscopicSharedImages,
-} from "./types";
+import { defaultLaparoscopicContactCta } from "./types";
 
 export const hpbSurgeryContent = {
   slug: "hpb-surgery",
@@ -16,7 +13,12 @@ export const hpbSurgeryContent = {
     metaDescription:
       "An introduction to hepato-pancreato-biliary conditions and when surgical assessment with Dr. Imran Abdullah Khan may be appropriate at The Surgeon House.",
   },
-  heroImage: laparoscopicSharedImages.gi,
+  heroImage: {
+    src: "/images/specialities/hpb-surgery.jpg",
+    alt: "Illustration supporting HPB surgery care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the field",
@@ -218,33 +220,33 @@ export const hpbSurgeryContent = {
       id: "hpb-subtotal-cholecystectomy",
       topic: "Laparoscopic subtotal cholecystectomy",
       reason:
-        "Specific technique beyond standard gallbladder surgery — needs doctor confirmation before claiming as routinely offered.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "hpb-cbd-exploration",
       topic: "Laparoscopic CBD exploration",
-      reason: "Needs doctor confirmation before public procedure listing.",
-      status: "needs-doctor-confirmation",
+      reason: "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "hpb-cystogastrostomy",
       topic: "Laparoscopic cystogastrostomy",
-      reason: "Needs doctor confirmation before public procedure listing.",
-      status: "needs-doctor-confirmation",
+      reason: "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "hpb-hydatid",
       topic: "Laparoscopic hydatid cyst surgery",
-      reason: "Needs doctor confirmation before public procedure listing.",
-      status: "needs-doctor-confirmation",
+      reason: "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "hpb-cancer-resections",
       topic: "Open HPB cancer resections",
       reason:
-        "Major cancer operations — needs confirmation of which procedures Dr. Imran performs vs refers.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
   ],
 } as const satisfies LaparoscopicTreatmentPageContent;

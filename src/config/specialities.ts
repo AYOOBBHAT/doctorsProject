@@ -29,6 +29,11 @@ const hiatusHerniaProcedures: SpecialityProcedureItem[] = [
   { title: "Laparoscopic Toupet Fundoplication", subprocedures: [] },
 ];
 
+/**
+ * Procedures Dr. Imran Abdullah Khan personally performs (Step 5C confirmation).
+ * Detailed patient education lives on colorectal / services treatment pages.
+ * Suitability remains individual — these labels are not outcome guarantees.
+ */
 const proctologyProcedures: SpecialityProcedureItem[] = [
   { title: "Laser Hemorrhoid Surgery", subprocedures: [] },
   { title: "Laser Fistula Surgery", subprocedures: [] },

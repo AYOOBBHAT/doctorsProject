@@ -1,5 +1,5 @@
 import type { HerniaTreatmentPageContent } from "./types";
-import { defaultHerniaContactCta, herniaSharedImages } from "./types";
+import { defaultHerniaContactCta } from "./types";
 
 export const hiatusHiatalHerniaContent = {
   slug: "hiatus-hiatal-hernia",
@@ -13,7 +13,12 @@ export const hiatusHiatalHerniaContent = {
     metaDescription:
       "Learn how hiatal hernias differ from groin or ventral hernias, common symptoms, evaluation, and when anti-reflux surgery may be discussed at The Surgeon House.",
   },
-  heroImage: herniaSharedImages.gi,
+  heroImage: {
+    src: "/images/specialities/hiatus-hiatal-hernia.jpeg",
+    alt: "Illustration supporting hiatus hernia care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",

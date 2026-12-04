@@ -1,5 +1,5 @@
 import type { HerniaTreatmentPageContent } from "./types";
-import { defaultHerniaContactCta, herniaSharedImages } from "./types";
+import { defaultHerniaContactCta } from "./types";
 
 export const laparoscopicHerniaSurgeryContent = {
   slug: "laparoscopic-hernia-surgery",
@@ -13,7 +13,12 @@ export const laparoscopicHerniaSurgeryContent = {
     metaDescription:
       "Learn how laparoscopic hernia repair works, when it may be considered, and how assessment guides the approach with Dr. Imran Abdullah Khan at The Surgeon House.",
   },
-  heroImage: herniaSharedImages.lap,
+  heroImage: {
+    src: "/images/specialities/laparoscopic-hernia-surgery.jpg",
+    alt: "Illustration supporting laparoscopic hernia surgery information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the approach",
@@ -240,13 +245,14 @@ export const laparoscopicHerniaSurgeryContent = {
       id: "lap-hernia-tep-tapp-ipom",
       topic: "Named techniques (TEP / TAPP / IPOM / eTEP)",
       reason:
-        "Specific named techniques not claimed as routinely offered until doctor confirms which are performed.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "lap-hernia-robotic",
       topic: "Robotic hernia surgery",
-      reason: "Explicitly excluded from public copy for this section.",
+      reason:
+        "Pending separate confirmation. Remains excluded from public copy — not approved in Step 5C.",
       status: "needs-doctor-confirmation",
     },
   ],

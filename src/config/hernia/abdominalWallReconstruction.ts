@@ -1,5 +1,5 @@
 import type { HerniaTreatmentPageContent } from "./types";
-import { defaultHerniaContactCta, herniaSharedImages } from "./types";
+import { defaultHerniaContactCta } from "./types";
 
 export const abdominalWallReconstructionContent = {
   slug: "abdominal-wall-reconstruction",
@@ -13,7 +13,12 @@ export const abdominalWallReconstructionContent = {
     metaDescription:
       "Learn when abdominal wall reconstruction enters the conversation for complex hernias, how evaluation works, and how it relates to The Surgeon House AWR speciality.",
   },
-  heroImage: herniaSharedImages.awr,
+  heroImage: {
+    src: "/images/specialities/abdominal-wall-reconstruction-surgery.jpg",
+    alt: "Illustration supporting abdominal wall reconstruction care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the role",
@@ -234,19 +239,21 @@ export const abdominalWallReconstructionContent = {
       id: "awr-component-separation",
       topic: "Component separation / TAR / progressive pneumoperitoneum",
       reason:
-        "AWR speciality exists with empty default procedures — confirm which techniques are performed before public naming.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "awr-mesh-products",
       topic: "Specific mesh products or biologic meshes",
-      reason: "Not claimed publicly pending confirmation.",
+      reason:
+        "Pending separate confirmation. Specific brands/products remain unnamed in public copy — not approved in Step 5C.",
       status: "needs-doctor-confirmation",
     },
     {
       id: "awr-robotic",
       topic: "Robotic AWR",
-      reason: "Excluded from public copy.",
+      reason:
+        "Pending separate confirmation. Remains excluded from public copy — not approved in Step 5C.",
       status: "needs-doctor-confirmation",
     },
   ],

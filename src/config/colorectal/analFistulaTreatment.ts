@@ -1,5 +1,5 @@
 import type { ColorectalTreatmentPageContent } from "./types";
-import { colorectalSharedImages, defaultColorectalContactCta } from "./types";
+import { defaultColorectalContactCta } from "./types";
 
 export const analFistulaTreatmentContent = {
   slug: "anal-fistula-treatment",
@@ -13,7 +13,12 @@ export const analFistulaTreatmentContent = {
     metaDescription:
       "Learn about anal fistula symptoms, how they are assessed, and when surgical care may be discussed at The Surgeon House.",
   },
-  heroImage: colorectalSharedImages.gi,
+  heroImage: {
+    src: "/images/specialities/anal-fistula.webp",
+    alt: "Illustration supporting anal fistula care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",
@@ -126,6 +131,10 @@ export const analFistulaTreatmentContent = {
         title: "Advancement flap",
         body: "A flap of rectal or perianal tissue covers the internal opening after the tract is treated. This may suit complex or recurrent fistulas when preserving continence is a priority.",
       },
+      {
+        title: "Laser fistula procedures",
+        body: "In selected tracts, laser energy may be used to treat the fistula pathway while aiming to spare sphincter muscle. Dr. Imran Abdullah Khan performs laser fistula procedures when anatomy and infection status make them appropriate — complex or high tracts may need other staged techniques instead.",
+      },
     ],
   },
   procedure: {
@@ -200,25 +209,36 @@ export const analFistulaTreatmentContent = {
     {
       id: "fistula-fistulotomy",
       topic: "Fistulotomy",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
       status: "approved",
     },
     {
       id: "fistula-seton",
       topic: "Seton placement",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
       status: "approved",
     },
     {
       id: "fistula-lift",
       topic: "LIFT procedure",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
       status: "approved",
     },
     {
       id: "fistula-flap",
       topic: "Advancement flap for fistula",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
+    },
+    {
+      id: "fistula-laser",
+      topic: "Laser fistula procedures",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Aligned with proctology speciality listing; suitability remains individual.",
       status: "approved",
     },
   ],

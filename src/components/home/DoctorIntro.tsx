@@ -49,7 +49,8 @@ function resolveSpecialityLabels(doctor: Doctor | null): string[] {
 }
 
 export function DoctorIntro({ doctor }: DoctorIntroProps) {
-  const name = doctor?.name?.trim() || siteConfig.doctorName;
+  // Canonical public name — do not use shortened Sanity variants (e.g. "Dr Imran Khan").
+  const name = siteConfig.doctorName;
   const professionalTitle =
     doctor?.professionalTitle?.trim() || siteConfig.descriptor;
   const shortBio =

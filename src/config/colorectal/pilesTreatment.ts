@@ -1,5 +1,5 @@
 import type { ColorectalTreatmentPageContent } from "./types";
-import { colorectalSharedImages, defaultColorectalContactCta } from "./types";
+import { defaultColorectalContactCta } from "./types";
 
 export const pilesTreatmentContent = {
   slug: "piles-treatment",
@@ -13,7 +13,12 @@ export const pilesTreatmentContent = {
     metaDescription:
       "Understand piles symptoms, causes and assessment. Learn about conservative care and when surgical options may be discussed with Dr. Imran Abdullah Khan.",
   },
-  heroImage: colorectalSharedImages.gi,
+  heroImage: {
+    src: "/images/specialities/piles-haemorrhoids.webp",
+    alt: "Illustration supporting piles and haemorrhoids care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",
@@ -151,6 +156,10 @@ export const pilesTreatmentContent = {
         title: "Stapled haemorrhoid procedures",
         body: "Some internal haemorrhoids may be treated with stapling techniques that lift prolapsed tissue and reduce blood flow to redundant mucosa, rather than removing each pile individually. Suitability depends on anatomy and symptom pattern — it is one of the approaches he may discuss after examination.",
       },
+      {
+        title: "Laser haemorrhoid treatment",
+        body: "In selected cases, laser energy is used to shrink or treat symptomatic haemorrhoidal tissue with a focus on controlling bleeding and discomfort. Dr. Imran Abdullah Khan performs laser haemorrhoid procedures when examination shows they are appropriate — not every grade or pattern is suitable, and alternatives are discussed openly.",
+      },
     ],
   },
   procedure: {
@@ -226,19 +235,29 @@ export const pilesTreatmentContent = {
     {
       id: "piles-rubber-band",
       topic: "Rubber band ligation",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
       status: "approved",
     },
     {
       id: "piles-haemorrhoidectomy",
       topic: "Haemorrhoidectomy",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
       status: "approved",
     },
     {
       id: "piles-stapled",
       topic: "Stapled haemorrhoid procedures",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
+    },
+    {
+      id: "piles-laser",
+      topic: "Laser haemorrhoid treatment",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Aligned with proctology speciality listing; suitability remains individual.",
       status: "approved",
     },
   ],

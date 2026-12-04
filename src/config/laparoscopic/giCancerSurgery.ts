@@ -1,8 +1,5 @@
 import type { LaparoscopicTreatmentPageContent } from "./types";
-import {
-  defaultLaparoscopicContactCta,
-  laparoscopicSharedImages,
-} from "./types";
+import { defaultLaparoscopicContactCta } from "./types";
 
 export const giCancerSurgeryContent = {
   slug: "gi-cancer-surgery",
@@ -16,7 +13,12 @@ export const giCancerSurgeryContent = {
     metaDescription:
       "Understand how surgery fits into gastrointestinal cancer care, when a surgical opinion helps, and how evaluation proceeds with Dr. Imran Abdullah Khan.",
   },
-  heroImage: laparoscopicSharedImages.gi,
+  heroImage: {
+    src: "/images/specialities/gi-cancer-surgery.webp",
+    alt: "Illustration supporting GI cancer surgery information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the role of surgery",
@@ -210,25 +212,27 @@ export const giCancerSurgeryContent = {
       id: "gi-cancer-oesophagectomy",
       topic: "Oesophagectomy (including laparoscopic-assisted)",
       reason:
-        "Major cancer procedure — confirm which operations Dr. Imran performs vs refers.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "gi-cancer-gastrectomy",
       topic: "Gastrectomy for stomach cancer",
-      reason: "Needs doctor confirmation before public procedure listing.",
-      status: "needs-doctor-confirmation",
+      reason: "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "gi-cancer-outcomes",
       topic: "Cancer survival / outcome statistics",
-      reason: "Intentionally omitted from public copy.",
+      reason:
+        "Pending separate confirmation. Intentionally omitted from public copy — not approved in Step 5C.",
       status: "needs-doctor-confirmation",
     },
     {
       id: "gi-cancer-robotic",
       topic: "Robotic GI cancer surgery",
-      reason: "Not claimed. Requires explicit confirmation.",
+      reason:
+        "Pending separate confirmation. Remains excluded from public copy — not approved in Step 5C.",
       status: "needs-doctor-confirmation",
     },
   ],

@@ -5,6 +5,8 @@
 export const aboutPageContent = {
   descriptorFallback: "Advanced Surgical and GI Care",
   hero: {
+    /** Shown under the doctor name on the About profile hero. */
+    titleLine: "Advanced Laparoscopic, Bariatric, GI And AWR Surgeon",
     supportingTextFallback:
       "General and minimal access surgeon focused on clear communication, careful evaluation, and personalised surgical care planning.",
     primaryCta: {

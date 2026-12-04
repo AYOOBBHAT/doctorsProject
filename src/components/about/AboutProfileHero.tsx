@@ -50,12 +50,9 @@ function resolveFocusLabels(doctor: Doctor | null): string[] {
 }
 
 export function AboutProfileHero({ doctor }: AboutProfileHeroProps) {
-  const name = doctor?.name?.trim() || siteConfig.doctorName;
-  const descriptor =
-    doctor?.professionalTitle?.trim() ||
-    aboutPageContent.descriptorFallback;
+  // Canonical public name — do not use shortened Sanity variants (e.g. "Dr Imran Khan").
+  const name = siteConfig.doctorName;
   const portrait = resolvePortrait(doctor);
-  const slogan = siteConfig.tagline;
   const experienceHighlight = doctor?.experience?.[0]?.trim();
   const qualificationHighlights = (doctor?.qualifications ?? [])
     .map((item) => item.trim())
@@ -65,7 +62,7 @@ export function AboutProfileHero({ doctor }: AboutProfileHeroProps) {
     )
     .slice(0, 3);
   const focusLabels = resolveFocusLabels(doctor);
-  const { primaryCta, secondaryCta } = aboutPageContent.hero;
+  const { primaryCta, secondaryCta, titleLine } = aboutPageContent.hero;
 
   return (
     <Section
@@ -89,30 +86,18 @@ export function AboutProfileHero({ doctor }: AboutProfileHeroProps) {
         className="relative grid grid-cols-1 items-center gap-10 pt-[calc(var(--header-height)+2rem)] pb-14 md:gap-12 md:pb-16 lg:grid-cols-12 lg:gap-12 lg:pt-[calc(var(--header-height)+3rem)] lg:pb-20"
       >
         <div className="stack-md order-2 lg:order-1 lg:col-span-6">
-          <FadeIn direction="up">
-            <p className="inline-flex items-center rounded-full border border-teal/20 bg-teal/8 px-3 py-1 text-caption text-teal">
-              {descriptor}
-            </p>
-          </FadeIn>
-
           <Heading
             id="about-profile-heading"
             level={1}
             variant="display"
-            className="max-w-[12ch] text-foreground"
+            className="max-w-[22ch] text-foreground"
           >
             <RevealText as="span" text={name} />
           </Heading>
 
           <FadeIn direction="up" delay={0.1}>
-            <p className="relative max-w-xl border-l-2 border-teal/40 pl-5 font-display text-[clamp(1.5rem,3.2vw,2.15rem)] leading-[1.25] tracking-tight text-foreground italic">
-              <span className="text-teal" aria-hidden>
-                “
-              </span>
-              {slogan}
-              <span className="text-teal" aria-hidden>
-                ”
-              </span>
+            <p className="relative max-w-2xl border-l-2 border-teal/40 pl-5 font-display text-[clamp(1.35rem,2.8vw,1.85rem)] leading-[1.3] tracking-tight text-foreground">
+              {titleLine}
             </p>
           </FadeIn>
 

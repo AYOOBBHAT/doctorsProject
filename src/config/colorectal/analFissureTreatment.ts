@@ -1,5 +1,5 @@
 import type { ColorectalTreatmentPageContent } from "./types";
-import { colorectalSharedImages, defaultColorectalContactCta } from "./types";
+import { defaultColorectalContactCta } from "./types";
 
 export const analFissureTreatmentContent = {
   slug: "anal-fissure-treatment",
@@ -13,7 +13,12 @@ export const analFissureTreatmentContent = {
     metaDescription:
       "Understand anal fissure symptoms, acute and chronic fissures, and when conservative or surgical care may be discussed at The Surgeon House.",
   },
-  heroImage: colorectalSharedImages.gi,
+  heroImage: {
+    src: "/images/specialities/anal-fissures.webp",
+    alt: "Illustration supporting anal fissure care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",
@@ -146,6 +151,10 @@ export const analFissureTreatmentContent = {
         title: "Advancement flap repair",
         body: "A flap of healthy perianal skin is advanced to cover a chronic fissure and support healing. This may be suitable when sphincter division is best avoided or when other treatments have not worked. The plan follows assessment of fissure position and muscle function.",
       },
+      {
+        title: "Laser fissure treatment",
+        body: "In selected chronic fissures, laser techniques may be used as part of care aimed at relieving spasm and supporting healing while protecting continence. Dr. Imran Abdullah Khan performs laser fissure procedures when they fit the examination findings — many acute tears still heal with conservative care alone.",
+      },
     ],
   },
   procedure: {
@@ -220,19 +229,29 @@ export const analFissureTreatmentContent = {
     {
       id: "fissure-botox",
       topic: "Botulinum toxin for anal fissure",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
       status: "approved",
     },
     {
       id: "fissure-sphincterotomy",
       topic: "Lateral internal sphincterotomy",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
       status: "approved",
     },
     {
       id: "fissure-flap",
       topic: "Advancement flap procedures",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
+    },
+    {
+      id: "fissure-laser",
+      topic: "Laser fissure treatment",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Aligned with proctology speciality listing; suitability remains individual.",
       status: "approved",
     },
   ],

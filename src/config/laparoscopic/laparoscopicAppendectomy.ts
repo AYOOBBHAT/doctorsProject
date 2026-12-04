@@ -1,8 +1,5 @@
 import type { LaparoscopicTreatmentPageContent } from "./types";
-import {
-  defaultLaparoscopicContactCta,
-  laparoscopicSharedImages,
-} from "./types";
+import { defaultLaparoscopicContactCta } from "./types";
 
 export const laparoscopicAppendectomyContent = {
   slug: "laparoscopic-appendectomy",
@@ -16,7 +13,12 @@ export const laparoscopicAppendectomyContent = {
     metaDescription:
       "Learn about appendicitis symptoms, when to seek care, and how laparoscopic appendectomy may be planned with Dr. Imran Abdullah Khan at The Surgeon House.",
   },
-  heroImage: laparoscopicSharedImages.lap,
+  heroImage: {
+    src: "/images/specialities/laparoscopic-appendectomy.jpg",
+    alt: "Illustration supporting laparoscopic appendectomy care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",

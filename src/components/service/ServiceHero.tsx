@@ -106,6 +106,7 @@ export function ServiceHero({
             width={service.heroImage.width}
             height={service.heroImage.height}
             priority
+            fit="contain"
           />
         </FadeIn>
       </Container>

@@ -1,5 +1,5 @@
 import type { ColorectalTreatmentPageContent } from "./types";
-import { colorectalSharedImages, defaultColorectalContactCta } from "./types";
+import { defaultColorectalContactCta } from "./types";
 
 export const constipationTreatmentContent = {
   slug: "constipation-treatment",
@@ -13,7 +13,12 @@ export const constipationTreatmentContent = {
     metaDescription:
       "Learn about constipation symptoms, causes and when colorectal assessment may help at The Surgeon House with Dr. Imran Abdullah Khan.",
   },
-  heroImage: colorectalSharedImages.gi,
+  heroImage: {
+    src: "/images/specialities/constipation.jpg",
+    alt: "Illustration supporting constipation care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the problem",

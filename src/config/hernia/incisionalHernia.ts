@@ -1,5 +1,5 @@
 import type { HerniaTreatmentPageContent } from "./types";
-import { defaultHerniaContactCta, herniaSharedImages } from "./types";
+import { defaultHerniaContactCta } from "./types";
 
 export const incisionalHerniaContent = {
   slug: "incisional-hernia",
@@ -13,7 +13,12 @@ export const incisionalHerniaContent = {
     metaDescription:
       "Learn how incisional hernias relate to prior surgery, warning symptoms, and how repair may be discussed with Dr. Imran Abdullah Khan.",
   },
-  heroImage: herniaSharedImages.awr,
+  heroImage: {
+    src: "/images/specialities/incisional-hernia-surgery.jpeg",
+    alt: "Illustration supporting incisional hernia care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",
@@ -207,14 +212,14 @@ export const incisionalHerniaContent = {
       id: "incisional-lap-repair",
       topic: "Laparoscopic incisional hernia repair",
       reason:
-        "May overlap approved ventral lap repair; confirm scope for incisional defects.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "incisional-open-mesh",
       topic: "Open mesh incisional repair",
-      reason: "Confirm before listing specific mesh techniques publicly.",
-      status: "needs-doctor-confirmation",
+      reason: "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
   ],
 } as const satisfies HerniaTreatmentPageContent;

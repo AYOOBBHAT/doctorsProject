@@ -1,8 +1,5 @@
 import type { LaparoscopicTreatmentPageContent } from "./types";
-import {
-  defaultLaparoscopicContactCta,
-  laparoscopicSharedImages,
-} from "./types";
+import { defaultLaparoscopicContactCta } from "./types";
 
 export const achalasiaCardiaContent = {
   slug: "achalasia-cardia",
@@ -16,7 +13,12 @@ export const achalasiaCardiaContent = {
     metaDescription:
       "Understand achalasia-cardia, difficulty swallowing, how diagnosis works, and treatment options discussed with Dr. Imran Abdullah Khan at The Surgeon House.",
   },
-  heroImage: laparoscopicSharedImages.gi,
+  heroImage: {
+    src: "/images/specialities/achalasia-cardia.jpg",
+    alt: "Illustration supporting achalasia-cardia care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",
@@ -110,11 +112,11 @@ export const achalasiaCardiaContent = {
       },
       {
         title: "Endoscopic therapies",
-        body: "Pneumatic dilatation or per-oral endoscopic myotomy (POEM) may be offered at centres with motility expertise. These are arranged through appropriate endoscopy teams when suitable.",
+        body: "Pneumatic dilatation or per-oral endoscopic myotomy (POEM) may be discussed when motility findings support them. Dr. Imran Abdullah Khan performs these endoscopic options when they suit your subtype and overall health — suitability is confirmed after review of your studies, not from a website checklist.",
       },
       {
         title: "Laparoscopic Heller myotomy",
-        body: "A surgical division of the tight LES muscle, often combined with a partial fundoplication to limit reflux afterwards. Suitability for this operation with Dr. Imran Abdullah Khan is confirmed after review of your motility studies and overall health.",
+        body: "A surgical division of the tight LES muscle, often combined with a partial fundoplication to limit reflux afterwards. Dr. Imran Abdullah Khan performs this operation when it is the better fit after review of your motility studies and overall health.",
       },
     ],
   },
@@ -192,22 +194,22 @@ export const achalasiaCardiaContent = {
       id: "achalasia-heller-myotomy",
       topic: "Laparoscopic Heller myotomy",
       reason:
-        "Needs doctor confirmation before stating as a routinely performed procedure.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "achalasia-poem",
       topic: "POEM (per-oral endoscopic myotomy)",
       reason:
-        "Endoscopic procedure typically arranged via other specialists/facilities — not claimed as performed by Dr. Imran.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "achalasia-dilatation",
       topic: "Pneumatic dilatation",
       reason:
-        "Facility-based endoscopic therapy — distinguish from surgical myotomy; confirm messaging.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
   ],
 } as const satisfies LaparoscopicTreatmentPageContent;

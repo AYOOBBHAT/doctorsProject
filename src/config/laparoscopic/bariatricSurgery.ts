@@ -1,8 +1,5 @@
 import type { LaparoscopicTreatmentPageContent } from "./types";
-import {
-  defaultLaparoscopicContactCta,
-  laparoscopicSharedImages,
-} from "./types";
+import { defaultLaparoscopicContactCta } from "./types";
 
 export const bariatricSurgeryContent = {
   slug: "bariatric-surgery",
@@ -16,7 +13,12 @@ export const bariatricSurgeryContent = {
     metaDescription:
       "Learn how bariatric surgery is assessed, what surgical approaches may involve, and why long-term lifestyle follow-up matters — with Dr. Imran Abdullah Khan.",
   },
-  heroImage: laparoscopicSharedImages.bariatric,
+  heroImage: {
+    src: "/images/specialities/bariatric-weight-loss-surgery.jpg",
+    alt: "Illustration supporting bariatric and weight-loss surgery information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the option",
@@ -32,7 +34,7 @@ export const bariatricSurgeryContent = {
     eyebrow: "Approaches",
     heading: "Surgical approaches often discussed",
     supportingText:
-      "Several operations exist worldwide. Suitability depends on BMI, metabolic disease, prior surgery and preferences — confirmed individually.",
+      "Dr. Imran Abdullah Khan performs sleeve gastrectomy and gastric bypass variants when assessment supports surgery. Suitability still depends on BMI, metabolic disease, prior surgery and preferences — confirmed individually. No guaranteed weight-loss percentages are published here.",
     items: [
       {
         title: "Sleeve gastrectomy",
@@ -40,11 +42,11 @@ export const bariatricSurgeryContent = {
       },
       {
         title: "Gastric bypass variants",
-        body: "A small stomach pouch is connected further along the intestine, combining restriction with changed nutrient absorption and hormonal effects. Technique choice needs careful counselling.",
+        body: "A small stomach pouch is connected further along the intestine, combining restriction with changed nutrient absorption and hormonal effects. Technique choice — including Roux-en-Y or mini gastric bypass when suitable — needs careful counselling.",
       },
       {
         title: "Other or revisional options",
-        body: "Some people need a different or revisional operation after prior surgery. These decisions are highly individual and may involve referral for specialised expertise.",
+        body: "Some people need a different or revisional operation after prior surgery. These decisions are highly individual and are planned after review of prior anatomy and health — without promising a particular outcome.",
       },
     ],
   },
@@ -210,31 +212,33 @@ export const bariatricSurgeryContent = {
       id: "bariatric-sleeve",
       topic: "Laparoscopic sleeve gastrectomy",
       reason:
-        "Bariatric speciality exists but default procedures are empty — confirm before naming as routinely performed.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "bariatric-rygb",
       topic: "Roux-en-Y gastric bypass",
-      reason: "Needs doctor confirmation before public procedure listing.",
-      status: "needs-doctor-confirmation",
+      reason: "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "bariatric-mgb",
       topic: "Mini gastric bypass",
-      reason: "Needs doctor confirmation before public procedure listing.",
-      status: "needs-doctor-confirmation",
+      reason: "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "bariatric-robotic",
       topic: "Robotic bariatric surgery",
-      reason: "Not claimed. Requires explicit confirmation before any mention.",
+      reason:
+        "Pending separate confirmation. Remains excluded from public copy — not approved in Step 5C.",
       status: "needs-doctor-confirmation",
     },
     {
       id: "bariatric-weight-percentages",
       topic: "Weight-loss percentage / outcome claims",
-      reason: "Intentionally omitted from public copy pending any approved figures.",
+      reason:
+        "Pending separate confirmation. Intentionally omitted from public copy — not approved in Step 5C.",
       status: "needs-doctor-confirmation",
     },
   ],

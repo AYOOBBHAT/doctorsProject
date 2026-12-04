@@ -129,7 +129,12 @@ export const colorectalDirectoryEntries = [
     href: "/services/rectal-prolapse-treatment",
     pageAvailable: true,
     order: 5,
-    image: giImage,
+    image: {
+      src: "/images/specialities/rectal-prolapse.jpg",
+      alt: "Illustration supporting rectal prolapse care information",
+      width: 1200,
+      height: 900,
+    },
   },
   {
     key: "constipation",

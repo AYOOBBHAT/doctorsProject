@@ -1,5 +1,5 @@
 import type { ColorectalTreatmentPageContent } from "./types";
-import { colorectalSharedImages, defaultColorectalContactCta } from "./types";
+import { defaultColorectalContactCta } from "./types";
 
 export const analWartsTreatmentContent = {
   slug: "anal-warts-treatment",
@@ -13,7 +13,12 @@ export const analWartsTreatmentContent = {
     metaDescription:
       "Understand anal wart symptoms, assessment and care options that may be discussed at The Surgeon House with Dr. Imran Abdullah Khan.",
   },
-  heroImage: colorectalSharedImages.gi,
+  heroImage: {
+    src: "/images/specialities/anal-warts.jpg",
+    alt: "Illustration supporting anal warts care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",
@@ -196,19 +201,22 @@ export const analWartsTreatmentContent = {
     {
       id: "warts-laser",
       topic: "Laser ablation for anal warts",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Educational explanation retained; suitability remains individual.",
       status: "approved",
     },
     {
       id: "warts-surgical-excision",
       topic: "Surgical excision under anaesthesia",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
       status: "approved",
     },
     {
       id: "warts-topical",
       topic: "Prescription topical wart therapies",
-      reason: "Approved for public patient education by Dr. Imran Abdullah Khan.",
+      reason:
+        "Confirmed as part of care pathways he discusses and uses when appropriate. Educational wording retained.",
       status: "approved",
     },
   ],

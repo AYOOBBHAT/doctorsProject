@@ -1,5 +1,5 @@
 import type { ColorectalTreatmentPageContent } from "./types";
-import { colorectalSharedImages, defaultColorectalContactCta } from "./types";
+import { defaultColorectalContactCta } from "./types";
 
 export const dyssynergicDefecationContent = {
   slug: "dyssynergic-defecation",
@@ -13,7 +13,12 @@ export const dyssynergicDefecationContent = {
     metaDescription:
       "Understand dyssynergic defecation symptoms, assessment and when specialist colorectal review with Dr. Imran Abdullah Khan may help.",
   },
-  heroImage: colorectalSharedImages.gi,
+  heroImage: {
+    src: "/images/specialities/dyssynergic-defecation.jpg",
+    alt: "Illustration supporting dyssynergic defecation care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",

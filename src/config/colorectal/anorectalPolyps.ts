@@ -1,5 +1,5 @@
 import type { ColorectalTreatmentPageContent } from "./types";
-import { colorectalSharedImages, defaultColorectalContactCta } from "./types";
+import { defaultColorectalContactCta } from "./types";
 
 export const anorectalPolypsContent = {
   slug: "anorectal-polyps",
@@ -13,7 +13,12 @@ export const anorectalPolypsContent = {
     metaDescription:
       "Learn about anorectal polyp symptoms, assessment and when removal or follow-up may be discussed at The Surgeon House.",
   },
-  heroImage: colorectalSharedImages.gi,
+  heroImage: {
+    src: "/images/specialities/anorectal-polyps.jpg",
+    alt: "Illustration supporting anorectal polyps care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding polyps",

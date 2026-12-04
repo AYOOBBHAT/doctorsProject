@@ -1,5 +1,5 @@
 import type { HerniaTreatmentPageContent } from "./types";
-import { defaultHerniaContactCta, herniaSharedImages } from "./types";
+import { defaultHerniaContactCta } from "./types";
 
 export const ventralHerniaContent = {
   slug: "ventral-hernia",
@@ -13,7 +13,12 @@ export const ventralHerniaContent = {
     metaDescription:
       "Understand what ventral hernia means, how it relates to umbilical and incisional hernias, and when repair may be discussed with Dr. Imran Abdullah Khan.",
   },
-  heroImage: herniaSharedImages.lap,
+  heroImage: {
+    src: "/images/specialities/ventral-hernia.webp",
+    alt: "Illustration supporting ventral hernia care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the term",
@@ -237,8 +242,8 @@ export const ventralHerniaContent = {
     {
       id: "ventral-ipom-etep",
       topic: "Named ventral techniques (IPOM / eTEP)",
-      reason: "Specific named techniques need doctor confirmation.",
-      status: "needs-doctor-confirmation",
+      reason: "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
   ],
 } as const satisfies HerniaTreatmentPageContent;

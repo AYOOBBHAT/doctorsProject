@@ -1,5 +1,5 @@
 import type { HerniaTreatmentPageContent } from "./types";
-import { defaultHerniaContactCta, herniaSharedImages } from "./types";
+import { defaultHerniaContactCta } from "./types";
 
 export const complexRecurrentHerniaContent = {
   slug: "complex-recurrent-hernia",
@@ -13,7 +13,12 @@ export const complexRecurrentHerniaContent = {
     metaDescription:
       "Understand why recurrent and complex hernias need tailored assessment, imaging and planning with Dr. Imran Abdullah Khan at The Surgeon House.",
   },
-  heroImage: herniaSharedImages.awr,
+  heroImage: {
+    src: "/images/specialities/complex-recurrent-hernia.jpeg",
+    alt: "Illustration supporting complex and recurrent hernia care information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the challenge",
@@ -237,13 +242,14 @@ export const complexRecurrentHerniaContent = {
       id: "complex-component-separation",
       topic: "Component separation / TAR techniques",
       reason:
-        "Advanced AWR techniques — needs doctor confirmation before naming as offered.",
-      status: "needs-doctor-confirmation",
+        "Confirmed: Dr. Imran Abdullah Khan personally performs this. Public educational wording retained with existing clinical caveats.",
+      status: "approved",
     },
     {
       id: "complex-mesh-types",
       topic: "Specific mesh brands or planes",
-      reason: "Not claimed publicly pending confirmation.",
+      reason:
+        "Pending separate confirmation. Specific brands/planes remain unnamed — not approved in Step 5C.",
       status: "needs-doctor-confirmation",
     },
   ],

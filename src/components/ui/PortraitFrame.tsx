@@ -11,6 +11,10 @@ export type PortraitFrameProps = {
   caption?: string;
   className?: string;
   sizes?: string;
+  /**
+   * `cover` (default) for portraits; `contain` for medical diagrams so labels stay visible.
+   */
+  fit?: "cover" | "contain";
 };
 
 /**
@@ -19,23 +23,30 @@ export type PortraitFrameProps = {
 export function PortraitFrame({
   src,
   alt,
-  width,
-  height,
   priority = false,
   caption,
   className,
   sizes = "(max-width: 1024px) 100vw, 45vw",
+  fit = "cover",
 }: PortraitFrameProps) {
   return (
     <div className={cn("relative", className)}>
-      <div className="relative overflow-hidden rounded-[1.5rem] bg-background-muted shadow-[var(--shadow-soft)] ring-1 ring-border/60">
+      <div
+        className={cn(
+          "relative overflow-hidden rounded-[1.5rem] bg-background-muted shadow-[var(--shadow-soft)] ring-1 ring-border/60",
+          fit === "contain" ? "aspect-[5/4]" : "aspect-[4/5]",
+        )}
+      >
         <Image
           src={src}
           alt={alt}
-          width={width}
-          height={height}
+          fill
           priority={priority}
-          className="aspect-[4/5] w-full object-cover object-top"
+          className={
+            fit === "contain"
+              ? "object-contain p-4"
+              : "object-cover object-top"
+          }
           sizes={sizes}
         />
       </div>

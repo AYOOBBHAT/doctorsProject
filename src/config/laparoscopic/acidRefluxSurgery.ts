@@ -1,8 +1,5 @@
 import type { LaparoscopicTreatmentPageContent } from "./types";
-import {
-  defaultLaparoscopicContactCta,
-  laparoscopicSharedImages,
-} from "./types";
+import { defaultLaparoscopicContactCta } from "./types";
 
 export const acidRefluxSurgeryContent = {
   slug: "acid-reflux-surgery",
@@ -16,7 +13,12 @@ export const acidRefluxSurgeryContent = {
     metaDescription:
       "Learn how GERD, hiatus hernia and fundoplication relate, and when laparoscopic anti-reflux surgery may be discussed with Dr. Imran Abdullah Khan.",
   },
-  heroImage: laparoscopicSharedImages.gi,
+  heroImage: {
+    src: "/images/specialities/laparoscopic-acid-reflux-surgery.jpg",
+    alt: "Illustration supporting laparoscopic acid-reflux surgery information",
+    width: 1200,
+    height: 900,
+  },
   overview: {
     id: "overview",
     eyebrow: "Understanding the condition",
@@ -231,7 +233,7 @@ export const acidRefluxSurgeryContent = {
       id: "reflux-barrett-claims",
       topic: "Barrett’s / cancer-prevention outcome claims",
       reason:
-        "No public claims that fundoplication prevents cancer. Needs confirmation before any such wording.",
+        "Pending separate confirmation. No public claims that fundoplication prevents cancer — not approved in Step 5C.",
       status: "needs-doctor-confirmation",
     },
   ],
