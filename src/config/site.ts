@@ -10,6 +10,21 @@ export type ClinicPlace = {
   mapsEmbedUrl?: string;
 };
 
+/**
+ * Canonical public production origin for SEO (canonical, OG, JSON-LD, sitemap).
+ * Distinct from Cloudflare Worker deployment hostnames.
+ */
+export const canonicalSiteOrigin = "https://thesurgeonhouse.com" as const;
+
+/**
+ * Hostnames that should permanently redirect to the canonical apex host.
+ * Keep Worker deploy routes intact — this is public SEO traffic only.
+ */
+export const legacyPublicHosts = [
+  "www.thesurgeonhouse.com",
+  "the-surgeon-house.drimran0918.workers.dev",
+] as const;
+
 export const siteConfig = {
   name: "The Surgeon House",
   doctorName: "Dr. Imran Abdullah Khan",
@@ -19,14 +34,15 @@ export const siteConfig = {
     "Official website of The Surgeon House, representing Dr. Imran Abdullah Khan.",
   locale: "en",
   /**
-   * Public site origin for canonical / Open Graph URLs.
-   * Prefer NEXT_PUBLIC_SITE_URL; production builds fall back to the live Worker.
+   * Public site origin for canonical / Open Graph / JSON-LD / sitemap URLs.
+   * Production builds always use the apex custom domain so SEO output cannot
+   * silently keep a Workers preview hostname from build env vars.
+   * Local development uses NEXT_PUBLIC_SITE_URL or localhost.
    */
   url: (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.NODE_ENV === "production"
-      ? "https://the-surgeon-house.drimran0918.workers.dev"
-      : "http://localhost:3000")
+    process.env.NODE_ENV === "production"
+      ? canonicalSiteOrigin
+      : process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ).replace(/\/$/, ""),
   /**
    * Verified public contact details only.

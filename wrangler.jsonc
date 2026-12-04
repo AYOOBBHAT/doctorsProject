@@ -19,7 +19,7 @@
    * Secrets (Cloudinary API secret, Sanity write tokens) stay in the dashboard.
    */
   "vars": {
-    "NEXT_PUBLIC_SITE_URL": "https://the-surgeon-house.drimran0918.workers.dev",
+    "NEXT_PUBLIC_SITE_URL": "https://thesurgeonhouse.com",
     "NEXT_PUBLIC_SANITY_PROJECT_ID": "77b61bck",
     "NEXT_PUBLIC_SANITY_DATASET": "production",
     "NEXT_PUBLIC_SANITY_API_VERSION": "2025-11-24"
