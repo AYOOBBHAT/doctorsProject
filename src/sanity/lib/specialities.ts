@@ -61,7 +61,7 @@ export async function getPublishedSpecialities(): Promise<Speciality[]> {
 }
 
 /**
- * Resolve the four approved homepage specialities.
+ * Resolve the approved speciality cards.
  * Prefers matching Sanity documents (ordered by schema `order`, then title).
  * Missing documents become clearly marked fallback cards.
  */

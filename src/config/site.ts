@@ -5,6 +5,8 @@ export type ClinicPlace = {
   /** Optional listing / building name shown above the street address. */
   locationName?: string;
   address: string;
+  /** Optional verified consultation hours for this place. */
+  hours?: string;
   mapsUrl: string;
   /** Optional embed for the primary place map panel. */
   mapsEmbedUrl?: string;
@@ -67,6 +69,7 @@ export const siteConfig = {
         locationName: "Dr. Imran Abdullah Khan",
         address:
           "Noora Hospital, HMT, Umerabad, Zainakote, Srinagar, Jammu and Kashmir 190012",
+        hours: "10:00 AM to 5:00 PM",
         mapsUrl:
           "https://www.google.com/maps/place/Dr.+Imran+Abdullah+Khan/@34.1121909,74.7255274,17z/data=!3m1!4b1!4m6!3m5!1s0x38e18fef0549fd4f:0x57a8e9de4ef06904!8m2!3d34.1121909!4d74.7255274!16s%2Fg%2F11kpkbvg96?hl=en-GB",
         mapsEmbedUrl:
@@ -76,7 +79,8 @@ export const siteConfig = {
         id: "shalteng-consultation",
         label: "Consultation location",
         address:
-          "GR Complex, Iqbal Colony, Shalteng Chowk, near HP Gas Agency, opposite Madina Carpet, Mustafabad, Srinagar, Jammu and Kashmir 190012",
+          "GR Complex, Iqbal Colony, Shalteng Chowk, near HP Gas Agency, opposite Madina Carpet, Srinagar, Jammu and Kashmir 190012",
+        hours: "5:30 PM to 7:30 PM",
         mapsUrl: "https://www.google.com/maps?q=34.10902,74.744775",
       },
     ] satisfies ClinicPlace[],

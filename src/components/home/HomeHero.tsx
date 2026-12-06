@@ -34,7 +34,15 @@ export function HomeHero() {
       >
         <div className="stack-md lg:col-span-6 lg:pb-4">
           <FadeIn direction="up">
-            <p className="text-caption text-teal">The Surgeon House</p>
+            <p className="flex items-center gap-4 text-teal">
+              <span
+                aria-hidden
+                className="hidden h-px w-10 bg-teal/50 sm:block"
+              />
+              <span className="font-display text-[clamp(1.2rem,2.4vw,1.85rem)] leading-none tracking-[0.22em] uppercase">
+                The Surgeon House
+              </span>
+            </p>
           </FadeIn>
 
           <Heading

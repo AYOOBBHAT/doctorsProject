@@ -12,6 +12,7 @@ export type PublicClinicPlace = {
   label: string;
   locationName?: string;
   address: string;
+  hours?: string;
   mapsUrl: string;
   mapsEmbedUrl?: string;
 };
@@ -96,6 +97,7 @@ function toPublicPlace(place: ClinicPlace): PublicClinicPlace {
     label: place.label,
     locationName: place.locationName,
     address: place.address,
+    hours: place.hours,
     mapsUrl: place.mapsUrl,
     mapsEmbedUrl: place.mapsEmbedUrl,
   };

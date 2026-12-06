@@ -56,7 +56,7 @@ export const approvedSpecialities = [
     defaultProcedures: laparoscopicProcedures,
     /** Local editorial fallback until a Cloudinary image is published in Sanity. */
     fallbackImage: {
-      src: "/images/specialities/laparoscopic-appendectomy.jpg",
+      src: "/images/specialities/laparoscopic-surgery-for-specialities.jpg",
       alt: "Illustration supporting laparoscopic surgery care information",
       width: 1200,
       height: 900,
@@ -73,8 +73,8 @@ export const approvedSpecialities = [
     href: "/specialities/laparoscopic-hiatus-hernia-surgery",
     defaultProcedures: hiatusHerniaProcedures,
     fallbackImage: {
-      src: "/images/specialities/hiatus-hiatal-hernia.jpeg",
-      alt: "Illustration supporting hiatus hernia surgery care information",
+      src: "/images/specialities/laparoscopic-hiatus-hernia-surgery.png",
+      alt: "Illustration supporting laparoscopic hiatus hernia surgery care information",
       width: 1200,
       height: 900,
     },
@@ -90,8 +90,8 @@ export const approvedSpecialities = [
     href: "/laparoscopic-surgery/bariatric-surgery",
     defaultProcedures: [] as SpecialityProcedureItem[],
     fallbackImage: {
-      src: "/images/specialities/bariatric-weight-loss-surgery.jpg",
-      alt: "Illustration supporting bariatric and weight-loss surgery information",
+      src: "/images/specialities/bariatric-surgery-a-healthier-future.png",
+      alt: "Illustration supporting bariatric surgery care information",
       width: 1200,
       height: 900,
     },
@@ -107,7 +107,7 @@ export const approvedSpecialities = [
     href: "/specialities/gastrointestinal-surgery",
     defaultProcedures: [] as SpecialityProcedureItem[],
     fallbackImage: {
-      src: "/images/specialities/gi-cancer-surgery.webp",
+      src: "/images/specialities/advanced-gastrointestinal-surgery-care.png",
       alt: "Illustration supporting gastrointestinal surgery care information",
       width: 1200,
       height: 900,
@@ -124,7 +124,7 @@ export const approvedSpecialities = [
     href: "/hernia-surgery/abdominal-wall-reconstruction",
     defaultProcedures: [] as SpecialityProcedureItem[],
     fallbackImage: {
-      src: "/images/specialities/abdominal-wall-reconstruction-surgery.jpg",
+      src: "/images/specialities/abdominal-wall-reconstruction-in-action.png",
       alt: "Illustration supporting abdominal wall reconstruction care information",
       width: 1200,
       height: 900,
@@ -141,7 +141,7 @@ export const approvedSpecialities = [
     href: "/specialities/minimally-invasive-proctology-surgeries",
     defaultProcedures: proctologyProcedures,
     fallbackImage: {
-      src: "/images/specialities/piles-haemorrhoids.webp",
+      src: "/images/specialities/laser-proctology-surgical-care.png",
       alt: "Illustration supporting laser proctology care information",
       width: 1200,
       height: 900,
