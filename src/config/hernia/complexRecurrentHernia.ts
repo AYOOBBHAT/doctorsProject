@@ -140,7 +140,7 @@ export const complexRecurrentHerniaContent = {
       },
       {
         title: "Abdominal wall reconstruction concepts",
-        body: "Selected large or complex defects may need broader reconstruction strategies. See the Abdominal Wall Reconstruction guide and the related speciality page for context.",
+        body: "Selected large or complex defects may need broader reconstruction strategies. See the Laparoscopic Abdominal Wall Reconstruction guide and the related speciality page for context.",
       },
     ],
   },

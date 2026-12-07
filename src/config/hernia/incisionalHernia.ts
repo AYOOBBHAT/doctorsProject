@@ -115,7 +115,7 @@ export const incisionalHerniaContent = {
       },
       {
         title: "Complex reconstruction pathways",
-        body: "Very large or hostile-field hernias may need abdominal wall reconstruction planning — see that guide and the related speciality page.",
+        body: "Very large or hostile-field hernias may need laparoscopic abdominal wall reconstruction planning — see that guide and the related speciality page.",
       },
     ],
   },

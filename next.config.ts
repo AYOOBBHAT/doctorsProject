@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       /**
-       * SEO Step 3 — consolidate duplicate speciality URLs onto treatment hubs.
+       * Consolidate duplicate speciality URLs onto treatment hubs.
        * Query strings are preserved by Next.js redirect handling.
        */
       {
@@ -37,13 +37,33 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/specialities/laparoscopic-hernia-surgery",
+        destination: "/hernia-surgery/laparoscopic-hernia-surgery",
+        permanent: true,
+      },
+      {
+        source: "/specialities/laparoscopic-colorectal-surgery",
+        destination: "/colorectal-surgery",
+        permanent: true,
+      },
+      {
         source: "/specialities/bariatric-surgery",
         destination: "/laparoscopic-surgery/bariatric-surgery",
         permanent: true,
       },
       {
+        source: "/specialities/laparoscopic-hpb-surgery",
+        destination: "/laparoscopic-surgery/hpb-surgery",
+        permanent: true,
+      },
+      {
         source: "/specialities/abdominal-wall-reconstruction",
         destination: "/hernia-surgery/abdominal-wall-reconstruction",
+        permanent: true,
+      },
+      {
+        source: "/specialities/laparoscopic-hiatus-hernia-surgery",
+        destination: "/specialities/gastrointestinal-surgery",
         permanent: true,
       },
     ];

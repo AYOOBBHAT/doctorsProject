@@ -29,8 +29,8 @@ const lapImage = {
 } as const;
 
 const awrImage = {
-  src: "/images/specialities/abdominal-wall-reconstruction.jpg",
-  alt: "Clinical materials suggesting abdominal wall reconstruction care",
+  src: "/images/specialities/laparoscopic-abdominal-wall-reconstruction.png",
+  alt: "Illustration supporting laparoscopic abdominal wall reconstruction care information",
   width: 1200,
   height: 900,
 } as const;
@@ -121,7 +121,7 @@ export const herniaPageContent = {
         body: "Nissen and Toupet fundoplication details for hiatus hernia repair.",
       },
       {
-        title: "Abdominal Wall Reconstruction",
+        title: "Laparoscopic Abdominal Wall Reconstruction",
         href: "/hernia-surgery/abdominal-wall-reconstruction",
         body: "Speciality overview for selected complex abdominal wall defects.",
       },
@@ -249,10 +249,10 @@ export const herniaDirectoryEntries = [
   },
   {
     key: "awr",
-    title: "Abdominal Wall Reconstruction",
+    title: "Laparoscopic Abdominal Wall Reconstruction",
     slug: "abdominal-wall-reconstruction",
     shortDescription:
-      "When selected large or complex defects need reconstruction-level planning.",
+      "When selected large or complex defects need laparoscopic reconstruction-level planning.",
     href: pageHref("abdominal-wall-reconstruction"),
     pageAvailable: true,
     order: 9,

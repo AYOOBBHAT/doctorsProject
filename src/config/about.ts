@@ -45,6 +45,81 @@ export const aboutPageContent = {
       { key: "memberships", label: "Professional Memberships" },
       { key: "affiliations", label: "Hospital Affiliations" },
     ] as const,
+    presentations: {
+      eyebrow: "Faculty stage",
+      heading: "Conference Presentations & Faculty Roles",
+      supportingText:
+        "Selected invited faculty talks, accepted surgical videos, and award-winning presentations.",
+      items: [
+        {
+          year: 2026,
+          role: "Video Presentation",
+          topic:
+            "Concomitant e-TEP for Ventral and Bilateral Inguinal Hernia",
+          venue: "JAKASICON 2026",
+          location: "AIIMS Jammu",
+        },
+        {
+          year: 2025,
+          role: "Best Video Presentation",
+          topic:
+            "Laparoscopic CBD Exploration post cholecystectomy failed ERCP",
+          venue: "LAPAROSURG 2025",
+        },
+        {
+          year: 2025,
+          role: "Faculty Presentation",
+          topic: "Laparoscopic Anterior Resection",
+          venue: "JAKASICON 2025",
+        },
+        {
+          year: 2025,
+          role: "Surgical Video Accepted",
+          venue: "SAGES 2025",
+        },
+        {
+          year: 2024,
+          role: "Faculty Presentation",
+          topic: "VATS Pleural Cystectomy",
+          venue: "AMASICON 2024",
+        },
+        {
+          year: 2024,
+          role: "Faculty Presentation",
+          topic: "Endoscopic TAR Top Down Approach",
+          venue: "Hernia Summit 2024",
+        },
+        {
+          year: 2024,
+          role: "Faculty Presentation",
+          topic: "Laparoscopic Cystogastrostomy",
+          venue: "JAKASICON 2024",
+        },
+        {
+          year: 2024,
+          role: "Faculty Presentation",
+          topic: "Laparoscopic Left Flank Hernia Repair",
+          venue: "Young HSICON 2024",
+        },
+        {
+          year: 2024,
+          role: "Faculty Presentation",
+          topic: "TAPP Inguinal Hernia Repair",
+          venue: "Hernia Carnival 2024",
+        },
+        {
+          year: 2024,
+          role: "Surgical Video Accepted",
+          venue: "SAGES 2024",
+        },
+        {
+          year: 2019,
+          role: "Best Video Presentation",
+          topic: "Laparoscopic Ladd’s Procedure",
+          venue: "AMASICON 2019",
+        },
+      ],
+    },
   },
   approach: {
     eyebrow: "Professional Approach",

@@ -141,8 +141,8 @@ export const herniaSharedImages = {
     height: 900,
   },
   awr: {
-    src: "/images/specialities/abdominal-wall-reconstruction.jpg",
-    alt: "Clinical materials suggesting abdominal wall reconstruction care",
+    src: "/images/specialities/laparoscopic-abdominal-wall-reconstruction.png",
+    alt: "Illustration supporting laparoscopic abdominal wall reconstruction care information",
     width: 1200,
     height: 900,
   },

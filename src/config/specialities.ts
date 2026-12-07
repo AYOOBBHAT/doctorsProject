@@ -24,9 +24,9 @@ const laparoscopicProcedures: SpecialityProcedureItem[] = [
   },
 ];
 
-const hiatusHerniaProcedures: SpecialityProcedureItem[] = [
-  { title: "Laparoscopic Nissen Fundoplication", subprocedures: [] },
-  { title: "Laparoscopic Toupet Fundoplication", subprocedures: [] },
+const herniaProcedures: SpecialityProcedureItem[] = [
+  { title: "Laparoscopic Inguinal Hernia Surgery", subprocedures: [] },
+  { title: "Laparoscopic Ventral Hernia Surgery", subprocedures: [] },
 ];
 
 /**
@@ -42,19 +42,21 @@ const proctologyProcedures: SpecialityProcedureItem[] = [
   { title: "Rectal Prolapse Treatment", subprocedures: [] },
 ];
 
+/**
+ * Speciality cards shown on home and `/specialities`, in display order.
+ * Hub-linked entries use treatment/directory hrefs (see next.config redirects).
+ */
 export const approvedSpecialities = [
   {
     key: "laparoscopic",
     title: "Laparoscopic Surgery",
     slug: "laparoscopic-surgery",
-    // Exact slug match preferred — avoid matching hiatus/other laparoscopic titles.
     match: [] as string[],
     order: 1,
     draftSummary:
       "Minimally invasive approaches discussed with care — helping you understand options before decisions are made.",
     href: "/laparoscopic-surgery",
     defaultProcedures: laparoscopicProcedures,
-    /** Local editorial fallback until a Cloudinary image is published in Sanity. */
     fallbackImage: {
       src: "/images/specialities/laparoscopic-surgery-for-specialities.jpg",
       alt: "Illustration supporting laparoscopic surgery care information",
@@ -63,79 +65,117 @@ export const approvedSpecialities = [
     },
   },
   {
-    key: "hiatus-hernia",
-    title: "Laparoscopic Hiatus Hernia Surgery",
-    slug: "laparoscopic-hiatus-hernia-surgery",
-    match: ["hiatus hernia", "hiatus"],
+    key: "hernia",
+    title: "Laparoscopic Hernia Surgery",
+    slug: "laparoscopic-hernia-surgery",
+    match: ["laparoscopic hernia", "hernia surgery"],
     order: 2,
     draftSummary:
-      "Laparoscopic hiatus hernia care introduced clearly — with space to discuss options before decisions are made.",
-    href: "/specialities/laparoscopic-hiatus-hernia-surgery",
-    defaultProcedures: hiatusHerniaProcedures,
+      "Keyhole hernia repair discussed clearly — with space to understand options before any decision.",
+    href: "/hernia-surgery/laparoscopic-hernia-surgery",
+    defaultProcedures: herniaProcedures,
     fallbackImage: {
-      src: "/images/specialities/laparoscopic-hiatus-hernia-surgery.png",
-      alt: "Illustration supporting laparoscopic hiatus hernia surgery care information",
+      src: "/images/specialities/laparoscopic-hernia-surgery.jpg",
+      alt: "Illustration supporting laparoscopic hernia surgery care information",
+      width: 1200,
+      height: 900,
+    },
+  },
+  {
+    key: "awr",
+    title: "Laparoscopic Abdominal Wall Reconstruction",
+    slug: "abdominal-wall-reconstruction",
+    match: [
+      "abdominal wall",
+      "awr",
+      "laparoscopic abdominal wall reconstruction",
+    ],
+    order: 3,
+    draftSummary:
+      "Laparoscopic abdominal wall reconstruction for selected complex defects — explained carefully before any decision.",
+    href: "/hernia-surgery/abdominal-wall-reconstruction",
+    defaultProcedures: [] as SpecialityProcedureItem[],
+    fallbackImage: {
+      src: "/images/specialities/laparoscopic-abdominal-wall-reconstruction.png",
+      alt: "Illustration supporting laparoscopic abdominal wall reconstruction care information",
+      width: 1200,
+      height: 900,
+    },
+  },
+  {
+    key: "upper-gi",
+    title: "Laparoscopic Upper GI Surgery",
+    slug: "gastrointestinal-surgery",
+    match: ["upper gi", "gastrointestinal", "gi "],
+    order: 4,
+    draftSummary:
+      "Upper gastrointestinal surgical care introduced clearly — with attention to comfort, understanding, and next steps.",
+    href: "/specialities/gastrointestinal-surgery",
+    defaultProcedures: [] as SpecialityProcedureItem[],
+    fallbackImage: {
+      src: "/images/specialities/advanced-gastrointestinal-surgery-care.png",
+      alt: "Illustration supporting laparoscopic upper GI surgery care information",
+      width: 1200,
+      height: 900,
+    },
+  },
+  {
+    key: "colorectal",
+    title: "Laparoscopic Colorectal Surgery",
+    slug: "laparoscopic-colorectal-surgery",
+    match: ["colorectal", "laparoscopic colorectal"],
+    order: 5,
+    draftSummary:
+      "Colorectal conditions and minimally invasive options explained in clear language, with room for questions.",
+    href: "/colorectal-surgery",
+    defaultProcedures: [] as SpecialityProcedureItem[],
+    fallbackImage: {
+      src: "/images/specialities/rectal-prolapse.jpg",
+      alt: "Illustration supporting laparoscopic colorectal surgery care information",
       width: 1200,
       height: 900,
     },
   },
   {
     key: "bariatric",
-    title: "Bariatric Surgery",
+    title: "Laparoscopic Bariatric Surgery",
     slug: "bariatric-surgery",
     match: ["bariatric"],
-    order: 3,
+    order: 6,
     draftSummary:
       "Conversations about metabolic and bariatric care that start with listening, clarity, and personalised planning.",
     href: "/laparoscopic-surgery/bariatric-surgery",
     defaultProcedures: [] as SpecialityProcedureItem[],
     fallbackImage: {
       src: "/images/specialities/bariatric-surgery-a-healthier-future.png",
-      alt: "Illustration supporting bariatric surgery care information",
+      alt: "Illustration supporting laparoscopic bariatric surgery care information",
       width: 1200,
       height: 900,
     },
   },
   {
-    key: "gastrointestinal",
-    title: "Gastrointestinal Surgery",
-    slug: "gastrointestinal-surgery",
-    match: ["gastrointestinal", "gi "],
-    order: 4,
+    key: "hpb",
+    title: "Laparoscopic HPB Surgery",
+    slug: "laparoscopic-hpb-surgery",
+    match: ["hpb", "hepato", "pancreato", "biliary"],
+    order: 7,
     draftSummary:
-      "Guided discussions around gastrointestinal surgical care, with attention to comfort, understanding, and next steps.",
-    href: "/specialities/gastrointestinal-surgery",
+      "Liver, pancreas and biliary surgical discussions introduced carefully — with clear next steps after assessment.",
+    href: "/laparoscopic-surgery/hpb-surgery",
     defaultProcedures: [] as SpecialityProcedureItem[],
     fallbackImage: {
-      src: "/images/specialities/advanced-gastrointestinal-surgery-care.png",
-      alt: "Illustration supporting gastrointestinal surgery care information",
-      width: 1200,
-      height: 900,
-    },
-  },
-  {
-    key: "abdominal-wall",
-    title: "Abdominal Wall Reconstruction",
-    slug: "abdominal-wall-reconstruction",
-    match: ["abdominal wall", "awr"],
-    order: 5,
-    draftSummary:
-      "Careful evaluation and clear explanation for complex abdominal wall concerns, at a pace that feels human.",
-    href: "/hernia-surgery/abdominal-wall-reconstruction",
-    defaultProcedures: [] as SpecialityProcedureItem[],
-    fallbackImage: {
-      src: "/images/specialities/abdominal-wall-reconstruction-in-action.png",
-      alt: "Illustration supporting abdominal wall reconstruction care information",
+      src: "/images/specialities/hpb-surgery.jpg",
+      alt: "Illustration supporting laparoscopic HPB surgery care information",
       width: 1200,
       height: 900,
     },
   },
   {
     key: "proctology",
-    title: "Laser Proctology Surgeries",
+    title: "Laser Proctology",
     slug: "minimally-invasive-proctology-surgeries",
     match: ["proctology", "minimally invasive proctology", "laser proctology"],
-    order: 6,
+    order: 8,
     draftSummary:
       "Laser proctology procedures discussed clearly — with room for questions before any decision.",
     href: "/specialities/minimally-invasive-proctology-surgeries",
@@ -147,6 +187,16 @@ export const approvedSpecialities = [
       height: 900,
     },
   },
+] as const;
+
+/** Approved speciality slugs that permanently redirect to treatment hubs. */
+export const hubRedirectSpecialitySlugs = [
+  "laparoscopic-surgery",
+  "laparoscopic-hernia-surgery",
+  "laparoscopic-colorectal-surgery",
+  "bariatric-surgery",
+  "laparoscopic-hpb-surgery",
+  "abdominal-wall-reconstruction",
 ] as const;
 
 export type ApprovedSpecialityKey = (typeof approvedSpecialities)[number]["key"];

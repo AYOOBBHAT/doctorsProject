@@ -1,0 +1,20 @@
+---
+description: Never deploy this project to Cloudflare from the terminal
+alwaysApply: true
+---
+
+# No terminal Cloudflare deploys
+
+Do **not** deploy The Surgeon House to Cloudflare from the local terminal.
+
+Forbidden unless the user explicitly overrides this rule in the current message:
+- `npm run deploy`
+- `npm run upload`
+- `npm run preview` when used as a production publish path
+- `npx opennextjs-cloudflare deploy`
+- `npx wrangler deploy` / `wrangler deploy`
+- Any other local Wrangler / OpenNext publish to Cloudflare Workers
+
+Use **git commit + push** so the existing **GitHub → Cloudflare Workers Builds** pipeline deploys.
+
+Reason: a prior terminal deploy landed this worker in the wrong Cloudflare account (`kashmiriloom`). Keep production deploys on the intended account/pipeline only.

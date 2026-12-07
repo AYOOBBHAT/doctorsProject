@@ -3,30 +3,30 @@ import { defaultHerniaContactCta } from "./types";
 
 export const abdominalWallReconstructionContent = {
   slug: "abdominal-wall-reconstruction",
-  directoryTitle: "Abdominal Wall Reconstruction",
-  title: "Abdominal Wall Reconstruction",
+  directoryTitle: "Laparoscopic Abdominal Wall Reconstruction",
+  title: "Laparoscopic Abdominal Wall Reconstruction",
   eyebrow: "Complex abdominal wall care",
   summary:
-    "Abdominal wall reconstruction (AWR) describes planned operations for selected large or complex abdominal wall defects. This page explains the concept and links to the existing AWR speciality — without duplicating competing claims.",
+    "Laparoscopic abdominal wall reconstruction (AWR) describes planned keyhole operations for selected large or complex abdominal wall defects. This page explains the concept and links to the related speciality — without duplicating competing claims.",
   seo: {
-    metaTitle: "Abdominal Wall Reconstruction",
+    metaTitle: "Laparoscopic Abdominal Wall Reconstruction",
     metaDescription:
-      "Learn when abdominal wall reconstruction enters the conversation for complex hernias, how evaluation works, and how it relates to The Surgeon House AWR speciality.",
+      "Learn when laparoscopic abdominal wall reconstruction enters the conversation for complex hernias, how evaluation works, and how it relates to The Surgeon House AWR speciality.",
   },
   heroImage: {
-    src: "/images/specialities/abdominal-wall-reconstruction-surgery.jpg",
-    alt: "Illustration supporting abdominal wall reconstruction care information",
+    src: "/images/specialities/laparoscopic-abdominal-wall-reconstruction.png",
+    alt: "Illustration supporting laparoscopic abdominal wall reconstruction care information",
     width: 1200,
     height: 900,
   },
   overview: {
     id: "overview",
     eyebrow: "Understanding the role",
-    heading: "What is abdominal wall reconstruction?",
+    heading: "What is laparoscopic abdominal wall reconstruction?",
     paragraphs: [
-      "Abdominal wall reconstruction is not a single operation. It is a planning framework for restoring support when defects are large, recurrent, contaminated, or associated with major loss of normal wall integrity.",
+      "Laparoscopic abdominal wall reconstruction is not a single operation. It is a planning framework for restoring support when defects are large, recurrent, contaminated, or associated with major loss of normal wall integrity — often using minimally invasive approaches when suitable.",
       "Many hernias are treated with focused repair. AWR becomes relevant when standard mesh reinforcement alone is unlikely to restore a durable, functional wall — for example after multiple failed repairs or with very wide defects.",
-      "The Surgeon House already lists Abdominal Wall Reconstruction as a speciality. This hernia-section page explains the patient-facing concept and when referral-level planning may be discussed. Specific reconstructive techniques are confirmed individually and are not advertised as a menu of guaranteed procedures.",
+      "The Surgeon House lists Laparoscopic Abdominal Wall Reconstruction as a speciality. This hernia-section page explains the patient-facing concept and when referral-level planning may be discussed. Specific reconstructive techniques are confirmed individually and are not advertised as a menu of guaranteed procedures.",
     ],
   },
   types: {
@@ -94,7 +94,7 @@ export const abdominalWallReconstructionContent = {
     paragraphs: [
       "Ask for a complex hernia / AWR opinion when defects are large, recurrent, associated with mesh problems, or when previous surgeons have suggested reconstruction.",
       "Bring prior operative notes, mesh details and imaging discs if available.",
-      "Dr. Imran Abdullah Khan can explain whether focused re-repair or reconstruction-oriented planning is the safer conversation, and how that relates to the Abdominal Wall Reconstruction speciality pathway.",
+      "Dr. Imran Abdullah Khan can explain whether focused re-repair or reconstruction-oriented planning is the safer conversation, and how that relates to the Laparoscopic Abdominal Wall Reconstruction speciality pathway.",
     ],
   },
   diagnosis: {
@@ -146,7 +146,7 @@ export const abdominalWallReconstructionContent = {
     heading: "How AWR is discussed",
     paragraphs: [
       "Consent for reconstruction covers a longer operation, meaningful wound risk and a recovery measured in stages rather than days. Goals focus on durability and function, not cosmetic perfection.",
-      "For speciality overview context, see Abdominal Wall Reconstruction under Specialities. This hernia-section page remains educational and planning-oriented rather than a duplicate speciality landing page.",
+      "For speciality overview context, see Laparoscopic Abdominal Wall Reconstruction under Specialities. This hernia-section page remains educational and planning-oriented rather than a duplicate speciality landing page.",
     ],
   },
   recovery: {

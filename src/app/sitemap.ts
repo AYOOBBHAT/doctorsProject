@@ -7,7 +7,10 @@ import { herniaPageContent } from "@/config/herniaSurgery";
 import { getAllLaparoscopicTreatmentSlugs } from "@/config/laparoscopic";
 import { laparoscopicPageContent } from "@/config/laparoscopicSurgery";
 import { approvedServices } from "@/config/services";
-import { approvedSpecialities } from "@/config/specialities";
+import {
+  approvedSpecialities,
+  hubRedirectSpecialitySlugs,
+} from "@/config/specialities";
 import { siteConfig } from "@/config/site";
 import { getPublishedVideoSlugs } from "@/sanity/lib/videos";
 
@@ -80,9 +83,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...approvedSpecialities
       .filter(
         (item) =>
-          item.slug !== "laparoscopic-surgery" &&
-          item.slug !== "bariatric-surgery" &&
-          item.slug !== "abdominal-wall-reconstruction",
+          !(hubRedirectSpecialitySlugs as readonly string[]).includes(
+            item.slug,
+          ),
       )
       .map((item) => ({
         url: `${base}${item.href}`,
