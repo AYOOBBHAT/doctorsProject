@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { FadeIn } from "@/components/animations/FadeIn";
 import { RevealText } from "@/components/animations/RevealText";
+import { ClinicLocation } from "@/components/contact/ClinicLocation";
 import { LegalBreadcrumb } from "@/components/legal/LegalBreadcrumb";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
@@ -137,24 +138,7 @@ export function LegalPageContent({
                     key={place.id}
                     className="stack-sm text-body text-foreground/90"
                   >
-                    <p>
-                      {place.label}
-                      {place.locationName ? ` (${place.locationName})` : ""}:
-                    </p>
-                    <p className="text-pretty break-words leading-relaxed">
-                      {place.address}
-                    </p>
-                    {place.mapsUrl ? (
-                      <a
-                        href={place.mapsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-teal underline-offset-4 hover:text-bright-teal hover:underline"
-                      >
-                        Open in Google Maps
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    ) : null}
+                    <ClinicLocation place={place} tone="light" compact />
                   </div>
                 ))}
               <p className="pt-2">

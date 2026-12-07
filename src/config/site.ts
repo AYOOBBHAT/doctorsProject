@@ -5,12 +5,31 @@ export type ClinicPlace = {
   /** Optional listing / building name shown above the street address. */
   locationName?: string;
   address: string;
-  /** Optional verified consultation hours for this place. */
-  hours?: string;
+  /** Consultation days, e.g. "Monday–Saturday" or "Sunday". */
+  days: string;
+  /** Opening time display, e.g. "9:00 AM". */
+  opens: string;
+  /** Closing time display, e.g. "5:00 PM". */
+  closes: string;
+  /** When true, Sunday is closed at this venue. */
+  sundayClosed?: boolean;
+  /** Optional schedule badge, e.g. "Sunday Consultation". */
+  scheduleBadge?: string;
   mapsUrl: string;
-  /** Optional embed for the primary place map panel. */
+  /** Optional embed for a verified place only — never invent. */
   mapsEmbedUrl?: string;
 };
+
+/** Human-readable consultation schedule for UI. */
+export function formatClinicSchedule(
+  place: Pick<
+    ClinicPlace,
+    "days" | "opens" | "closes" | "sundayClosed"
+  >,
+): string {
+  const window = `${place.days} · ${place.opens}–${place.closes}`;
+  return place.sundayClosed ? `${window} · Sunday closed` : window;
+}
 
 /**
  * Canonical public production origin for SEO (canonical, OG, JSON-LD, sitemap).
@@ -50,6 +69,7 @@ export const siteConfig = {
    * Verified public contact details only.
    * Social URLs come from published Sanity Site Settings when present.
    * Location fields are taken from verified place pins / street addresses.
+   * Venues are consultation locations — not owned hospitals or branches.
    */
   contact: {
     phoneDisplay: "+91 96503 17811",
@@ -60,7 +80,7 @@ export const siteConfig = {
     whatsappEnabled: true,
     /**
      * Consultation places for Dr. Imran Abdullah Khan.
-     * Second place uses the street address only — no third-party clinic branding.
+     * Independent venues are labelled for patients — ownership is not claimed.
      */
     locations: [
       {
@@ -68,8 +88,11 @@ export const siteConfig = {
         label: "Noora Hospital",
         locationName: "Dr. Imran Abdullah Khan",
         address:
-          "Noora Hospital, HMT, Umerabad, Zainakote, Srinagar, Jammu and Kashmir 190012",
-        hours: "10:00 AM to 5:00 PM",
+          "HMT, Umerabad, Zainakote, Srinagar, Jammu and Kashmir 190012, India",
+        days: "Monday–Saturday",
+        opens: "9:00 AM",
+        closes: "5:00 PM",
+        sundayClosed: true,
         mapsUrl:
           "https://www.google.com/maps/place/Dr.+Imran+Abdullah+Khan/@34.1121909,74.7255274,17z/data=!3m1!4b1!4m6!3m5!1s0x38e18fef0549fd4f:0x57a8e9de4ef06904!8m2!3d34.1121909!4d74.7255274!16s%2Fg%2F11kpkbvg96?hl=en-GB",
         mapsEmbedUrl:
@@ -79,9 +102,26 @@ export const siteConfig = {
         id: "shalteng-consultation",
         label: "Consultation location",
         address:
-          "GR Complex, Iqbal Colony, Shalteng Chowk, near HP Gas Agency, opposite Madina Carpet, Srinagar, Jammu and Kashmir 190012",
-        hours: "5:30 PM to 7:30 PM",
+          "GR Complex, Iqbal Colony, Shalteng Chowk, near HP Gas Agency, opposite Madina Carpet, Srinagar, Jammu and Kashmir 190012, India",
+        days: "Monday–Saturday",
+        opens: "5:30 PM",
+        closes: "7:30 PM",
+        sundayClosed: true,
         mapsUrl: "https://www.google.com/maps?q=34.10902,74.744775",
+      },
+      {
+        id: "bilals-health-hub-handwara",
+        label: "Sunday Consultation",
+        locationName:
+          "Bilal's Health Hub Polyclinic Diagnostic & Imaging Centre",
+        address:
+          "Shop No. 4, Banday Mohalla, near Sun Rise Public School (Old Gate GMC Handwara), Handwara, Kupwara 193221, Jammu and Kashmir, India",
+        days: "Sunday",
+        opens: "9:00 AM",
+        closes: "5:00 PM",
+        scheduleBadge: "Sunday Consultation",
+        // User-supplied short link — resolves via Google share, not a maps/embed pin.
+        mapsUrl: "https://share.google/SrNyzB2DoM8GCMwwr",
       },
     ] satisfies ClinicPlace[],
   },

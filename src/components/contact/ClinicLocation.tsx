@@ -1,16 +1,26 @@
-import type { ClinicPlace } from "@/config/site";
+import {
+  formatClinicSchedule,
+  type ClinicPlace,
+} from "@/config/site";
 import { contactSectionContent } from "@/config/contact";
 
 export type ClinicPlaceViewProps = {
-  place: Pick<ClinicPlace, "address" | "mapsUrl"> & {
+  place: Pick<
+    ClinicPlace,
+    "address" | "mapsUrl" | "days" | "opens" | "closes"
+  > & {
     locationName?: string;
     label?: string;
-    hours?: string;
+    sundayClosed?: boolean;
+    scheduleBadge?: string;
+    mapsEmbedUrl?: string;
   };
   /** Visual tone for text/links on dark or light panels. */
   tone?: "dark" | "light" | "footer";
   /** Show section label above the address. */
   showLabel?: boolean;
+  /** Compact footer/legal density. */
+  compact?: boolean;
   className?: string;
 };
 
@@ -18,6 +28,8 @@ const toneClasses = {
   dark: {
     // Place names stay sentence/title case — do not force ALL CAPS.
     label: "text-caption normal-case tracking-wide text-bright-teal",
+    badge:
+      "inline-flex w-fit rounded-[var(--radius-sm)] border border-bright-teal/35 px-2 py-0.5 text-[0.7rem] tracking-[0.08em] text-bright-teal uppercase",
     name: "font-heading text-small text-ivory",
     address: "text-pretty break-words text-small leading-snug text-ivory/75",
     hours: "text-small text-ivory/75",
@@ -25,6 +37,8 @@ const toneClasses = {
   },
   light: {
     label: "text-caption normal-case tracking-wide text-teal",
+    badge:
+      "inline-flex w-fit rounded-[var(--radius-sm)] border border-teal/25 bg-teal/5 px-2 py-0.5 text-[0.7rem] tracking-[0.08em] text-teal uppercase",
     name: "font-heading text-body text-foreground",
     address:
       "text-pretty break-words text-body leading-relaxed text-foreground/90",
@@ -33,6 +47,8 @@ const toneClasses = {
   },
   footer: {
     label: "text-caption normal-case tracking-wide text-ivory/45",
+    badge:
+      "inline-flex w-fit rounded-[var(--radius-sm)] border border-white/15 px-2 py-0.5 text-[0.65rem] tracking-[0.08em] text-bright-teal/90 uppercase",
     name: "font-heading text-small text-ivory/90",
     address:
       "text-pretty break-words text-small leading-snug text-ivory/65",
@@ -42,12 +58,14 @@ const toneClasses = {
 } as const;
 
 /**
- * Verified clinic place — label, optional name, street address, Maps link.
+ * Verified consultation place — label, optional venue name, address, schedule, Maps link.
+ * Does not claim ownership of independent hospitals or polyclinics.
  */
 export function ClinicLocation({
   place,
   tone = "dark",
   showLabel = true,
+  compact = false,
   className,
 }: ClinicPlaceViewProps) {
   if (!place?.address) return null;
@@ -55,17 +73,20 @@ export function ClinicLocation({
   const styles = toneClasses[tone];
   const label = place.label || contactSectionContent.addressLabel;
   const { mapsLinkLabel } = contactSectionContent;
+  const schedule = formatClinicSchedule(place);
+  const stack = compact ? "stack-xs" : "stack-sm";
 
   return (
-    <div className={className ? `stack-sm ${className}` : "stack-sm"}>
+    <div className={className ? `${stack} ${className}` : stack}>
       {showLabel ? <p className={styles.label}>{label}</p> : null}
+      {place.scheduleBadge ? (
+        <p className={styles.badge}>{place.scheduleBadge}</p>
+      ) : null}
       {place.locationName ? (
         <p className={styles.name}>{place.locationName}</p>
       ) : null}
       <p className={styles.address}>{place.address}</p>
-      {place.hours ? (
-        <p className={styles.hours}>Timing: {place.hours}</p>
-      ) : null}
+      <p className={styles.hours}>Timing: {schedule}</p>
       {place.mapsUrl ? (
         <a
           href={place.mapsUrl}

@@ -19,11 +19,12 @@ export const contactSectionContent = {
   eyebrow: "Get in Touch",
   heading: "Book a Consultation",
   supportingText:
-    "For appointment enquiries and general information, please contact the clinic using the verified number below.",
+    "For appointment enquiries and general information, please contact the clinic using the verified number below. Monday–Saturday consultations are in Srinagar; Sunday consultations are in Handwara.",
   phoneLabel: "Call the clinic",
   emailLabel: "Email the clinic",
-  addressLabel: "Clinic address",
+  addressLabel: "Consultation location",
   mapsLinkLabel: "Open in Google Maps",
+  locationsHeading: "Consultation locations",
   formNote:
     "An online enquiry form will be added in a future update. For now, please call the clinic for appointment enquiries.",
   studioHint:

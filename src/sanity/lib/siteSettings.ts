@@ -12,7 +12,11 @@ export type PublicClinicPlace = {
   label: string;
   locationName?: string;
   address: string;
-  hours?: string;
+  days: string;
+  opens: string;
+  closes: string;
+  sundayClosed?: boolean;
+  scheduleBadge?: string;
   mapsUrl: string;
   mapsEmbedUrl?: string;
 };
@@ -97,7 +101,11 @@ function toPublicPlace(place: ClinicPlace): PublicClinicPlace {
     label: place.label,
     locationName: place.locationName,
     address: place.address,
-    hours: place.hours,
+    days: place.days,
+    opens: place.opens,
+    closes: place.closes,
+    sundayClosed: place.sundayClosed,
+    scheduleBadge: place.scheduleBadge,
     mapsUrl: place.mapsUrl,
     mapsEmbedUrl: place.mapsEmbedUrl,
   };
@@ -106,7 +114,8 @@ function toPublicPlace(place: ClinicPlace): PublicClinicPlace {
 /**
  * Merge published Site Settings with verified project contact defaults.
  * Never invents email, WhatsApp or social profiles.
- * Location falls back to verified place values in siteConfig.
+ * Sanity may override the primary venue address/maps URL only — additional
+ * consultation places from siteConfig are always preserved.
  */
 export function resolvePublicContact(
   settings: SiteSettings | null,
@@ -126,7 +135,8 @@ export function resolvePublicContact(
   const email = emailFromSanity || emailFallback;
 
   const configured = siteConfig.contact.locations.map(toPublicPlace);
-  const [primary, ...rest] = configured;
+  const primaryDefault = configured[0] ?? toPublicPlace(primaryClinicPlace);
+  const additionalPlaces = configured.slice(1);
 
   const addressRaw = settings?.address?.trim();
   const mapsUrlRaw = settings?.mapsUrl?.trim();
@@ -134,15 +144,12 @@ export function resolvePublicContact(
     mapsUrlRaw && isHttpUrl(mapsUrlRaw) ? mapsUrlRaw : undefined;
 
   const primaryPlace: PublicClinicPlace = {
-    ...(primary ?? toPublicPlace(primaryClinicPlace)),
-    address: addressRaw || primary?.address || primaryClinicPlace.address,
-    mapsUrl:
-      mapsUrlFromSanity ||
-      primary?.mapsUrl ||
-      primaryClinicPlace.mapsUrl,
+    ...primaryDefault,
+    address: addressRaw || primaryDefault.address,
+    mapsUrl: mapsUrlFromSanity || primaryDefault.mapsUrl,
   };
 
-  const locations = [primaryPlace, ...rest];
+  const locations = [primaryPlace, ...additionalPlaces];
 
   return {
     phoneDisplay,

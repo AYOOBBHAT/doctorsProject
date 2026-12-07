@@ -130,18 +130,23 @@ export function ContactSection({
         </div>
 
         {showAddress ? (
-          <div
-            className="grid gap-4 md:grid-cols-2"
-            aria-label="Consultation locations"
-          >
-            {locations.map((place) => (
-              <div
-                key={place.id}
-                className="rounded-[var(--radius-xl)] border border-border bg-background-elevated px-5 py-5 shadow-[var(--shadow-soft)] md:px-6"
-              >
-                <ClinicLocation place={place} tone="light" />
-              </div>
-            ))}
+          <div className="stack-sm">
+            <p className="text-caption text-teal">
+              {contactSectionContent.locationsHeading}
+            </p>
+            <div
+              className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+              aria-label={contactSectionContent.locationsHeading}
+            >
+              {locations.map((place) => (
+                <div
+                  key={place.id}
+                  className="rounded-[var(--radius-xl)] border border-border bg-background-elevated px-5 py-5 shadow-[var(--shadow-soft)] md:px-6"
+                >
+                  <ClinicLocation place={place} tone="light" />
+                </div>
+              ))}
+            </div>
           </div>
         ) : null}
       </Container>

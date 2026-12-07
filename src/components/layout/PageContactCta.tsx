@@ -41,11 +41,10 @@ export function PageContactCta({
   tone = "ivory",
 }: PageContactCtaProps) {
   const phoneHref = `tel:${contact.phoneTel}`;
-  const { panelImage } = contactSectionContent;
+  const { panelImage, locationsHeading } = contactSectionContent;
   const locations = contact.locations.filter((place) => place.address);
-  const primaryPlace = locations[0];
   const mapPlace =
-    locations.find((place) => place.mapsEmbedUrl) ?? primaryPlace;
+    locations.find((place) => place.mapsEmbedUrl) ?? locations[0];
   const showMap = Boolean(mapPlace?.mapsEmbedUrl);
 
   return (
@@ -99,8 +98,26 @@ export function PageContactCta({
                 </div>
               ) : null}
 
-              {primaryPlace ? (
-                <ClinicLocation place={primaryPlace} tone="dark" />
+              {locations.length > 0 ? (
+                <div className="stack-sm">
+                  <p className="text-caption text-bright-teal">
+                    {locationsHeading}
+                  </p>
+                  <ul className="stack-sm">
+                    {locations.map((place) => (
+                      <li
+                        key={place.id}
+                        className="rounded-[var(--radius-md)] border border-white/10 bg-white/5 px-3.5 py-3"
+                      >
+                        <ClinicLocation
+                          place={place}
+                          tone="dark"
+                          compact
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ) : null}
 
               <div className="flex flex-wrap gap-3 pt-2">
