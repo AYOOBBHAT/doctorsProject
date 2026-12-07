@@ -35,7 +35,11 @@ const homeBrandedTitle = metadataBrandedTitle(homeDocumentTitle);
  * without a trailing slash (aligned with sitemap + Open Graph URL).
  */
 export const metadata: Metadata = {
-  title: homeDocumentTitle,
+  // Absolute title so the brand appears once even if the root template
+  // does not rewrite the homepage document title in production.
+  title: {
+    absolute: homeBrandedTitle,
+  },
   description: siteConfig.description,
   alternates: {
     canonical: siteConfig.url,
