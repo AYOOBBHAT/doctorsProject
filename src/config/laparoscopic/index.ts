@@ -49,7 +49,7 @@ export function resolveLaparoscopicRelatedLinks(
     ) {
       links.push({
         title: "Laparoscopic Hiatus Hernia Surgery",
-        href: "/specialities/laparoscopic-hiatus-hernia-surgery",
+        href: "/specialities/gastrointestinal-surgery",
       });
       continue;
     }

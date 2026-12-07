@@ -117,7 +117,7 @@ export const herniaPageContent = {
     items: [
       {
         title: "Laparoscopic Hiatus Hernia Surgery",
-        href: "/specialities/laparoscopic-hiatus-hernia-surgery",
+        href: "/specialities/gastrointestinal-surgery",
         body: "Nissen and Toupet fundoplication details for hiatus hernia repair.",
       },
       {

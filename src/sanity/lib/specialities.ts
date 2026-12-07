@@ -30,25 +30,17 @@ function normalise(value: string): string {
   return value.trim().toLowerCase();
 }
 
-function matchesApproved(
+/**
+ * Homepage / listing cards associate Sanity docs by exact slug only.
+ * Token/title matching previously let `laparoscopic-hiatus-hernia-surgery`
+ * claim the Laparoscopic Hernia Surgery card via "hernia surgery" in the title.
+ */
+function matchesApprovedSlug(
   document: Speciality,
-  matchTokens: readonly string[],
   approvedSlug: string,
 ): boolean {
   const slug = document.slug?.current ? normalise(document.slug.current) : "";
-  const title = document.title ? normalise(document.title) : "";
-
-  // Exact slug only — avoids "laparoscopic-surgery" claiming
-  // "laparoscopic-hiatus-hernia-surgery" via substring/token overlap.
-  if (slug === approvedSlug) {
-    return true;
-  }
-
-  return matchTokens.some((token) => {
-    const needle = normalise(token);
-    if (!needle) return false;
-    return slug.includes(needle) || title.includes(needle);
-  });
+  return slug === normalise(approvedSlug);
 }
 
 export async function getPublishedSpecialities(): Promise<Speciality[]> {
@@ -74,7 +66,7 @@ export async function getHomepageSpecialities(): Promise<
   const cards = approvedSpecialities.map((approved) => {
     const match = documents.find((document) => {
       if (!document._id || usedIds.has(document._id)) return false;
-      return matchesApproved(document, approved.match, approved.slug);
+      return matchesApprovedSlug(document, approved.slug);
     });
 
     if (match?._id) {

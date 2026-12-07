@@ -14,6 +14,10 @@ import { SpecialityOverview } from "@/components/speciality/SpecialityOverview";
 import { SpecialityProcedures } from "@/components/speciality/SpecialityProcedures";
 import { siteConfig } from "@/config/site";
 import {
+  metadataBrandedTitle,
+  metadataDocumentTitle,
+} from "@/lib/seo/metadataTitle";
+import {
   getAllApprovedSpecialitySlugs,
   getSpecialityPageData,
   isApprovedSpecialitySlug,
@@ -51,7 +55,9 @@ export async function generateMetadata({
     };
   }
 
-  const title = data.seo?.metaTitle?.trim() || data.title;
+  const rawTitle = data.seo?.metaTitle?.trim() || data.title;
+  const title = metadataDocumentTitle(rawTitle);
+  const brandedTitle = metadataBrandedTitle(rawTitle);
   const description =
     data.seo?.metaDescription?.trim() ||
     data.summary ||
@@ -67,7 +73,7 @@ export async function generateMetadata({
       canonical: canonicalPath,
     },
     openGraph: {
-      title,
+      title: brandedTitle,
       description,
       url: canonicalUrl,
       siteName: siteConfig.name,
@@ -88,7 +94,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: ogImage ? "summary_large_image" : "summary",
-      title,
+      title: brandedTitle,
       description,
       ...(ogImage ? { images: [ogImage] } : {}),
     },
