@@ -10,7 +10,10 @@ import { VideosListing } from "@/components/videos/VideosListing";
 import { siteConfig } from "@/config/site";
 import { videosPageContent } from "@/config/videosPage";
 import { getPublicContactDetails } from "@/sanity/lib/siteSettings";
-import { getVideosList } from "@/sanity/lib/videos";
+import {
+  getPublishedVideoSlugs,
+  getVideosList,
+} from "@/sanity/lib/videos";
 
 type VideosPageProps = {
   searchParams: Promise<{
@@ -23,26 +26,38 @@ function firstParam(value: string | string[] | undefined): string | null {
   return value ?? null;
 }
 
-export const metadata: Metadata = {
-  title: "Educational Videos",
-  description: videosPageContent.hero.supportingText,
-  alternates: {
-    canonical: videosPageContent.listingHref,
-  },
-  openGraph: {
-    title: `Educational Videos | ${siteConfig.name}`,
+/**
+ * Empty listing has little standalone index value — noindex while unpublished.
+ * When videos exist, restore indexability (sitemap listing returns too).
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const publishedSlugs = await getPublishedVideoSlugs();
+  const hasPublishedVideos = publishedSlugs.length > 0;
+
+  return {
+    title: "Educational Videos",
     description: videosPageContent.hero.supportingText,
-    url: `${siteConfig.url}${videosPageContent.listingHref}`,
-    siteName: siteConfig.name,
-    type: "website",
-    locale: "en_IN",
-  },
-  twitter: {
-    card: "summary",
-    title: `Educational Videos | ${siteConfig.name}`,
-    description: videosPageContent.hero.supportingText,
-  },
-};
+    alternates: {
+      canonical: videosPageContent.listingHref,
+    },
+    robots: hasPublishedVideos
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
+    openGraph: {
+      title: `Educational Videos | ${siteConfig.name}`,
+      description: videosPageContent.hero.supportingText,
+      url: `${siteConfig.url}${videosPageContent.listingHref}`,
+      siteName: siteConfig.name,
+      type: "website",
+      locale: "en_IN",
+    },
+    twitter: {
+      card: "summary",
+      title: `Educational Videos | ${siteConfig.name}`,
+      description: videosPageContent.hero.supportingText,
+    },
+  };
+}
 
 /**
  * Educational video library listing — Step 6.4.

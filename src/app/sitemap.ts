@@ -18,9 +18,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.url;
   const now = new Date();
 
+  let videoSlugs: string[] = [];
+  try {
+    videoSlugs = await getPublishedVideoSlugs();
+  } catch {
+    // Build/runtime without Sanity access still ships static URLs.
+  }
+
+  const hasPublishedVideos = videoSlugs.length > 0;
+
   const staticEntries: MetadataRoute.Sitemap = [
     {
-      url: `${base}/`,
+      // Match homepage canonical / Open Graph URL (no trailing slash).
+      url: base,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
@@ -55,12 +65,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.85,
     },
-    {
-      url: `${base}/videos`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
+    // Omit empty `/videos` listing while no published videos exist.
+    ...(hasPublishedVideos
+      ? [
+          {
+            url: `${base}/videos`,
+            lastModified: now,
+            changeFrequency: "weekly" as const,
+            priority: 0.8,
+          },
+        ]
+      : []),
     {
       url: `${base}/contact`,
       lastModified: now,
@@ -118,13 +133,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     })),
   ];
-
-  let videoSlugs: string[] = [];
-  try {
-    videoSlugs = await getPublishedVideoSlugs();
-  } catch {
-    // Build/runtime without Sanity access still ships static URLs.
-  }
 
   const videoEntries: MetadataRoute.Sitemap = videoSlugs.map((slug) => ({
     url: `${base}/videos/${slug}`,

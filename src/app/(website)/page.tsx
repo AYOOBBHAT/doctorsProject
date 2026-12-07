@@ -11,8 +11,10 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { homeHeroContent } from "@/config/homeHero";
 import { siteConfig } from "@/config/site";
 import { buildFoundationSchemaGraph } from "@/lib/schema/foundation";
+import { metadataBrandedTitle } from "@/lib/seo/metadataTitle";
 import { getDoctorProfile } from "@/sanity/lib/doctor";
 import { getPublicContactDetails } from "@/sanity/lib/siteSettings";
 import { getHomepageSpecialities } from "@/sanity/lib/specialities";
@@ -25,16 +27,21 @@ const homeOgImage = {
   alt: siteConfig.name,
 } as const;
 
+const homeDocumentTitle = homeHeroContent.seoTitle;
+const homeBrandedTitle = metadataBrandedTitle(homeDocumentTitle);
+
 /**
- * Title/description inherit from the root layout defaults.
- * This export only adds self-referencing canonical + social metadata.
+ * Homepage metadata — descriptive title via layout template, apex canonical
+ * without a trailing slash (aligned with sitemap + Open Graph URL).
  */
 export const metadata: Metadata = {
+  title: homeDocumentTitle,
+  description: siteConfig.description,
   alternates: {
-    canonical: "/",
+    canonical: siteConfig.url,
   },
   openGraph: {
-    title: siteConfig.name,
+    title: homeBrandedTitle,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -44,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: siteConfig.name,
+    title: homeBrandedTitle,
     description: siteConfig.description,
     images: [homeOgImage.url],
   },

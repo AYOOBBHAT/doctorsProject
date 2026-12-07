@@ -10,25 +10,35 @@ import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { contactSectionContent } from "@/config/contact";
 import type { PublicContactDetails } from "@/sanity/lib/siteSettings";
+import type { HeadingLevel } from "@/types/ui";
 
 export type ContactSectionProps = {
   contact: PublicContactDetails;
+  /** Heading level for the primary section title. Use 1 on the dedicated contact page. */
+  headingLevel?: HeadingLevel;
+  /** Optional override for the primary heading text. */
+  heading?: string;
 };
 
 /**
  * Option 5 split contact CTA — contact details + map, with each clinic place
  * in its own box below (keeps multi-location clear and compact).
  */
-export function ContactSection({ contact }: ContactSectionProps) {
+export function ContactSection({
+  contact,
+  headingLevel = 2,
+  heading: headingOverride,
+}: ContactSectionProps) {
   const {
     id,
     eyebrow,
-    heading,
+    heading: defaultHeading,
     supportingText,
     phoneLabel,
     emailLabel,
     studioHint,
   } = contactSectionContent;
+  const heading = headingOverride ?? defaultHeading;
 
   const phoneHref = `tel:${contact.phoneTel}`;
   const showEmail = Boolean(contact.email);
@@ -54,9 +64,9 @@ export function ContactSection({ contact }: ContactSectionProps) {
 
             <Heading
               id="contact-heading"
-              level={2}
+              level={headingLevel}
               variant="title"
-              className="max-w-[14ch] text-ivory"
+              className="max-w-[18ch] text-ivory"
             >
               <RevealText as="span" text={heading} />
             </Heading>

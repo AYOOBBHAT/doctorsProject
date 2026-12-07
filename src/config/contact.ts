@@ -4,6 +4,8 @@
 export const contactPageContent = {
   href: "/contact",
   title: "Contact",
+  /** Dedicated `/contact` page H1 — distinct from the homepage contact CTA heading. */
+  pageHeading: "Contact Dr. Imran Abdullah Khan",
   description:
     "Contact The Surgeon House for appointment enquiries using verified clinic phone, email, and location details.",
 } as const;

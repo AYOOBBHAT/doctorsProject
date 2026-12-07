@@ -64,7 +64,11 @@ export default async function ContactPage() {
       <main id="main-content" tabIndex={-1} className="outline-none">
         <JsonLd data={breadcrumbJsonLd} />
         <JsonLd data={contactPageSchema} />
-        <ContactSection contact={contact} />
+        <ContactSection
+          contact={contact}
+          headingLevel={1}
+          heading={contactPageContent.pageHeading}
+        />
       </main>
       <SiteFooter contact={contact} />
     </SiteShell>
