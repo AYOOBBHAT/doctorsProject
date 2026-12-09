@@ -45,11 +45,12 @@ export function resolveLaparoscopicRelatedLinks(
   for (const slug of slugs) {
     if (
       slug === "laparoscopic-hiatus-hernia-surgery" ||
-      slug === "hiatus-hernia"
+      slug === "hiatus-hernia" ||
+      slug === "hiatus-hiatal-hernia"
     ) {
       links.push({
-        title: "Laparoscopic Hiatus Hernia Surgery",
-        href: "/specialities/gastrointestinal-surgery",
+        title: "Hiatus / Hiatal Hernia",
+        href: "/hernia-surgery/hiatus-hiatal-hernia",
       });
       continue;
     }

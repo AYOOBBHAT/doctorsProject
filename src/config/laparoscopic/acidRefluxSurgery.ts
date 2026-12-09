@@ -26,7 +26,7 @@ export const acidRefluxSurgeryContent = {
     paragraphs: [
       "Acid reflux happens when stomach contents flow back into the oesophagus. Occasional heartburn is common. Gastro-oesophageal reflux disease (GERD) describes reflux that is frequent, troublesome, or linked with oesophageal injury.",
       "A hiatus hernia — when part of the stomach slides up through the diaphragm — often coexists with reflux. Repairing the hernia and reinforcing the valve mechanism are frequently part of the same anti-reflux operation.",
-      "Detailed information on laparoscopic hiatus hernia repair, including Nissen and Toupet fundoplication, is available on the dedicated Laparoscopic Hiatus Hernia Surgery page. This guide focuses on when reflux leads to a surgical conversation and how the conditions connect.",
+      "A related Hiatus / Hiatal Hernia guide explains the hernia condition and when repair may be discussed. This page focuses on GERD and when anti-reflux surgery — including fundoplication — may enter the conversation.",
     ],
   },
   types: {
@@ -99,7 +99,7 @@ export const acidRefluxSurgeryContent = {
     paragraphs: [
       "Most reflux is managed first with diet changes, weight advice where relevant, and acid-suppressing medicines guided by a physician.",
       "A surgical opinion may be useful if symptoms persist despite optimised medical therapy, if you cannot tolerate long-term medication, if a sizeable hiatus hernia is present, or if complications such as significant oesophagitis are documented.",
-      "Dr. Imran Abdullah Khan discusses whether laparoscopic anti-reflux surgery — typically fundoplication with hernia repair when needed — is appropriate. For procedure detail on Nissen and Toupet wraps, see Laparoscopic Hiatus Hernia Surgery.",
+      "Dr. Imran Abdullah Khan discusses whether laparoscopic anti-reflux surgery — typically fundoplication with hernia repair when needed — is appropriate. Wrap choice, including Nissen or Toupet approaches when relevant, is confirmed in clinic after assessment.",
     ],
   },
   diagnosis: {
@@ -137,7 +137,7 @@ export const acidRefluxSurgeryContent = {
       },
       {
         title: "Laparoscopic fundoplication",
-        body: "When surgery is appropriate, the upper stomach is wrapped around the lower oesophagus to reinforce the valve. A concurrent hiatus hernia is repaired when present. Techniques such as Nissen and Toupet fundoplication are described on the Laparoscopic Hiatus Hernia Surgery page.",
+        body: "When surgery is appropriate, the upper stomach is wrapped around the lower oesophagus to reinforce the valve. A concurrent hiatus hernia is repaired when present. Techniques such as Nissen and Toupet fundoplication may be discussed; the exact wrap is chosen after assessment.",
       },
       {
         title: "Ongoing medical follow-up",
@@ -151,7 +151,7 @@ export const acidRefluxSurgeryContent = {
     heading: "How anti-reflux surgery fits together",
     paragraphs: [
       "Laparoscopic anti-reflux surgery is performed under general anaesthesia through small abdominal incisions. The surgeon reduces any hiatus hernia, narrows the diaphragmatic opening as needed, and constructs a fundoplication wrap.",
-      "The aim is to reduce pathological reflux while preserving the ability to swallow comfortably. Exact wrap type is chosen after assessment — details of Nissen and Toupet approaches live on the dedicated hiatus hernia speciality page.",
+      "The aim is to reduce pathological reflux while preserving the ability to swallow comfortably. Exact wrap type — including Nissen or Toupet approaches when appropriate — is chosen after assessment and confirmed in clinic.",
       "After surgery, a staged diet and activity plan support healing. Individual recovery varies; written guidance is provided.",
     ],
   },
@@ -177,7 +177,7 @@ export const acidRefluxSurgeryContent = {
       {
         question: "How is this page different from hiatus hernia surgery?",
         answer:
-          "This page explains GERD and when anti-reflux surgery enters the conversation. Laparoscopic Hiatus Hernia Surgery covers the hernia repair and fundoplication techniques (including Nissen and Toupet) in more detail.",
+          "This page explains GERD and when anti-reflux surgery enters the conversation. The Hiatus / Hiatal Hernia guide explains the hernia condition and when repair may be discussed. Fundoplication wrap choice is confirmed in clinic.",
       },
       {
         question: "Will I still need medicines after fundoplication?",
@@ -200,9 +200,9 @@ export const acidRefluxSurgeryContent = {
     eyebrow: "Related guides",
     heading: "You may also wish to read",
     supportingText:
-      "Continue with hiatus hernia procedure detail or related upper GI topics.",
+      "Continue with the hiatus hernia guide or related upper GI topics.",
     slugs: [
-      "laparoscopic-hiatus-hernia-surgery",
+      "hiatus-hiatal-hernia",
       "achalasia-cardia",
       "gi-cancer-surgery",
     ],

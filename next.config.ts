@@ -63,7 +63,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/specialities/laparoscopic-hiatus-hernia-surgery",
-        destination: "/specialities/gastrointestinal-surgery",
+        destination: "/hernia-surgery/hiatus-hiatal-hernia",
         permanent: true,
       },
     ];

@@ -10,7 +10,7 @@ export const specialityDetailContent = {
     eyebrow: "Overview",
     heading: "About this speciality",
     empty:
-      "A full description will appear here once it is published in Sanity Studio.",
+      "A fuller description of this speciality is not available on this page yet. Please contact the clinic if you would like to discuss care options.",
   },
   procedures: {
     eyebrow: "Care Areas",
@@ -20,7 +20,7 @@ export const specialityDetailContent = {
     eyebrow: "Your Surgeon",
     heading: "Associated specialist",
     empty:
-      "Doctor association will appear here once this speciality is linked in Sanity Studio.",
+      "Surgeon details for this speciality are shown on the About page and in clinic consultations.",
     profileLabel: "View full profile",
   },
   faqs: {
@@ -36,5 +36,5 @@ export const specialityDetailContent = {
     ctaLabel: "Contact the Clinic",
   },
   unpublishedNote:
-    "This speciality page is ready. Publish matching content in Sanity Studio to complete the overview, imagery and related details.",
+    "Detailed overview content for this speciality is not published on this page yet. Related treatment guides and clinic contact options remain available elsewhere on the site.",
 } as const;

@@ -118,7 +118,7 @@ export type LaparoscopicTreatmentPageContent = {
     supportingText: string;
     /**
      * Other laparoscopic page slugs, or special keys such as
-     * `laparoscopic-hiatus-hernia-surgery` for the existing speciality page.
+     * `hiatus-hiatal-hernia` / `laparoscopic-hiatus-hernia-surgery` for the hiatus hernia guide.
      */
     slugs: readonly string[];
   };

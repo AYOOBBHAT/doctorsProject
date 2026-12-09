@@ -65,10 +65,13 @@ export async function generateMetadata({
   const canonicalPath = `/specialities/${data.slug}`;
   const canonicalUrl = `${siteConfig.url}${canonicalPath}`;
   const ogImage = data.image?.secureUrl;
+  /** Placeholder approved-fallback specialities stay crawlable but not indexed. */
+  const isPlaceholder = data.source === "approved-fallback";
 
   return {
     title,
     description,
+    ...(isPlaceholder ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: canonicalPath,
     },

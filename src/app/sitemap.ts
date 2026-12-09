@@ -12,6 +12,7 @@ import {
   hubRedirectSpecialitySlugs,
 } from "@/config/specialities";
 import { siteConfig } from "@/config/site";
+import { getSpecialityPageData } from "@/sanity/lib/specialityDetail";
 import { getPublishedVideoSlugs } from "@/sanity/lib/videos";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -94,20 +95,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.3,
     },
-    // Skip specialities consolidated onto treatment hubs (see next.config redirects).
-    ...approvedSpecialities
-      .filter(
-        (item) =>
-          !(hubRedirectSpecialitySlugs as readonly string[]).includes(
-            item.slug,
-          ),
-      )
-      .map((item) => ({
-        url: `${base}${item.href}`,
-        lastModified: now,
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
-      })),
     ...approvedServices.map((item) => ({
       url: `${base}${item.href}`,
       lastModified: now,
@@ -134,6 +121,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
+  // Skip hub-redirect specialities and unpublished approved-fallback placeholders.
+  const specialityCandidates = approvedSpecialities.filter(
+    (item) =>
+      !(hubRedirectSpecialitySlugs as readonly string[]).includes(item.slug),
+  );
+  const specialityEntries = (
+    await Promise.all(
+      specialityCandidates.map(async (item) => {
+        const data = await getSpecialityPageData(item.slug);
+        if (!data || data.source === "approved-fallback") {
+          return null;
+        }
+        return {
+          url: `${base}/specialities/${item.slug}`,
+          lastModified: now,
+          changeFrequency: "monthly" as const,
+          priority: 0.7,
+        };
+      }),
+    )
+  ).filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+
   const videoEntries: MetadataRoute.Sitemap = videoSlugs.map((slug) => ({
     url: `${base}/videos/${slug}`,
     lastModified: now,
@@ -141,5 +150,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...videoEntries];
+  return [...staticEntries, ...specialityEntries, ...videoEntries];
 }

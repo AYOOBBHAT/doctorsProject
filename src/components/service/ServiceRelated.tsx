@@ -16,7 +16,6 @@ export type ServiceRelatedProps = {
 const RELATED_SLUGS = [
   "minimally-invasive-proctology-surgeries",
   "laparoscopic-surgery",
-  "gastrointestinal-surgery",
 ] as const;
 
 export function ServiceRelated({

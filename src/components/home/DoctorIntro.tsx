@@ -54,8 +54,7 @@ export function DoctorIntro({ doctor }: DoctorIntroProps) {
   const professionalTitle =
     doctor?.professionalTitle?.trim() || siteConfig.descriptor;
   const shortBio =
-    doctor?.shortBio?.trim() || doctorIntroContent.draftShortBio;
-  const usingDraftBio = !doctor?.shortBio?.trim();
+    doctor?.shortBio?.trim() || doctorIntroContent.fallbackShortBio;
   const specialityLabels = resolveSpecialityLabels(doctor);
   const portrait = resolvePortrait(doctor);
 
@@ -95,9 +94,7 @@ export function DoctorIntro({ doctor }: DoctorIntroProps) {
               <div className="mt-5 flex items-start justify-between gap-4 border-t border-border pt-4">
                 <p className="text-caption text-teal">Surgeon</p>
                 <p className="max-w-[16ch] text-right text-small text-foreground-muted">
-                  {portrait.isFallback
-                    ? "Temporary placeholder — replace in Studio"
-                    : name}
+                  {name}
                 </p>
               </div>
             </div>
@@ -143,12 +140,6 @@ export function DoctorIntro({ doctor }: DoctorIntroProps) {
               <p className="max-w-xl text-lead text-foreground/90">
                 {shortBio}
               </p>
-              {usingDraftBio ? (
-                <p className="mt-3 text-small text-foreground-muted">
-                  Draft website copy — replace via Sanity (Doctor → Short
-                  biography).
-                </p>
-              ) : null}
             </FadeIn>
 
             <FadeIn direction="up" delay={0.28}>

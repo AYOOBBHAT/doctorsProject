@@ -18,8 +18,8 @@ export const philosophySectionContent = {
   whyChoose: {
     eyebrow: "Why Choose Us",
     heading: "A modern approach to surgical care",
-    draftNote:
-      "Draft website copy — communication principles for the site, not a clinical protocol.",
+    supportingText:
+      "We explain options in clear language, listen carefully to your concerns, and plan care around your individual assessment — so you can make informed decisions with the clinic.",
     principles: [
       {
         title: "Minimally Invasive Focus",

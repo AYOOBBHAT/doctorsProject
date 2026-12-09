@@ -167,9 +167,9 @@ export const herniaPageContent = {
         body: "Broader minimally invasive guides, including acid-reflux surgery context.",
       },
       {
-        title: "Upper gastrointestinal surgery",
-        href: "/specialities/gastrointestinal-surgery",
-        body: "Upper GI speciality context, including pathways related to hiatus hernia care.",
+        title: "Hiatus / hiatal hernia",
+        href: "/hernia-surgery/hiatus-hiatal-hernia",
+        body: "How hiatal hernias differ from abdominal wall hernias, and when repair may be discussed.",
       },
     ],
   },

@@ -80,7 +80,7 @@ export function PhilosophySection() {
             </Heading>
             <FadeIn direction="up" delay={0.08}>
               <p className="text-small text-foreground-muted">
-                {whyChoose.draftNote}
+                {whyChoose.supportingText}
               </p>
             </FadeIn>
           </div>

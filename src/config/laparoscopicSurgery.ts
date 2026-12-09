@@ -127,8 +127,8 @@ export const laparoscopicPageContent = {
         label: "Colorectal surgery",
       },
       {
-        href: "/specialities/gastrointestinal-surgery",
-        label: "Upper gastrointestinal surgery",
+        href: "/hernia-surgery/hiatus-hiatal-hernia",
+        label: "Hiatus / hiatal hernia",
       },
     ],
   },

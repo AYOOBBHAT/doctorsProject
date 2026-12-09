@@ -109,8 +109,9 @@ export const approvedSpecialities = [
     match: ["upper gi", "gastrointestinal", "gi "],
     order: 4,
     draftSummary:
-      "Upper gastrointestinal surgical care introduced clearly — with attention to comfort, understanding, and next steps.",
-    href: "/specialities/gastrointestinal-surgery",
+      "Start with the published acid-reflux and fundoplication guide — one Upper GI pathway explained clearly, without covering every Upper GI operation.",
+    // Prefer a published Upper GI–related guide while the speciality overview remains unpublished.
+    href: "/laparoscopic-surgery/acid-reflux-surgery",
     defaultProcedures: [] as SpecialityProcedureItem[],
     fallbackImage: {
       src: "/images/specialities/advanced-gastrointestinal-surgery-care.png",
