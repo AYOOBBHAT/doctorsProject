@@ -8,6 +8,12 @@ import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { aboutPageContent } from "@/config/about";
+import {
+  classifyAffiliations,
+  cleanCredentialList,
+  splitExperienceEntries,
+  splitExperienceRoles,
+} from "@/lib/about/credentials";
 import { cn } from "@/lib/cn";
 import type { Doctor } from "@/types/sanity";
 
@@ -22,11 +28,6 @@ type PresentationItem = {
   venue: string;
   location?: string;
 };
-
-function cleanList(values?: string[]): string[] {
-  if (!values?.length) return [];
-  return values.map((item) => item.trim()).filter(Boolean);
-}
 
 const YEAR_RANGE =
   /(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+)?(\d{4})(?:\s*[–—-]\s*(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+)?(\d{4}))?/i;
@@ -95,19 +96,70 @@ function CredentialIcon({
   );
 }
 
+function RoleTimeline({
+  heading,
+  icon,
+  roles,
+  delay = 0,
+}: {
+  heading: string;
+  icon: "experience";
+  roles: string[];
+  delay?: number;
+}) {
+  if (roles.length === 0) return null;
+
+  return (
+    <FadeIn direction="up" delay={delay}>
+      <article className="h-full rounded-[var(--radius-xl)] border border-border bg-white p-6 shadow-[var(--shadow-card)] md:p-8">
+        <div className="mb-6 flex items-center gap-3">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-teal/10 text-teal">
+            <CredentialIcon kind={icon} />
+          </span>
+          <h3 className="font-heading text-title text-foreground">{heading}</h3>
+        </div>
+        <ol className="relative stack-md border-l border-teal/25 pl-5">
+          {roles.map((role) => (
+            <li key={role} className="relative">
+              <span
+                aria-hidden
+                className="absolute top-1.5 -left-[1.56rem] h-2.5 w-2.5 rounded-full bg-teal ring-4 ring-white"
+              />
+              <p className="text-body text-foreground/90">{role}</p>
+            </li>
+          ))}
+        </ol>
+      </article>
+    </FadeIn>
+  );
+}
+
 export function AboutCredentials({ doctor }: AboutCredentialsProps) {
   const { credentials } = aboutPageContent;
 
-  const qualifications = cleanList(doctor?.qualifications);
-  const experience = cleanList(doctor?.experience);
-  const training = sortByYearDescending(cleanList(doctor?.training));
-  const memberships = cleanList(doctor?.memberships);
-  const affiliations = cleanList(doctor?.affiliations);
+  const qualifications = cleanCredentialList(doctor?.qualifications);
+  const experience = cleanCredentialList(doctor?.experience);
+  const training = sortByYearDescending(cleanCredentialList(doctor?.training));
+  const memberships = cleanCredentialList(doctor?.memberships);
+  const affiliations = cleanCredentialList(doctor?.affiliations);
   const presentations = credentials.presentations
     .items as readonly PresentationItem[];
 
-  const experienceHighlight = experience[0];
-  const experienceRoles = experience.slice(1);
+  const { highlight: experienceHighlight, roles: experienceRoles } =
+    splitExperienceEntries(experience);
+  const { current: currentRoles, former: formerRoles } =
+    splitExperienceRoles(experienceRoles);
+  const {
+    current: currentAffiliations,
+    former: formerAffiliations,
+    unspecified: unspecifiedAffiliations,
+  } = classifyAffiliations(affiliations, currentRoles, formerRoles);
+
+  const hasAffiliationBlock =
+    currentAffiliations.length > 0 ||
+    formerAffiliations.length > 0 ||
+    unspecifiedAffiliations.length > 0;
+
   const hasContent =
     qualifications.length > 0 ||
     experience.length > 0 ||
@@ -139,7 +191,7 @@ export function AboutCredentials({ doctor }: AboutCredentialsProps) {
               id="about-credentials-heading"
               level={2}
               variant="display"
-              className="max-w-[14ch] text-foreground"
+              className="max-w-[18ch] text-foreground"
             >
               <RevealText as="span" text={credentials.heading} />
             </Heading>
@@ -182,7 +234,7 @@ export function AboutCredentials({ doctor }: AboutCredentialsProps) {
                         <CredentialIcon kind="qualification" />
                       </span>
                       <h3 className="font-heading text-title text-foreground">
-                        Qualifications
+                        {credentials.qualificationsHeading}
                       </h3>
                     </div>
 
@@ -207,73 +259,58 @@ export function AboutCredentials({ doctor }: AboutCredentialsProps) {
               </FadeIn>
             )}
 
-            {(experienceRoles.length > 0 || training.length > 0) && (
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                {experienceRoles.length > 0 ? (
-                  <FadeIn direction="up" delay={0.06}>
-                    <article className="h-full rounded-[var(--radius-xl)] border border-border bg-white p-6 shadow-[var(--shadow-card)] md:p-8">
-                      <div className="mb-6 flex items-center gap-3">
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-teal/10 text-teal">
-                          <CredentialIcon kind="experience" />
-                        </span>
-                        <h3 className="font-heading text-title text-foreground">
-                          Professional Experience
-                        </h3>
-                      </div>
-                      <ol className="relative stack-md border-l border-teal/25 pl-5">
-                        {experienceRoles.map((role) => (
-                          <li key={role} className="relative">
-                            <span
-                              aria-hidden
-                              className="absolute top-1.5 -left-[1.56rem] h-2.5 w-2.5 rounded-full bg-teal ring-4 ring-white"
-                            />
-                            <p className="text-body text-foreground/90">{role}</p>
-                          </li>
-                        ))}
-                      </ol>
-                    </article>
-                  </FadeIn>
-                ) : null}
+            {training.length > 0 ? (
+              <FadeIn direction="up" delay={0.05}>
+                <article className="rounded-[var(--radius-xl)] border border-border bg-white p-6 shadow-[var(--shadow-card)] md:p-8">
+                  <div className="mb-6 flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-teal/10 text-teal">
+                      <CredentialIcon kind="training" />
+                    </span>
+                    <h3 className="font-heading text-title text-foreground">
+                      {credentials.trainingHeading}
+                    </h3>
+                  </div>
+                  <ol className="relative stack-md border-l border-teal/25 pl-5">
+                    {training.map((item) => {
+                      const { title, years } = splitYearSuffix(item);
+                      return (
+                        <li key={item} className="relative">
+                          <span
+                            aria-hidden
+                            className="absolute top-1.5 -left-[1.56rem] h-2.5 w-2.5 rounded-full bg-teal ring-4 ring-white"
+                          />
+                          <div className="stack-sm">
+                            {years ? (
+                              <p className="text-caption text-teal">{years}</p>
+                            ) : null}
+                            <p className="text-body text-foreground/90">{title}</p>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </article>
+              </FadeIn>
+            ) : null}
 
-                {training.length > 0 ? (
-                  <FadeIn direction="up" delay={0.1}>
-                    <article className="h-full rounded-[var(--radius-xl)] border border-border bg-white p-6 shadow-[var(--shadow-card)] md:p-8">
-                      <div className="mb-6 flex items-center gap-3">
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-teal/10 text-teal">
-                          <CredentialIcon kind="training" />
-                        </span>
-                        <h3 className="font-heading text-title text-foreground">
-                          Training
-                        </h3>
-                      </div>
-                      <ol className="relative stack-md border-l border-teal/25 pl-5">
-                        {training.map((item) => {
-                          const { title, years } = splitYearSuffix(item);
-                          return (
-                            <li key={item} className="relative">
-                              <span
-                                aria-hidden
-                                className="absolute top-1.5 -left-[1.56rem] h-2.5 w-2.5 rounded-full bg-teal ring-4 ring-white"
-                              />
-                              <div className="stack-sm">
-                                {years ? (
-                                  <p className="text-caption text-teal">{years}</p>
-                                ) : null}
-                                <p className="text-body text-foreground/90">
-                                  {title}
-                                </p>
-                              </div>
-                            </li>
-                          );
-                        })}
-                      </ol>
-                    </article>
-                  </FadeIn>
-                ) : null}
+            {(currentRoles.length > 0 || formerRoles.length > 0) && (
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                <RoleTimeline
+                  heading={credentials.currentRoleHeading}
+                  icon="experience"
+                  roles={currentRoles}
+                  delay={0.06}
+                />
+                <RoleTimeline
+                  heading={credentials.previousExperienceHeading}
+                  icon="experience"
+                  roles={formerRoles}
+                  delay={0.1}
+                />
               </div>
             )}
 
-            {(memberships.length > 0 || affiliations.length > 0) && (
+            {(memberships.length > 0 || hasAffiliationBlock) && (
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 {memberships.length > 0 ? (
                   <FadeIn direction="up" delay={0.08}>
@@ -283,7 +320,7 @@ export function AboutCredentials({ doctor }: AboutCredentialsProps) {
                           <CredentialIcon kind="membership" />
                         </span>
                         <h3 className="font-heading text-title text-foreground">
-                          Memberships
+                          {credentials.membershipsHeading}
                         </h3>
                       </div>
                       <ul className="flex flex-wrap gap-2">
@@ -300,7 +337,7 @@ export function AboutCredentials({ doctor }: AboutCredentialsProps) {
                   </FadeIn>
                 ) : null}
 
-                {affiliations.length > 0 ? (
+                {hasAffiliationBlock ? (
                   <FadeIn direction="up" delay={0.12}>
                     <article className="h-full rounded-[var(--radius-xl)] border border-border bg-[linear-gradient(160deg,var(--white),color-mix(in_srgb,var(--teal)_6%,var(--white)))] p-6 md:p-7">
                       <div className="mb-5 flex items-center gap-3">
@@ -308,23 +345,69 @@ export function AboutCredentials({ doctor }: AboutCredentialsProps) {
                           <CredentialIcon kind="affiliation" />
                         </span>
                         <h3 className="font-heading text-title text-foreground">
-                          Hospital Affiliations
+                          {credentials.affiliationsHeading}
                         </h3>
                       </div>
-                      <ul className="stack-sm">
-                        {affiliations.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-3 rounded-[var(--radius-md)] bg-white/80 px-3.5 py-3 text-body text-foreground/90"
-                          >
-                            <span
-                              aria-hidden
-                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <div className="stack-md">
+                        {currentAffiliations.length > 0 ? (
+                          <div className="stack-sm">
+                            <p className="text-caption text-teal">
+                              {credentials.currentAffiliationsHeading}
+                            </p>
+                            <ul className="stack-sm">
+                              {currentAffiliations.map((item) => (
+                                <li
+                                  key={item}
+                                  className="flex items-start gap-3 rounded-[var(--radius-md)] bg-white/80 px-3.5 py-3 text-body text-foreground/90"
+                                >
+                                  <span
+                                    aria-hidden
+                                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal"
+                                  />
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ) : null}
+                        {formerAffiliations.length > 0 ? (
+                          <div className="stack-sm">
+                            <p className="text-caption text-teal">
+                              {credentials.formerAffiliationsHeading}
+                            </p>
+                            <ul className="stack-sm">
+                              {formerAffiliations.map((item) => (
+                                <li
+                                  key={item}
+                                  className="flex items-start gap-3 rounded-[var(--radius-md)] bg-white/80 px-3.5 py-3 text-body text-foreground/90"
+                                >
+                                  <span
+                                    aria-hidden
+                                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground-muted/50"
+                                  />
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ) : null}
+                        {unspecifiedAffiliations.length > 0 ? (
+                          <ul className="stack-sm">
+                            {unspecifiedAffiliations.map((item) => (
+                              <li
+                                key={item}
+                                className="flex items-start gap-3 rounded-[var(--radius-md)] bg-white/80 px-3.5 py-3 text-body text-foreground/90"
+                              >
+                                <span
+                                  aria-hidden
+                                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal"
+                                />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </div>
                     </article>
                   </FadeIn>
                 ) : null}

@@ -1,11 +1,23 @@
 /**
  * Doctor profile page (`/about`) copy and section structure.
  * Biography and credentials come from Sanity — never invent them here.
+ *
+ * `hero.titleLine` is the site-approved professional title fallback when Sanity
+ * `professionalTitle` is empty. Keep these aligned in Studio when publishing.
  */
 export const aboutPageContent = {
   descriptorFallback: "Advanced Surgical and GI Care",
+  /**
+   * Fallback meta description when Sanity doctor SEO is empty.
+   * Verified practice framing only — no ranking claims.
+   */
+  metaDescriptionFallback:
+    "Dr. Imran Abdullah Khan is an advanced laparoscopic, bariatric, GI and abdominal wall reconstruction surgeon practising in Srinagar, Jammu and Kashmir. View verified qualifications, training and consultation locations at The Surgeon House.",
   hero: {
-    /** Shown under the doctor name on the About profile hero. */
+    /**
+     * Approved public title under the doctor name.
+     * Overridden by Sanity `professionalTitle` when that field is published.
+     */
     titleLine: "Advanced Laparoscopic, Bariatric, GI And AWR Surgeon",
     supportingTextFallback:
       "General and minimal access surgeon focused on clear communication, careful evaluation, and personalised surgical care planning.",
@@ -20,24 +32,32 @@ export const aboutPageContent = {
   },
   introduction: {
     eyebrow: "Professional Introduction",
-    heading: "About the Surgeon",
+    heading: "Who is Dr. Imran Abdullah Khan?",
     emptyBio:
       "A full professional biography will appear here once it is published in Sanity Studio.",
   },
   specialities: {
     eyebrow: "Areas of Focus",
-    heading: "Surgical Specialities",
+    heading: "Areas of Surgical Practice",
     supportingText:
-      "Dr. Imran Abdullah Khan's practice focuses on the following areas of surgical care.",
+      "Dr. Imran Abdullah Khan provides consultation and surgical care across the following areas of practice.",
     viewLabel: "View speciality",
   },
   credentials: {
     eyebrow: "Credentials",
-    heading: "Experience and Qualifications",
+    heading: "Qualifications, Training and Professional Background",
     supportingText:
-      "Verified professional details published for The Surgeon House.",
+      "Verified qualifications, surgical training, current and previous professional roles, and memberships published for The Surgeon House.",
     empty:
       "Verified qualifications and professional details will appear here once they are added in Sanity Studio.",
+    qualificationsHeading: "Qualifications",
+    trainingHeading: "Surgical Training",
+    currentRoleHeading: "Current Professional Role",
+    previousExperienceHeading: "Previous Professional Experience",
+    membershipsHeading: "Professional Memberships",
+    affiliationsHeading: "Hospital Affiliations",
+    currentAffiliationsHeading: "Current",
+    formerAffiliationsHeading: "Previous",
     groups: [
       { key: "qualifications", label: "Qualifications" },
       { key: "experience", label: "Professional Experience" },
@@ -129,9 +149,9 @@ export const aboutPageContent = {
   },
   contactCta: {
     eyebrow: "Get in Touch",
-    heading: "Start a Conversation About Your Care",
+    heading: "Where to Consult Dr. Imran Abdullah Khan",
     supportingText:
-      "For appointment enquiries and general information, contact the clinic using the verified number below.",
+      "Consultations are available at the verified locations listed below. For appointment enquiries and general information, contact the clinic using the verified number.",
     phoneLabel: "Call the clinic",
     ctaLabel: "Contact the Clinic",
     href: "/contact",

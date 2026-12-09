@@ -88,7 +88,11 @@ export function AboutProfileHero({ doctor }: AboutProfileHeroProps) {
     )
     .slice(0, 3);
   const focusLabels = resolveFocusLabels(doctor);
-  const { primaryCta, secondaryCta, titleLine } = aboutPageContent.hero;
+  const { primaryCta, secondaryCta, titleLine: titleLineFallback } =
+    aboutPageContent.hero;
+  /** Sanity title when published; otherwise site-approved About fallback. */
+  const titleLine =
+    doctor?.professionalTitle?.trim() || titleLineFallback;
 
   return (
     <Section

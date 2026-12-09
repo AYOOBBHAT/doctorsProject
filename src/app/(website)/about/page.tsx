@@ -10,47 +10,80 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { aboutPageContent } from "@/config/about";
 import { doctorIntroContent } from "@/config/doctorIntro";
 import { siteConfig } from "@/config/site";
 import { buildFoundationSchemaGraph } from "@/lib/schema/foundation";
+import {
+  metadataBrandedTitle,
+  metadataDocumentTitle,
+} from "@/lib/seo/metadataTitle";
 import { getDoctorProfile } from "@/sanity/lib/doctor";
 import { getPublicContactDetails } from "@/sanity/lib/siteSettings";
 
-const aboutTitle = `About ${siteConfig.doctorName}`;
-const aboutDescription = `Professional profile of ${siteConfig.doctorName} — ${siteConfig.descriptor}.`;
 const aboutPath = "/about";
-const aboutOgImage = {
+const aboutCanonical = `${siteConfig.url}${aboutPath}`;
+
+const fallbackTitle = `About ${siteConfig.doctorName}`;
+const fallbackDescription = aboutPageContent.metaDescriptionFallback;
+const fallbackOgImage = {
   url: doctorIntroContent.fallbackPortrait.src,
   width: doctorIntroContent.fallbackPortrait.width,
   height: doctorIntroContent.fallbackPortrait.height,
   alt: doctorIntroContent.fallbackPortrait.alt,
 } as const;
 
-export const metadata: Metadata = {
-  title: aboutTitle,
-  description: aboutDescription,
-  alternates: {
-    canonical: aboutPath,
-  },
-  openGraph: {
-    title: `${aboutTitle} | ${siteConfig.name}`,
-    description: aboutDescription,
-    url: `${siteConfig.url}${aboutPath}`,
-    siteName: siteConfig.name,
-    type: "website",
-    locale: "en_IN",
-    images: [aboutOgImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${aboutTitle} | ${siteConfig.name}`,
-    description: aboutDescription,
-    images: [aboutOgImage.url],
-  },
-};
+/**
+ * About metadata — prefers published Sanity doctor SEO + portrait when present.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const doctor = await getDoctorProfile();
+
+  const title = metadataDocumentTitle(
+    doctor?.seo?.metaTitle?.trim() || fallbackTitle,
+  );
+  const description =
+    doctor?.seo?.metaDescription?.trim() || fallbackDescription;
+  const brandedTitle = metadataBrandedTitle(title);
+
+  const portrait = doctor?.portrait;
+  const ogImage = portrait?.secureUrl
+    ? {
+        url: portrait.secureUrl,
+        width: portrait.width || doctorIntroContent.fallbackPortrait.width,
+        height: portrait.height || doctorIntroContent.fallbackPortrait.height,
+        alt:
+          portrait.alt?.trim() ||
+          `Portrait of ${siteConfig.doctorName}`,
+      }
+    : fallbackOgImage;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: aboutCanonical,
+    },
+    openGraph: {
+      title: brandedTitle,
+      description,
+      url: aboutCanonical,
+      siteName: siteConfig.name,
+      type: "profile",
+      locale: "en_IN",
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: brandedTitle,
+      description,
+      images: [ogImage.url],
+    },
+  };
+}
 
 /**
- * Doctor profile — Step 6.1.
+ * Doctor profile — Step 6.1 / Phase 2C.
  */
 export default async function AboutPage() {
   const [doctor, contact] = await Promise.all([
