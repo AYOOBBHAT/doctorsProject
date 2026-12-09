@@ -74,6 +74,7 @@ export default async function HomePage() {
 
   const foundationSchema = buildFoundationSchemaGraph({
     physicianImageUrl: doctor?.portrait?.secureUrl,
+    physicianDescription: doctor?.shortBio,
   });
 
   return (

@@ -60,6 +60,7 @@ export default async function AboutPage() {
 
   const foundationSchema = buildFoundationSchemaGraph({
     physicianImageUrl: doctor?.portrait?.secureUrl,
+    physicianDescription: doctor?.shortBio,
   });
 
   return (
