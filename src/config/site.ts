@@ -90,7 +90,7 @@ export const siteConfig = {
         address:
           "HMT, Umerabad, Zainakote, Srinagar, Jammu and Kashmir 190012, India",
         days: "Monday–Saturday",
-        opens: "9:00 AM",
+        opens: "10:00 AM",
         closes: "5:00 PM",
         sundayClosed: true,
         mapsUrl:
