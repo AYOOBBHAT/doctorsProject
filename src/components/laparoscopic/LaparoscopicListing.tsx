@@ -17,7 +17,16 @@ export type LaparoscopicListingProps = {
 };
 
 export function LaparoscopicListing({ entries }: LaparoscopicListingProps) {
-  const { hero, overview, empty, listingLabel } = laparoscopicPageContent;
+  const {
+    hero,
+    overview,
+    comparison,
+    benefitsAndLimitations,
+    recovery,
+    relatedCare,
+    empty,
+    listingLabel,
+  } = laparoscopicPageContent;
 
   return (
     <>
@@ -88,29 +97,123 @@ export function LaparoscopicListing({ entries }: LaparoscopicListingProps) {
         spacing="lg"
         aria-labelledby="laparoscopic-overview-heading"
       >
-        <Container width="wide" className="stack-md max-w-3xl">
-          <FadeIn direction="up">
-            <p className="text-caption text-teal">{overview.eyebrow}</p>
-          </FadeIn>
-          <Heading
-            id="laparoscopic-overview-heading"
-            level={2}
-            variant="display"
-            className="text-foreground"
-          >
-            <RevealText as="span" text={overview.heading} />
-          </Heading>
-          {overview.paragraphs.map((paragraph, index) => (
-            <FadeIn
-              key={paragraph.slice(0, 24)}
-              direction="up"
-              delay={Math.min(0.04 + index * 0.04, 0.16)}
-            >
-              <p className="text-body leading-relaxed text-foreground/85">
-                {paragraph}
-              </p>
+        <Container width="wide" className="stack-lg max-w-3xl">
+          <div className="stack-md">
+            <FadeIn direction="up">
+              <p className="text-caption text-teal">{overview.eyebrow}</p>
             </FadeIn>
-          ))}
+            <Heading
+              id="laparoscopic-overview-heading"
+              level={2}
+              variant="display"
+              className="text-foreground"
+            >
+              <RevealText as="span" text={overview.heading} />
+            </Heading>
+            {overview.paragraphs.map((paragraph, index) => (
+              <FadeIn
+                key={paragraph.slice(0, 24)}
+                direction="up"
+                delay={Math.min(0.04 + index * 0.04, 0.16)}
+              >
+                <p className="text-body leading-relaxed text-foreground/85">
+                  {paragraph}
+                </p>
+              </FadeIn>
+            ))}
+          </div>
+
+          <FadeIn direction="up" delay={0.08}>
+            <div id={comparison.id} className="stack-md border-t border-border pt-8">
+              <h3 className="font-heading text-title text-foreground">
+                {comparison.heading}
+              </h3>
+              {comparison.paragraphs.map((paragraph) => (
+                <p
+                  key={paragraph.slice(0, 28)}
+                  className="text-body leading-relaxed text-foreground/85"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </FadeIn>
+
+          <FadeIn direction="up" delay={0.1}>
+            <div
+              id={benefitsAndLimitations.id}
+              className="stack-md border-t border-border pt-8"
+            >
+              <h3 className="font-heading text-title text-foreground">
+                {benefitsAndLimitations.heading}
+              </h3>
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                <div className="stack-sm">
+                  <p className="text-caption text-teal">
+                    {benefitsAndLimitations.benefitsHeading}
+                  </p>
+                  <ul className="stack-sm">
+                    {benefitsAndLimitations.benefits.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-3 text-body text-foreground/85"
+                      >
+                        <span
+                          aria-hidden
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="stack-sm">
+                  <p className="text-caption text-teal">
+                    {benefitsAndLimitations.limitationsHeading}
+                  </p>
+                  <ul className="stack-sm">
+                    {benefitsAndLimitations.limitations.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-3 text-body text-foreground/85"
+                      >
+                        <span
+                          aria-hidden
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground-muted/50"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+
+          <FadeIn direction="up" delay={0.12}>
+            <div id={recovery.id} className="stack-md border-t border-border pt-8">
+              <h3 className="font-heading text-title text-foreground">
+                {recovery.heading}
+              </h3>
+              {recovery.paragraphs.map((paragraph) => (
+                <p
+                  key={paragraph.slice(0, 28)}
+                  className="text-body leading-relaxed text-foreground/85"
+                >
+                  {paragraph}
+                </p>
+              ))}
+              <p>
+                <Link
+                  href={recovery.guidesHref}
+                  className="inline-flex items-center gap-1 font-heading text-small text-teal transition-colors hover:text-bright-teal focus-visible:text-bright-teal"
+                >
+                  {recovery.guidesLabel}
+                  <span aria-hidden>→</span>
+                </Link>
+              </p>
+            </div>
+          </FadeIn>
         </Container>
       </Section>
 
@@ -166,6 +269,47 @@ export function LaparoscopicListing({ entries }: LaparoscopicListingProps) {
               </div>
             </FadeIn>
           )}
+        </Container>
+      </Section>
+
+      <Section
+        id={relatedCare.id}
+        tone="white"
+        spacing="lg"
+        aria-labelledby="laparoscopic-related-heading"
+      >
+        <Container width="wide" className="stack-md max-w-3xl">
+          <FadeIn direction="up">
+            <p className="text-caption text-teal">{relatedCare.eyebrow}</p>
+          </FadeIn>
+          <Heading
+            id="laparoscopic-related-heading"
+            level={2}
+            variant="display"
+            className="text-foreground"
+          >
+            <RevealText as="span" text={relatedCare.heading} />
+          </Heading>
+          <FadeIn direction="up" delay={0.06}>
+            <p className="text-lead text-foreground-muted">
+              {relatedCare.supportingText}
+            </p>
+          </FadeIn>
+          <FadeIn direction="up" delay={0.08}>
+            <ul className="stack-sm border-t border-border pt-6">
+              {relatedCare.links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-flex items-center gap-2 font-heading text-body text-teal transition-colors hover:text-bright-teal focus-visible:text-bright-teal"
+                  >
+                    <span>{link.label}</span>
+                    <span aria-hidden>→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
         </Container>
       </Section>
     </>

@@ -57,11 +57,79 @@ export const laparoscopicPageContent = {
   overview: {
     id: "laparoscopic-overview",
     eyebrow: "Minimally invasive surgery",
-    heading: "What laparoscopic surgery involves",
+    heading: "What is laparoscopic surgery?",
     paragraphs: [
       "Laparoscopic — or keyhole — surgery uses several small incisions rather than one large open cut. A slender camera (laparoscope) projects a magnified view of the abdomen onto a monitor, and specialised instruments allow the surgeon to operate with precision.",
       "Carbon dioxide is used gently to create working space so organs can be seen clearly. Compared with conventional open surgery, many people experience smaller scars and a recovery shaped by the procedure performed — though laparoscopy is still major surgery, and not every case is suitable for a keyhole approach.",
       "Dr. Imran Abdullah Khan discusses whether a laparoscopic plan fits your condition after clinical assessment. Safety comes first: conversion to an open incision can be the right choice when visualisation or anatomy demands it.",
+    ],
+  },
+  /**
+   * AEO subsections — wording drawn only from the published overview above.
+   * No new clinical claims, rates, or timelines.
+   */
+  comparison: {
+    id: "open-vs-laparoscopic",
+    heading: "Open surgery vs laparoscopic surgery",
+    paragraphs: [
+      "Open surgery is performed through a larger incision. Laparoscopic — or keyhole — surgery uses several small incisions, a slender camera (laparoscope) for a magnified view on a monitor, and specialised instruments so the surgeon can operate with precision.",
+      "Laparoscopy is still major surgery. It is not always suitable, and conversion to an open incision can be the right choice when visualisation or anatomy demands it.",
+    ],
+  },
+  benefitsAndLimitations: {
+    id: "benefits-and-limitations",
+    heading: "Possible benefits and limitations",
+    benefitsHeading: "Possible benefits",
+    benefits: [
+      "Several small incisions rather than one large open cut",
+      "A magnified camera view that supports precise instrument work",
+      "Many people experience smaller scars compared with conventional open surgery",
+    ],
+    limitationsHeading: "Important limitations",
+    limitations: [
+      "Laparoscopy is still major surgery",
+      "Not every patient or procedure is suitable for a keyhole approach",
+      "Conversion to an open incision may sometimes be necessary for safety",
+      "Recovery is shaped by the specific procedure performed",
+    ],
+  },
+  recovery: {
+    id: "recovery-expectations",
+    heading: "Recovery expectations",
+    paragraphs: [
+      "Recovery expectations vary according to the specific procedure and individual clinical circumstances.",
+      "For procedure-specific information, explore the individual treatment guides on this page.",
+    ],
+    guidesHref: "#laparoscopic-treatments",
+    guidesLabel: "View individual procedure guides",
+  },
+  relatedCare: {
+    id: "related-surgical-care",
+    eyebrow: "Further reading",
+    heading: "Related surgical care",
+    supportingText:
+      "Other areas of practice that often sit alongside laparoscopic abdominal surgery.",
+    links: [
+      {
+        href: "/hernia-surgery",
+        label: "Hernia surgery overview",
+      },
+      {
+        href: "/hernia-surgery/laparoscopic-hernia-surgery",
+        label: "Laparoscopic hernia surgery",
+      },
+      {
+        href: "/hernia-surgery/abdominal-wall-reconstruction",
+        label: "Abdominal wall reconstruction",
+      },
+      {
+        href: "/colorectal-surgery",
+        label: "Colorectal surgery",
+      },
+      {
+        href: "/specialities/gastrointestinal-surgery",
+        label: "Upper gastrointestinal surgery",
+      },
     ],
   },
   empty: {

@@ -24,6 +24,7 @@ export function HerniaListing({ entries }: HerniaListingProps) {
     types,
     whenToSeek,
     evaluation,
+    recovery,
     relatedSpecialities,
     empty,
     listingLabel,
@@ -247,29 +248,115 @@ export function HerniaListing({ entries }: HerniaListingProps) {
         spacing="lg"
         aria-labelledby="hernia-evaluation-heading"
       >
-        <Container width="wide" className="stack-md max-w-3xl">
-          <FadeIn direction="up">
-            <p className="text-caption text-teal">{evaluation.eyebrow}</p>
-          </FadeIn>
-          <Heading
-            id="hernia-evaluation-heading"
-            level={2}
-            variant="display"
-            className="text-foreground"
-          >
-            <RevealText as="span" text={evaluation.heading} />
-          </Heading>
-          {evaluation.paragraphs.map((paragraph, index) => (
-            <FadeIn
-              key={paragraph.slice(0, 28)}
-              direction="up"
-              delay={Math.min(0.04 + index * 0.04, 0.12)}
-            >
-              <p className="text-body leading-relaxed text-foreground/85">
-                {paragraph}
-              </p>
+        <Container width="wide" className="stack-lg max-w-3xl">
+          <div className="stack-md">
+            <FadeIn direction="up">
+              <p className="text-caption text-teal">{evaluation.eyebrow}</p>
             </FadeIn>
-          ))}
+            <Heading
+              id="hernia-evaluation-heading"
+              level={2}
+              variant="display"
+              className="text-foreground"
+            >
+              <RevealText as="span" text={evaluation.heading} />
+            </Heading>
+            {evaluation.paragraphs.map((paragraph, index) => (
+              <FadeIn
+                key={paragraph.slice(0, 28)}
+                direction="up"
+                delay={Math.min(0.04 + index * 0.04, 0.12)}
+              >
+                <p className="text-body leading-relaxed text-foreground/85">
+                  {paragraph}
+                </p>
+              </FadeIn>
+            ))}
+          </div>
+
+          <FadeIn direction="up" delay={0.08}>
+            <div
+              id={evaluation.treatmentOptions.id}
+              className="stack-md border-t border-border pt-8"
+            >
+              <h3 className="font-heading text-title text-foreground">
+                {evaluation.treatmentOptions.heading}
+              </h3>
+              {evaluation.treatmentOptions.paragraphs.map((paragraph) => (
+                <p
+                  key={paragraph.slice(0, 28)}
+                  className="text-body leading-relaxed text-foreground/85"
+                >
+                  {paragraph}
+                </p>
+              ))}
+              <p>
+                <Link
+                  href={evaluation.treatmentOptions.detailHref}
+                  className="inline-flex items-center gap-1 font-heading text-small text-teal transition-colors hover:text-bright-teal focus-visible:text-bright-teal"
+                >
+                  {evaluation.treatmentOptions.detailLabel}
+                  <span aria-hidden>→</span>
+                </Link>
+              </p>
+            </div>
+          </FadeIn>
+
+          <FadeIn direction="up" delay={0.1}>
+            <div
+              id={evaluation.awr.id}
+              className="stack-md border-t border-border pt-8"
+            >
+              <h3 className="font-heading text-title text-foreground">
+                {evaluation.awr.heading}
+              </h3>
+              {evaluation.awr.paragraphs.map((paragraph) => (
+                <p
+                  key={paragraph.slice(0, 28)}
+                  className="text-body leading-relaxed text-foreground/85"
+                >
+                  {paragraph}
+                </p>
+              ))}
+              <p>
+                <Link
+                  href={evaluation.awr.href}
+                  className="inline-flex items-center gap-1 font-heading text-small text-teal transition-colors hover:text-bright-teal focus-visible:text-bright-teal"
+                >
+                  {evaluation.awr.linkLabel}
+                  <span aria-hidden>→</span>
+                </Link>
+              </p>
+            </div>
+          </FadeIn>
+
+          <FadeIn direction="up" delay={0.12}>
+            <div
+              id={recovery.id}
+              className="stack-md border-t border-border pt-8"
+            >
+              <h3 className="font-heading text-title text-foreground">
+                {recovery.heading}
+              </h3>
+              {recovery.paragraphs.map((paragraph) => (
+                <p
+                  key={paragraph.slice(0, 28)}
+                  className="text-body leading-relaxed text-foreground/85"
+                >
+                  {paragraph}
+                </p>
+              ))}
+              <p>
+                <Link
+                  href={recovery.guidesHref}
+                  className="inline-flex items-center gap-1 font-heading text-small text-teal transition-colors hover:text-bright-teal focus-visible:text-bright-teal"
+                >
+                  {recovery.guidesLabel}
+                  <span aria-hidden>→</span>
+                </Link>
+              </p>
+            </div>
+          </FadeIn>
         </Container>
       </Section>
 
@@ -349,7 +436,7 @@ export function HerniaListing({ entries }: HerniaListingProps) {
               </p>
             </FadeIn>
           </div>
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {relatedSpecialities.items.map((item, index) => (
               <li key={item.href}>
                 <FadeIn

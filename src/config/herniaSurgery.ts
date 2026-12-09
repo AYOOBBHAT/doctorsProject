@@ -106,29 +106,70 @@ export const herniaPageContent = {
     heading: "Evaluation and treatment overview",
     paragraphs: [
       "Most abdominal wall hernias are diagnosed on examination. Ultrasound or CT is added when the picture is unclear or planning is complex. Hiatal hernias are typically identified on endoscopy or imaging rather than as a skin bulge.",
-      "Treatment may include observation, open repair or laparoscopic repair for selected patients. Complex defects may need staged care or abdominal wall reconstruction planning. Mesh is often discussed for adult repairs; decisions remain individual.",
     ],
+    /**
+     * AEO subsections — reorganised from published evaluation wording only.
+     * No outcome rates, selection criteria, or child-page pending claims.
+     */
+    treatmentOptions: {
+      id: "hernia-treatment-options",
+      heading: "Observation, open repair and laparoscopic repair",
+      paragraphs: [
+        "Treatment may include observation, open repair or laparoscopic repair for selected patients. Mesh is often discussed for adult repairs; decisions remain individual.",
+        "The choice of approach is individual. Laparoscopic repair is not suitable for every patient — care at The Surgeon House discusses open or laparoscopic options when appropriate, without promising that keyhole repair suits every patient.",
+      ],
+      detailHref: "/hernia-surgery/laparoscopic-hernia-surgery",
+      detailLabel: "Laparoscopic hernia surgery guide",
+    },
+    awr: {
+      id: "hernia-awr-overview",
+      heading: "Abdominal wall reconstruction for complex defects",
+      paragraphs: [
+        "Complex defects may need staged care or abdominal wall reconstruction planning.",
+      ],
+      href: "/hernia-surgery/abdominal-wall-reconstruction",
+      linkLabel: "Abdominal wall reconstruction guide",
+    },
+  },
+  recovery: {
+    id: "hernia-recovery-info",
+    heading: "Finding recovery information",
+    paragraphs: [
+      "Recovery information is set out in the individual hernia guides below. Expectations depend on the type of hernia and the treatment plan discussed after assessment — this hub does not list recovery timelines.",
+    ],
+    guidesHref: "#hernia-guides",
+    guidesLabel: "Browse hernia topic guides",
   },
   relatedSpecialities: {
-    eyebrow: "Related specialities",
-    heading: "Existing practice areas you may also visit",
+    eyebrow: "Related care",
+    heading: "Related surgical care",
     supportingText:
-      "These speciality pages already exist and are preserved — linked here rather than duplicated.",
+      "Guides and practice areas that sit alongside hernia assessment at The Surgeon House.",
     items: [
       {
-        title: "Laparoscopic Hiatus Hernia Surgery",
-        href: "/specialities/gastrointestinal-surgery",
-        body: "Nissen and Toupet fundoplication details for hiatus hernia repair.",
+        title: "Umbilical hernia",
+        href: "/hernia-surgery/umbilical-hernia",
+        body: "Navel bulges in adults — symptoms, assessment and repair conversations.",
       },
       {
-        title: "Laparoscopic Abdominal Wall Reconstruction",
+        title: "Laparoscopic hernia surgery",
+        href: "/hernia-surgery/laparoscopic-hernia-surgery",
+        body: "When keyhole hernia repair may be discussed — and when open repair remains safer.",
+      },
+      {
+        title: "Abdominal wall reconstruction",
         href: "/hernia-surgery/abdominal-wall-reconstruction",
-        body: "Speciality overview for selected complex abdominal wall defects.",
+        body: "When selected large or complex defects need reconstruction-level planning.",
       },
       {
-        title: "Laparoscopic Surgery",
+        title: "Laparoscopic surgery",
         href: "/laparoscopic-surgery",
         body: "Broader minimally invasive guides, including acid-reflux surgery context.",
+      },
+      {
+        title: "Upper gastrointestinal surgery",
+        href: "/specialities/gastrointestinal-surgery",
+        body: "Upper GI speciality context, including pathways related to hiatus hernia care.",
       },
     ],
   },
