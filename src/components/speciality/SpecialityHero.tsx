@@ -90,11 +90,6 @@ export function SpecialityHero({ speciality, contact }: SpecialityHeroProps) {
             height={displayImage.height}
             priority
             fit="contain"
-            caption={
-              displayImage.isFallback
-                ? "Temporary image — replace with an approved photograph in Studio."
-                : undefined
-            }
           />
         </FadeIn>
       </Container>
