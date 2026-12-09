@@ -46,7 +46,7 @@ export const laparoscopicHerniaSurgeryContent = {
       },
       {
         title: "Selected incisional hernias",
-        body: "Some hernias at prior incision sites can be approached laparoscopically; complex or very large defects may need a different strategy, including abdominal wall reconstruction planning.",
+        body: "Some hernias at prior incision sites can be approached laparoscopically; complex or very large defects may need a different strategy, including abdominal wall reconstruction planning. See the reconstruction guide linked below for that pathway.",
       },
     ],
   },
@@ -140,10 +140,34 @@ export const laparoscopicHerniaSurgeryContent = {
       },
     ],
   },
+  comparison: {
+    id: "open-vs-laparoscopic",
+    eyebrow: "Comparing approaches",
+    heading: "Open surgery vs laparoscopic hernia repair",
+    paragraphs: [
+      "In laparoscopic (keyhole) repair, the surgeon works through several small ports with a camera for a magnified view. This differs from open repair, which uses a larger incision over the hernia.",
+      "Laparoscopic repair is not suitable for every hernia or every patient. Prior surgery, infection, very large defects, emergency strangulation, or other factors may favour an open approach. A direct incision remains appropriate for many patients, emergencies, or when laparoscopy is unsafe or impractical.",
+      "Each approach has a role. Choice depends on hernia type, size, prior surgery, urgency and your health — not a one-size rule — and is recommended after examination and imaging when needed.",
+    ],
+    links: [
+      {
+        href: "/hernia-surgery/abdominal-wall-reconstruction",
+        label: "Abdominal wall reconstruction guide",
+      },
+    ],
+  },
+  meshNote: {
+    id: "mesh-in-repair",
+    eyebrow: "Mesh",
+    heading: "About mesh in hernia repair",
+    paragraphs: [
+      "Mesh is often used to reinforce the repair when appropriate. Mesh is common in adult repairs, but decisions are individual and alternatives are discussed when relevant.",
+    ],
+  },
   procedure: {
     id: "procedure",
     eyebrow: "What to expect",
-    heading: "How laparoscopic repair is framed",
+    heading: "How is laparoscopic hernia repair performed?",
     paragraphs: [
       "Under general anaesthesia, small ports are placed and the abdomen (or pre-peritoneal space, depending on plan) is viewed with a laparoscope. The hernia contents are reduced and the defect is reinforced, often with mesh positioned to cover the weakness.",
       "Exact technique varies by hernia type and surgical judgement. Named approaches are confirmed for your case in clinic rather than promised from a webpage.",
@@ -216,8 +240,16 @@ export const laparoscopicHerniaSurgeryContent = {
   related: {
     eyebrow: "Related guides",
     heading: "You may also wish to read",
-    supportingText: "Explore specific hernia types commonly assessed in clinic.",
-    slugs: ["inguinal-hernia", "ventral-hernia", "umbilical-hernia"],
+    supportingText:
+      "Hernia hub, reconstruction planning, and type-specific guides commonly assessed in clinic.",
+    slugs: [
+      "hernia-hub",
+      "abdominal-wall-reconstruction",
+      "laparoscopic-surgery",
+      "inguinal-hernia",
+      "ventral-hernia",
+      "umbilical-hernia",
+    ],
   },
   contactCta: {
     ...defaultHerniaContactCta,

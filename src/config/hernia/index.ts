@@ -47,6 +47,25 @@ export function resolveHerniaRelatedLinks(
   const links: HerniaRelatedLink[] = [];
 
   for (const slug of slugs) {
+    if (slug === "hernia-hub" || slug === "hernia-surgery") {
+      links.push({
+        title: "Hernia Surgery",
+        href: "/hernia-surgery",
+      });
+      continue;
+    }
+
+    if (
+      slug === "laparoscopic-surgery-hub" ||
+      slug === "laparoscopic-surgery"
+    ) {
+      links.push({
+        title: "Laparoscopic Surgery",
+        href: "/laparoscopic-surgery",
+      });
+      continue;
+    }
+
     if (
       slug === "laparoscopic-hiatus-hernia-surgery" ||
       slug === "hiatus-hernia-speciality"
@@ -78,7 +97,7 @@ export function resolveHerniaRelatedLinks(
     }
   }
 
-  return links.slice(0, 3);
+  return links.slice(0, 6);
 }
 
 export type { HerniaTreatmentPageContent } from "./types";

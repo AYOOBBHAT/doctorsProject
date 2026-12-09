@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { HerniaRelatedTreatments } from "@/components/hernia/HerniaRelatedTreatments";
 import { HerniaTreatmentOptions } from "@/components/hernia/HerniaTreatmentOptions";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -12,6 +14,8 @@ import { ServiceHero } from "@/components/service/ServiceHero";
 import { ServiceProseSection } from "@/components/service/ServiceProseSection";
 import { ServiceSymptomList } from "@/components/service/ServiceSymptomList";
 import { ServiceTypes } from "@/components/service/ServiceTypes";
+import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/ui/Section";
 import type { HerniaTreatmentPageContent } from "@/config/hernia/types";
 import { herniaPageContent } from "@/config/herniaSurgery";
 import { siteConfig } from "@/config/site";
@@ -92,6 +96,52 @@ export function HerniaTreatmentView({
         />
         <ServiceDiagnosis content={page.diagnosis} />
         <HerniaTreatmentOptions content={page.treatment} />
+        {page.comparison ? (
+          <>
+            <ServiceProseSection
+              id={page.comparison.id}
+              eyebrow={page.comparison.eyebrow}
+              heading={page.comparison.heading}
+              paragraphs={[...page.comparison.paragraphs]}
+              tone="ivory"
+              headingId="hernia-comparison-heading"
+            />
+            {page.comparison.links && page.comparison.links.length > 0 ? (
+              <Section
+                tone="ivory"
+                spacing="none"
+                className="pb-12 md:pb-16"
+                aria-label="Related reconstruction guidance"
+              >
+                <Container width="wide">
+                  <ul className="mx-auto max-w-3xl stack-sm border-t border-border pt-6">
+                    {page.comparison.links.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className="inline-flex items-center gap-2 font-heading text-body text-teal transition-colors hover:text-bright-teal focus-visible:text-bright-teal"
+                        >
+                          <span>{link.label}</span>
+                          <span aria-hidden>→</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </Container>
+              </Section>
+            ) : null}
+          </>
+        ) : null}
+        {page.meshNote ? (
+          <ServiceProseSection
+            id={page.meshNote.id}
+            eyebrow={page.meshNote.eyebrow}
+            heading={page.meshNote.heading}
+            paragraphs={[...page.meshNote.paragraphs]}
+            tone="white"
+            headingId="hernia-mesh-heading"
+          />
+        ) : null}
         {page.procedure ? (
           <ServiceProseSection
             id={page.procedure.id}

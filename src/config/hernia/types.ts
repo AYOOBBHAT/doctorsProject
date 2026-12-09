@@ -86,6 +86,22 @@ export type HerniaTreatmentPageContent = {
     supportingText: string;
     items: readonly HerniaTitleBody[];
   };
+  /**
+   * Optional AEO callouts — page-specific, using that page’s published wording only.
+   */
+  comparison?: {
+    id: string;
+    eyebrow: string;
+    heading: string;
+    paragraphs: readonly string[];
+    links?: readonly { href: string; label: string }[];
+  };
+  meshNote?: {
+    id: string;
+    eyebrow: string;
+    heading: string;
+    paragraphs: readonly string[];
+  };
   procedure?: {
     id: string;
     eyebrow: string;
@@ -118,6 +134,7 @@ export type HerniaTreatmentPageContent = {
     supportingText: string;
     /**
      * Other hernia page slugs, or special keys:
+     * `hernia-hub`, `laparoscopic-surgery-hub`,
      * `laparoscopic-hiatus-hernia-surgery`, `abdominal-wall-reconstruction-speciality`
      */
     slugs: readonly string[];
