@@ -66,6 +66,14 @@ export function resolveHerniaRelatedLinks(
       continue;
     }
 
+    if (slug === "acid-reflux-surgery") {
+      links.push({
+        title: "Laparoscopic Acid-Reflux Surgery",
+        href: "/laparoscopic-surgery/acid-reflux-surgery",
+      });
+      continue;
+    }
+
     if (
       slug === "laparoscopic-hiatus-hernia-surgery" ||
       slug === "hiatus-hernia-speciality"

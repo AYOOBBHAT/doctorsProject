@@ -134,7 +134,7 @@ export type HerniaTreatmentPageContent = {
     supportingText: string;
     /**
      * Other hernia page slugs, or special keys:
-     * `hernia-hub`, `laparoscopic-surgery-hub`,
+     * `hernia-hub`, `laparoscopic-surgery-hub`, `acid-reflux-surgery`,
      * `laparoscopic-hiatus-hernia-surgery`, `abdominal-wall-reconstruction-speciality`
      */
     slugs: readonly string[];

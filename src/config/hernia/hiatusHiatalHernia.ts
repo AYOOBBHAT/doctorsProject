@@ -26,7 +26,7 @@ export const hiatusHiatalHerniaContent = {
     paragraphs: [
       "The hiatus is the opening in the diaphragm where the oesophagus passes into the abdomen. A hiatus — or hiatal — hernia means part of the stomach has slid upward through that opening into the chest.",
       "This is not the same as an inguinal, umbilical or incisional hernia, which are defects in the outer abdominal wall you can often see or feel as a bulge under the skin. Hiatal hernias sit inside the chest–abdomen junction and are usually found on endoscopy or imaging.",
-      "Many small sliding hiatal hernias cause few problems. Larger hernias or those linked with troublesome reflux may need medical care or surgery. Detailed laparoscopic repair and fundoplication techniques (including Nissen and Toupet) are covered on the existing Laparoscopic Hiatus Hernia Surgery speciality page — this guide focuses on understanding the hernia itself.",
+      "Many small sliding hiatal hernias cause few problems. Larger hernias or those linked with troublesome reflux may need medical care or surgery. Related fundoplication and anti-reflux context — including how Nissen and Toupet wraps may be discussed — is covered in the Laparoscopic Acid-Reflux Surgery guide. This page focuses on understanding the hiatal hernia itself and does not replace individual operative counselling.",
     ],
   },
   types: {
@@ -95,7 +95,7 @@ export const hiatusHiatalHerniaContent = {
     paragraphs: [
       "See a clinician for persistent reflux despite good medical care, progressive swallowing difficulty, unexplained anaemia, or a diagnosed large or para-oesophageal hernia.",
       "A surgical opinion is useful when symptoms continue, when imaging shows a significant hernia, or when your gastroenterologist recommends repair discussion.",
-      "Dr. Imran Abdullah Khan can explain how your hernia relates to symptoms and whether laparoscopic hiatus hernia repair with fundoplication should be explored — with technique detail on the dedicated speciality page.",
+      "Dr. Imran Abdullah Khan can explain how your hernia relates to symptoms and whether laparoscopic hiatus hernia repair with fundoplication should be explored — with related anti-reflux and fundoplication context in the Acid-Reflux Surgery guide linked below.",
     ],
   },
   diagnosis: {
@@ -137,7 +137,7 @@ export const hiatusHiatalHerniaContent = {
       },
       {
         title: "Laparoscopic hiatus hernia repair with fundoplication",
-        body: "When surgery is appropriate, the stomach is returned below the diaphragm, the hiatus is narrowed as needed, and a fundoplication wrap may be added. Nissen and Toupet approaches are described on Laparoscopic Hiatus Hernia Surgery — linked below — rather than duplicated here.",
+        body: "When surgery is appropriate, the stomach is returned below the diaphragm, the hiatus is narrowed as needed, and a fundoplication wrap may be added. Nissen and Toupet wraps are discussed in the related Laparoscopic Acid-Reflux Surgery guide — linked below — rather than duplicated here. That guide focuses on GERD and fundoplication alongside hiatus hernia repair when needed; it is not a substitute for individual operative planning.",
       },
     ],
   },
@@ -146,7 +146,7 @@ export const hiatusHiatalHerniaContent = {
     eyebrow: "What to expect",
     heading: "How surgery relates to this page",
     paragraphs: [
-      "This page explains the hiatal hernia condition and when repair enters the conversation. It intentionally does not replace the existing speciality page that covers laparoscopic hiatus hernia surgery and fundoplication technique choices.",
+      "This page explains the hiatal hernia condition and when repair enters the conversation. It intentionally does not replace related anti-reflux guides or individual consent for laparoscopic hiatus hernia repair and fundoplication.",
       "If an operation is planned, you will receive procedure-specific counselling covering benefits, risks and recovery expectations for your anatomy.",
     ],
   },
@@ -183,7 +183,7 @@ export const hiatusHiatalHerniaContent = {
         body: "Oesophagus, stomach, spleen or other nearby organs are at small risk during repair.",
       },
     ],
-    note: "Technique-specific counselling belongs with your operative consent discussion and the dedicated hiatus hernia speciality materials.",
+    note: "Technique-specific counselling belongs with your operative consent discussion and related anti-reflux surgery materials when that pathway applies.",
   },
   faqs: {
     id: "faqs",
@@ -203,7 +203,7 @@ export const hiatusHiatalHerniaContent = {
       {
         question: "Where can I read about Nissen and Toupet fundoplication?",
         answer:
-          "On the Laparoscopic Hiatus Hernia Surgery speciality page, which already covers those procedures for The Surgeon House.",
+          "In the Laparoscopic Acid-Reflux Surgery guide under Laparoscopic Surgery, which discusses fundoplication (including Nissen and Toupet) in the context of GERD and hiatus hernia repair. Individual technique choice is confirmed in clinic.",
       },
       {
         question: "Can acid-reflux surgery help if I have a hiatal hernia?",
@@ -221,9 +221,9 @@ export const hiatusHiatalHerniaContent = {
     eyebrow: "Related guides",
     heading: "You may also wish to read",
     supportingText:
-      "Continue with the existing hiatus speciality page or related hernia topics.",
+      "Continue with the acid-reflux and fundoplication guide, or related hernia topics.",
     slugs: [
-      "laparoscopic-hiatus-hernia-surgery",
+      "acid-reflux-surgery",
       "laparoscopic-hernia-surgery",
       "inguinal-hernia",
     ],
