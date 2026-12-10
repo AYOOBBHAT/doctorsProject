@@ -8,7 +8,7 @@ export const approachVideoContent = {
   supportingText:
     "Explore educational videos from The Surgeon House covering surgical care and gastrointestinal health.",
   empty:
-    "Published educational videos will appear here once they are added in Sanity Studio.",
+    "Educational videos and insights will be available here soon.",
   cta: {
     label: "View all videos",
     href: "/videos",
